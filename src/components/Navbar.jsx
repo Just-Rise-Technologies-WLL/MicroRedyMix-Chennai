@@ -1,0 +1,66 @@
+import React, { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import logoImg from '../assets/logo.png';
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileActive, setMobileActive] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setMobileActive(false);
+  }, [location]);
+
+  return (
+    <nav className={`header-nav ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container nav-container">
+        <Link to="/" className="logo-link">
+          <img src={logoImg} alt="Micro ReadyMix Concrete Logo" className="logo-img" style={{ height: '40px', objectFit: 'contain' }} />
+        </Link>
+
+        <button 
+          className="mobile-toggle" 
+          onClick={() => setMobileActive(!mobileActive)}
+          aria-label="Toggle navigation menu"
+        >
+          {mobileActive ? '✕' : '☰'}
+        </button>
+
+        <ul className={`nav-menu ${mobileActive ? 'active' : ''}`}>
+          <li className="nav-item">
+            <NavLink to="/" end>Home</NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/about">About Us</NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/products">Grades &amp; Solutions</NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/calculator">Mix Calculator</NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/infrastructure">Infrastructure</NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/contact" className="cta-button">Get a Quote</NavLink>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  );
+}
