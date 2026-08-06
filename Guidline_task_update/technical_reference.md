@@ -56,12 +56,15 @@ graph TD
 
 * All page transitions are handled client-side without page reloads.
 * **Home View Structure ([Home.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/views/Home.jsx))**:
-  1. **Scrollytelling Hero Section**: Apple-style 60 FPS Canvas Image Sequence player + 3-stage scroll storytelling.
+  1. **Scrollytelling Hero Section**: Apple-style 60 FPS Canvas Image Sequence player + 3-stage scroll storytelling with `100dvh` dynamic mobile viewport height & responsive compact scaling.
   2. **Feature Teasers Grid**: Strategic Locations, Quality Standards, Interactive Estimator cards.
-  3. **Performance Pillars Section**: 4 pillars (Dual Batching Plants, 18 Transit Mixers, IS-Certified Testing Lab, Custom Formulations).
+  3. **Performance Pillars Section**: 4 pillars with vector SVG icons (Dual Batching Plants, 18 Transit Mixers, IS-Certified Testing Lab, Custom Formulations).
   4. **4-Step Concrete Supply Process**: Interactive workflow steps (Volume Estimation, Grade Selection, Automated Dispatch, Strength Certification).
-  5. **High-Impact CTA Conversion Banner**: Bottom lead conversion banner with direct dispatch phone call integration (`+91 82207 96037`).
-  6. **Trusted Clients Grid**: Interactive client partner chips.
+* **Floating Glassmorphism Mobile Menu Modal ([Navbar.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/components/Navbar.jsx))**:
+  - Replaced off-screen side drawer with a centered Floating Glassmorphism Card Modal (`position: fixed; top: 70px; left: 50%; width: calc(100% - 2.5rem); max-width: 420px; border-radius: 28px; backdrop-filter: blur(24px)`).
+  - Closed State (`opacity: 0; visibility: hidden; pointer-events: none`): Zero side panel or off-screen overflow.
+  - Opened State (`.nav-menu.active`): Smooth drop & scale fade-in animation (`opacity: 1; transform: translateX(-50%) scale(1)`).
+  - **Body Scroll Lock**: `useEffect` locks `document.body.style.overflow = 'hidden'` when `mobileActive` is `true`, preventing background page scrolling while navigating the mobile menu.
 * The contact form on `/contact` is pre-filled if navigating from the `/calculator` page with state.
 * The `/api/contact.php` endpoint handles contact submissions via `POST`.
 

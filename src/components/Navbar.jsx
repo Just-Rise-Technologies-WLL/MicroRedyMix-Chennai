@@ -25,6 +25,21 @@ export default function Navbar() {
     setMobileActive(false);
   }, [location]);
 
+  // Lock body scrolling when mobile menu popup is open
+  useEffect(() => {
+    if (mobileActive) {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [mobileActive]);
+
   return (
     <nav className={`header-nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-container">
