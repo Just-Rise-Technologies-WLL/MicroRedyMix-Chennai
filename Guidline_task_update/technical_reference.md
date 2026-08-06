@@ -55,13 +55,13 @@ graph TD
 ## System Flow & Routing
 
 * All page transitions are handled client-side without page reloads.
-* The Home page hero ([Hero.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/components/Hero.jsx)) utilizes a sticky scroll track (`350vh`) with an Apple-style 60 FPS HTML5 Canvas Image Frame Sequence player (120 preloaded frames in `/public/video-frames/frame_001.jpg` to `frame_120.jpg` extracted from `Starting_from_empty_land.mp4`).
-* **Uninterrupted Video & Post-Video Slides Timeline**:
-  - **Slide 1 ($0\% \to 8\%$ scroll)**: *"Certified Quality For Every Structure"* visible on initial load, fades out as user scrolls down.
-  - **Uninterrupted 120-Frame Video ($8\% \to 60\%$ scroll)**: Full land-to-facility construction plays from `frame_001` to `frame_120` **completely uninterrupted** with **$0\%$ dark overlay** (100% bright video).
-  - **Slide 2 ($60\% \to 80\%$ scroll)**: *"Continuous Supply & Reliable Fleet"* fades in over held `frame_120`, stays visible, then fades out.
-  - **Slide 3 ($80\% \to 100\%$ scroll)**: *"Building Strength Through Precision"* fades in over held `frame_120`, presenting the final completed CTA state.
-* **Responsive 100vh Viewport**: Constrained to `height: 100vh; max-height: 100vh` with fluid `clamp()` typography and High-DPI Retina canvas scaling (`window.devicePixelRatio`).
+* **Home View Structure ([Home.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/views/Home.jsx))**:
+  1. **Scrollytelling Hero Section**: Apple-style 60 FPS Canvas Image Sequence player + 3-stage scroll storytelling.
+  2. **Feature Teasers Grid**: Strategic Locations, Quality Standards, Interactive Estimator cards.
+  3. **Performance Pillars Section**: 4 pillars (Dual Batching Plants, 18 Transit Mixers, IS-Certified Testing Lab, Custom Formulations).
+  4. **4-Step Concrete Supply Process**: Interactive workflow steps (Volume Estimation, Grade Selection, Automated Dispatch, Strength Certification).
+  5. **High-Impact CTA Conversion Banner**: Bottom lead conversion banner with direct dispatch phone call integration (`+91 82207 96037`).
+  6. **Trusted Clients Grid**: Interactive client partner chips.
 * The contact form on `/contact` is pre-filled if navigating from the `/calculator` page with state.
 * The `/api/contact.php` endpoint handles contact submissions via `POST`.
 

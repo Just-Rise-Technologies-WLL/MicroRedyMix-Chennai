@@ -95,7 +95,7 @@ function App() {
       <Navbar />
 
       {/* Main Multi-page Sections */}
-      <main style={{ marginTop: '80px' }}>
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
