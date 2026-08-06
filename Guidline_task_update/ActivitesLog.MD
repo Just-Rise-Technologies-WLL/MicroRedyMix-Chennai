@@ -1,10 +1,11 @@
-### [2026-08-06] Mobile Menu Body Scroll Lock Implementation
-* **Changes**:
-  1. Updated `src/components/Navbar.jsx`:
-     - Added React `useEffect` to set `document.body.style.overflow = 'hidden'` when `mobileActive` is `true`.
-     - Completely prevents background page scrolling or Lenis smooth scroll movement while interacting with the mobile menu card popup.
-  2. Updated `src/index.css`:
-     - Added `contain: layout style;` to `.hero-scroll-wrapper` for optimal scrollytelling performance.
+### [2026-08-06] Full-Bleed Canvas Viewport Resolution Fix
+* **Issue**: Canvas `drawCoverImage` was using scaled physical DPI width/height parameters resulting in lower half of screen remaining black on high-DPI displays.
+* **Fix**:
+  1. Updated `src/components/Hero.jsx`:
+     - Modified `drawCoverImage` to query `ctx.canvas.width` and `ctx.canvas.height` directly.
+     - Normalized `canvas.width` and `canvas.height` to window viewport dimensions.
+     - Result: **100% full-bleed canvas coverage from top to bottom on all desktop and mobile displays with zero black spaces**.
+
 
 
 

@@ -47,14 +47,10 @@ export default function Hero() {
         img.onload = () => {
           const canvas = canvasRef.current;
           if (canvas) {
-            const dpr = window.devicePixelRatio || 1;
-            const width = canvas.clientWidth || window.innerWidth;
-            const height = canvas.clientHeight || window.innerHeight;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
+            canvas.width = canvas.clientWidth || window.innerWidth;
+            canvas.height = canvas.clientHeight || window.innerHeight;
             const ctx = canvas.getContext('2d');
-            ctx.scale(dpr, dpr);
-            drawCoverImage(ctx, img, width, height);
+            drawCoverImage(ctx, img);
           }
         };
       }
@@ -63,9 +59,13 @@ export default function Hero() {
     imagesRef.current = loadedImages;
   }, []);
 
-  // Cover aspect ratio image canvas renderer
-  const drawCoverImage = (ctx, img, width, height) => {
-    if (!img || !img.complete || !img.naturalWidth) return;
+  // Cover aspect ratio image canvas renderer (Queries canvas element size directly)
+  const drawCoverImage = (ctx, img) => {
+    if (!img || !img.complete || !img.naturalWidth || !ctx || !ctx.canvas) return;
+    const width = ctx.canvas.width;
+    const height = ctx.canvas.height;
+    if (!width || !height) return;
+
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const canvasRatio = width / height;
 
@@ -87,22 +87,16 @@ export default function Hero() {
     ctx.drawImage(img, offsetX, offsetY, renderWidth, renderHeight);
   };
 
-  // High-DPI Window resize handler for canvas
+  // Window resize handler for canvas
   useEffect(() => {
     const handleResize = () => {
       const canvas = canvasRef.current;
       if (canvas) {
-        const dpr = window.devicePixelRatio || 1;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
         const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
         const img = imagesRef.current[currentFrameRef.current];
-        if (img) drawCoverImage(ctx, img, width, height);
+        if (img) drawCoverImage(ctx, img);
       }
     };
     window.addEventListener('resize', handleResize);
@@ -179,12 +173,10 @@ export default function Hero() {
       if (targetFrame !== lastRenderedFrame) {
         const canvas = canvasRef.current;
         if (canvas) {
-          const width = window.innerWidth;
-          const height = window.innerHeight;
           const ctx = canvas.getContext('2d');
           const img = imagesRef.current[targetFrame];
           if (img) {
-            drawCoverImage(ctx, img, width, height);
+            drawCoverImage(ctx, img);
             lastRenderedFrame = targetFrame;
           }
         }
@@ -203,8 +195,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="hero-scroll-wrapper">
-      <section id="home" className="hero-section hero-sticky-container">
+    <div ref={wrapperRef} className="hero-scroll-wrapper" style={{ position: 'relative', height: '350vh' }}>
+      <section id="home" className="hero-section hero-sticky-container" style={{ position: 'sticky', top: 0, height: '100vh', height: '100dvh', width: '100%', overflow: 'hidden', zIndex: 1 }}>
         {/* Canvas Scrollytelling Layer */}
         <div className="hero-video-container">
           <canvas ref={canvasRef} className="hero-background-canvas" />
