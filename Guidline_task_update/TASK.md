@@ -30,6 +30,8 @@ Track state of tasks for developers and AI agents.
   - [x] Crop corporate logo canvas and key out white background for optimal sizing and performance
   - [x] Integrate logo inside PageLoader preloader screen with a pulsing drop-shadow animation
   - [x] Removed concrete texture overlay from the header navigation bar to restore clean glassmorphic design
+  - [x] Integrated scrollable video playback (Starting_from_empty_land.mp4) with smooth fade-in hero UI overlay
 - [x] Verification & Build
   - [x] Build production assets to verify chunking and redirects copy
   - [x] Verify state persistence during redirection (Calculator -> Contact form)
+

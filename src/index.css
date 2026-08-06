@@ -338,24 +338,29 @@ section {
 
 /* Hero Section */
 .hero-section {
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 100px;
+  padding-top: clamp(65px, 8vh, 85px);
+  padding-bottom: 2rem;
   position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: clamp(2rem, 3vw, 4rem);
   align-items: center;
+  max-height: calc(100vh - 110px);
 }
 
 .hero-content h1 {
-  font-size: 4rem;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
   line-height: 1.1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
   letter-spacing: -1.5px;
 }
 
@@ -366,9 +371,9 @@ section {
 }
 
 .hero-content p {
-  font-size: 1.2rem;
-  margin-bottom: 2.5rem;
-  line-height: 1.6;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  margin-bottom: 2rem;
+  line-height: 1.5;
 }
 
 .hero-buttons {
@@ -1588,41 +1593,60 @@ footer {
   }
 }
 
-/* Hero Background Slideshow */
-.hero-slideshow-container {
+/* Hero Scroll Track & Sticky Video Player */
+.hero-scroll-wrapper {
+  position: relative;
+  height: 350vh;
+}
+
+.hero-sticky-container {
+  position: sticky !important;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero-video-container {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
+  overflow: hidden;
 }
 
-.hero-slide-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
+.hero-background-video,
+.hero-background-canvas {
   width: 100%;
   height: 100%;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transition: opacity 1.2s ease-in-out, transform 8s ease-in-out;
-  transform: scale(1.02);
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
-.hero-slide-bg.active {
-  opacity: 0.3; /* Subtle semi-transparent background overlay in the Hero section */
-  transform: scale(1.08); /* Slow Ken Burns zoom effect */
+.scroll-arrow-anim {
+  animation: scroll-bounce 1.5s infinite;
 }
 
+@keyframes scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Hero Background Overlay */
 .hero-slideshow-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(17, 19, 23, 0.9) 0%, rgba(17, 19, 23, 0.65) 50%, rgba(17, 19, 23, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(17, 19, 23, 0.85) 0%, rgba(17, 19, 23, 0.55) 50%, rgba(17, 19, 23, 0.9) 100%);
   z-index: 1;
 }
 
