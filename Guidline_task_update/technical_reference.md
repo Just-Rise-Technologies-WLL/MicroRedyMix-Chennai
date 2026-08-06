@@ -55,8 +55,9 @@ graph TD
 ## System Flow & Routing
 
 * All page transitions are handled client-side without page reloads.
-* **Home View Structure ([Home.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/views/Home.jsx))**:
-  1. **Scrollytelling Hero Section**: Apple-style 60 FPS Canvas Image Sequence player + 3-stage scroll storytelling with `100dvh` dynamic mobile viewport height & responsive compact scaling.
+* **Scrollytelling Hero Section ([Hero.jsx](file:///Volumes/Files/AppDev/justrise_bahrain/MicroRedyMix-Chennai/src/components/Hero.jsx))**:
+  - Apple-style 60 FPS Canvas Image Sequence player + 3-stage scroll storytelling with `100dvh` dynamic mobile viewport height & responsive compact scaling.
+  - Sticky Pinning: Uses `position: sticky; top: 0; overflow: hidden;` with `overflow-x: clip` on `html` and `body` to guarantee cross-browser sticky pinning at `top: 0` while scrubbing through the 120-frame video track.
   2. **Feature Teasers Grid**: Strategic Locations, Quality Standards, Interactive Estimator cards.
   3. **Performance Pillars Section**: 4 pillars with vector SVG icons (Dual Batching Plants, 18 Transit Mixers, IS-Certified Testing Lab, Custom Formulations).
   4. **4-Step Concrete Supply Process**: Interactive workflow steps (Volume Estimation, Grade Selection, Automated Dispatch, Strength Certification).
