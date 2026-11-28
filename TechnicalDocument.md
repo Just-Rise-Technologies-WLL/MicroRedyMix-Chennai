@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 28-11-2026 | **Time:** 09.25 AM
+**Last Updated:** 28-11-2026 | **Time:** 10.10 AM
 
 ---
 
@@ -14,6 +14,9 @@
     3. **Tier 2 (`public/video-frames/*.webp`, `1280×720` HD):** Streams silently in background batches of `4`, automatically upgrading canvas frames (`hdImg || lowImg`).
     4. **60fps Inertial LERP + Direct DOM Updates:** Interpolates scroll frames (`0.18` LERP factor) with `imageSmoothingQuality = 'high'` and updates opacity/transforms via DOM refs to avoid React re-renders on scroll ticks.
 - **Backend:** PHP mail handler (`api/contact.php`), copied into `dist/api/` during `npm run postbuild` (`scripts/copy-api.js`).
+- **SPA Hosting Routing:**
+  - **Apache / cPanel:** `public/.htaccess` rewrites non-file routes to `/index.html`.
+  - **Vercel:** `vercel.json` rewrites `/((?!api/).*)` to `/index.html` so refreshing sub-routes (`/calculator`, `/about`, `/products`, `/infrastructure`, `/contact`) never returns `404 NOT_FOUND`.
 - **Database:** None currently configured (stateless enquiry submission via PHP `mail()`).
 
 ---
@@ -41,7 +44,7 @@
   - Uses `data-lenis-prevent` + `body`/`html` overflow lock + `Escape` key handler so background `Lenis` wheel scrolling stays paused while modal is open.
 - **`WhatsAppWidget` (`src/components/WhatsAppWidget.jsx`):**
   - Mobile: opens `wa.me/918220796037`.
-  - Desktop: opens floating quick-chat form with optional drawing/plan file upload.
+  - Desktop: opens floating quick-chat form (`data-lenis-prevent` + `overscroll-behavior: contain` so wheel/trackpad scrolling inside `.widget-body` works smoothly without Lenis hijacking scroll) with optional drawing/plan file upload.
 
 ---
 

@@ -123,7 +123,11 @@ export default function WhatsAppWidget() {
 
       {/* PC Chat Widget Container */}
       {isOpen && (
-        <div className="whatsapp-widget">
+        <div
+          className="whatsapp-widget"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+        >
           <div className="widget-header">
             <div className="widget-header-info">
               <div className="widget-avatar">MC</div>
@@ -135,7 +139,7 @@ export default function WhatsAppWidget() {
             <button className="widget-close" onClick={() => setIsOpen(false)}>✕</button>
           </div>
 
-          <div className="widget-body">
+          <div className="widget-body" data-lenis-prevent>
             <div className="widget-bubble-bot">
               Hi! Let us know your requirements. You can upload floor plans or drawings to get an accurate estimate quickly.
             </div>

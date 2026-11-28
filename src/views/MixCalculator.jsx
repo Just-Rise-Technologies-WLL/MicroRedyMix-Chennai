@@ -25,7 +25,12 @@ const SHAPE_CONFIGS = {
     title: 'Slabs, Square Footings, Beams, or Walls',
     grade: 'M20',
     rec: 'M20 or M25 (RCC) / M10–M15 (PCC)',
-    desc: 'Rectangular pads, floor slabs, beams, lintels, square footings, and retaining walls.'
+    desc: 'Rectangular pads, floor slabs, beams, lintels, square footings, and retaining walls.',
+    presets: [
+      { label: '5" Roof Slab (30×20 ft)', values: { length: 30, lengthUnit: 'ft', width: 20, widthUnit: 'ft', thickness: 5, thicknessUnit: 'in' }, qty: 1 },
+      { label: '6" Industrial Floor (10×8 m)', values: { length: 10, lengthUnit: 'm', width: 8, widthUnit: 'm', thickness: 15, thicknessUnit: 'cm' }, qty: 1 },
+      { label: 'Square Footing (5×5×1.5 ft × 8)', values: { length: 5, lengthUnit: 'ft', width: 5, widthUnit: 'ft', thickness: 1.5, thicknessUnit: 'ft' }, qty: 8 }
+    ]
   },
   column: {
     id: 'column',
@@ -33,7 +38,12 @@ const SHAPE_CONFIGS = {
     title: 'Hole, Column, or Round Pile Footings',
     grade: 'M25',
     rec: 'M25 or M30 (Columns & Piles)',
-    desc: 'Cylindrical pillars, bored cast-in-situ piles, post holes, and round piers.'
+    desc: 'Cylindrical pillars, bored cast-in-situ piles, post holes, and round piers.',
+    presets: [
+      { label: '12" Pillar × 6 nos', values: { diameter: 12, diameterUnit: 'in', height: 10, heightUnit: 'ft' }, qty: 6 },
+      { label: '450mm Pile (10m deep)', values: { diameter: 45, diameterUnit: 'cm', height: 10, heightUnit: 'm' }, qty: 4 },
+      { label: '600mm Bridge Pier', values: { diameter: 60, diameterUnit: 'cm', height: 6, heightUnit: 'm' }, qty: 2 }
+    ]
   },
   tube: {
     id: 'tube',
@@ -41,7 +51,11 @@ const SHAPE_CONFIGS = {
     title: 'Circular Slab or Hollow Tube / Ring',
     grade: 'M25',
     rec: 'M25 or M30',
-    desc: 'Circular pads, well steining rings, hollow concrete tubes, and annular foundations.'
+    desc: 'Circular pads, well steining rings, hollow concrete tubes, and annular foundations.',
+    presets: [
+      { label: 'Well Ring (2.5m OD / 2.0m ID)', values: { outerDia: 2.5, outerDiaUnit: 'm', innerDia: 2.0, innerDiaUnit: 'm', height: 3, heightUnit: 'm' }, qty: 1 },
+      { label: 'Solid Circular Pad (4m Dia)', values: { outerDia: 4, outerDiaUnit: 'm', innerDia: 0, innerDiaUnit: 'm', height: 20, heightUnit: 'cm' }, qty: 1 }
+    ]
   },
   curb: {
     id: 'curb',
@@ -49,7 +63,11 @@ const SHAPE_CONFIGS = {
     title: 'Curb and Gutter Barrier',
     grade: 'M20',
     rec: 'M20 or M25',
-    desc: 'Roadside kerbs, stormwater gutter pans, median barriers, and driveway edging.'
+    desc: 'Roadside kerbs, stormwater gutter pans, median barriers, and driveway edging.',
+    presets: [
+      { label: 'Standard Road Kerb (50m)', values: { curbDepth: 15, curbDepthUnit: 'cm', gutterWidth: 30, gutterWidthUnit: 'cm', curbHeight: 15, curbHeightUnit: 'cm', flagThickness: 15, flagThicknessUnit: 'cm', length: 50, lengthUnit: 'm' }, qty: 1 },
+      { label: 'Driveway Edging (100 ft)', values: { curbDepth: 6, curbDepthUnit: 'in', gutterWidth: 12, gutterWidthUnit: 'in', curbHeight: 6, curbHeightUnit: 'in', flagThickness: 5, flagThicknessUnit: 'in', length: 100, lengthUnit: 'ft' }, qty: 1 }
+    ]
   },
   stairs: {
     id: 'stairs',
@@ -57,7 +75,11 @@ const SHAPE_CONFIGS = {
     title: 'Solid Concrete Staircase & Landing',
     grade: 'M25',
     rec: 'M20 or M25',
-    desc: 'Cast-in-situ solid steps with risers, treads (run), and top landing platform.'
+    desc: 'Cast-in-situ solid steps with risers, treads (run), and top landing platform.',
+    presets: [
+      { label: '10-Step Residential (4 ft wide)', values: { run: 10, runUnit: 'in', rise: 6, riseUnit: 'in', width: 4, widthUnit: 'ft', platformDepth: 4, platformDepthUnit: 'ft', steps: 10 }, qty: 1 },
+      { label: '18-Step Commercial (1.5m wide)', values: { run: 30, runUnit: 'cm', rise: 15, riseUnit: 'cm', width: 1.5, widthUnit: 'm', platformDepth: 1.5, platformDepthUnit: 'm', steps: 18 }, qty: 1 }
+    ]
   }
 };
 
@@ -74,73 +96,73 @@ function ShapeDiagram({ shape }) {
 
   if (shape === 'slab') {
     return (
-      <svg viewBox="0 0 260 130" className="calc-diagram-svg" aria-hidden="true">
-        <polygon points="40,45 150,20 225,50 115,75" fill="rgba(255,167,38,0.12)" stroke={strokeBrand} strokeWidth="1.8" />
-        <polygon points="40,45 115,75 115,102 40,72" fill="rgba(255,167,38,0.06)" stroke={strokeBrand} strokeWidth="1.5" />
-        <polygon points="115,75 225,50 225,77 115,102" fill="rgba(255,167,38,0.18)" stroke={strokeBrand} strokeWidth="1.8" />
-        <line x1="35" y1="84" x2="110" y2="114" stroke={strokeSub} strokeDasharray="3 3" />
-        <text x="58" y="112" fill={textFill} fontSize="11" fontWeight="600">Width (w)</text>
-        <text x="165" y="102" fill={textFill} fontSize="11" fontWeight="600">Length (l)</text>
-        <text x="230" y="68" fill={textFill} fontSize="11" fontWeight="600">h</text>
+      <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
+        <polygon points="40,42 150,18 225,48 115,72" fill="rgba(255,167,38,0.12)" stroke={strokeBrand} strokeWidth="1.8" />
+        <polygon points="40,42 115,72 115,98 40,68" fill="rgba(255,167,38,0.06)" stroke={strokeBrand} strokeWidth="1.5" />
+        <polygon points="115,72 225,48 225,74 115,98" fill="rgba(255,167,38,0.18)" stroke={strokeBrand} strokeWidth="1.8" />
+        <line x1="35" y1="80" x2="110" y2="110" stroke={strokeSub} strokeDasharray="3 3" />
+        <text x="54" y="110" fill={textFill} fontSize="11" fontWeight="600">Width (w)</text>
+        <text x="162" y="100" fill={textFill} fontSize="11" fontWeight="600">Length (l)</text>
+        <text x="230" y="65" fill={textFill} fontSize="11" fontWeight="600">h</text>
       </svg>
     );
   }
 
   if (shape === 'column') {
     return (
-      <svg viewBox="0 0 260 130" className="calc-diagram-svg" aria-hidden="true">
-        <ellipse cx="130" cy="30" rx="52" ry="16" fill="rgba(255,167,38,0.18)" stroke={strokeBrand} strokeWidth="1.8" />
-        <path d="M78,30 L78,95 A52,16 0 0,0 182,95 L182,30" fill="rgba(255,167,38,0.09)" stroke={strokeBrand} strokeWidth="1.8" />
-        <ellipse cx="130" cy="95" rx="52" ry="16" fill="none" stroke={strokeSub} strokeDasharray="4 3" />
-        <line x1="78" y1="30" x2="182" y2="30" stroke={strokeSub} strokeDasharray="3 3" />
-        <text x="102" y="25" fill={textFill} fontSize="11" fontWeight="600">Diameter (d)</text>
-        <text x="190" y="68" fill={textFill} fontSize="11" fontWeight="600">Height (h)</text>
+      <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
+        <ellipse cx="130" cy="28" rx="50" ry="15" fill="rgba(255,167,38,0.18)" stroke={strokeBrand} strokeWidth="1.8" />
+        <path d="M80,28 L80,92 A50,15 0 0,0 180,92 L180,28" fill="rgba(255,167,38,0.09)" stroke={strokeBrand} strokeWidth="1.8" />
+        <ellipse cx="130" cy="92" rx="50" ry="15" fill="none" stroke={strokeSub} strokeDasharray="4 3" />
+        <line x1="80" y1="28" x2="180" y2="28" stroke={strokeSub} strokeDasharray="3 3" />
+        <text x="100" y="23" fill={textFill} fontSize="11" fontWeight="600">Diameter (d)</text>
+        <text x="188" y="65" fill={textFill} fontSize="11" fontWeight="600">Height (h)</text>
       </svg>
     );
   }
 
   if (shape === 'tube') {
     return (
-      <svg viewBox="0 0 260 130" className="calc-diagram-svg" aria-hidden="true">
-        <ellipse cx="130" cy="32" rx="60" ry="18" fill="rgba(255,167,38,0.16)" stroke={strokeBrand} strokeWidth="1.8" />
-        <ellipse cx="130" cy="32" rx="30" ry="9" fill="var(--color-bg-main)" stroke={strokeBrand} strokeWidth="1.5" />
-        <path d="M70,32 L70,96 A60,18 0 0,0 190,96 L190,32" fill="rgba(255,167,38,0.08)" stroke={strokeBrand} strokeWidth="1.8" />
-        <line x1="100" y1="32" x2="100" y2="96" stroke={strokeSub} strokeDasharray="3 3" />
-        <line x1="160" y1="32" x2="160" y2="96" stroke={strokeSub} strokeDasharray="3 3" />
-        <text x="95" y="16" fill={textFill} fontSize="10.5" fontWeight="600">Outer d₁ / Inner d₂</text>
-        <text x="196" y="68" fill={textFill} fontSize="11" fontWeight="600">Height (h)</text>
+      <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
+        <ellipse cx="130" cy="30" rx="58" ry="17" fill="rgba(255,167,38,0.16)" stroke={strokeBrand} strokeWidth="1.8" />
+        <ellipse cx="130" cy="30" rx="28" ry="8.5" fill="var(--color-bg-main)" stroke={strokeBrand} strokeWidth="1.5" />
+        <path d="M72,30 L72,92 A58,17 0 0,0 188,92 L188,30" fill="rgba(255,167,38,0.08)" stroke={strokeBrand} strokeWidth="1.8" />
+        <line x1="102" y1="30" x2="102" y2="92" stroke={strokeSub} strokeDasharray="3 3" />
+        <line x1="158" y1="30" x2="158" y2="92" stroke={strokeSub} strokeDasharray="3 3" />
+        <text x="95" y="15" fill={textFill} fontSize="10.5" fontWeight="600">Outer d₁ / Inner d₂</text>
+        <text x="194" y="65" fill={textFill} fontSize="11" fontWeight="600">Height (h)</text>
       </svg>
     );
   }
 
   if (shape === 'curb') {
     return (
-      <svg viewBox="0 0 260 130" className="calc-diagram-svg" aria-hidden="true">
-        <polygon points="55,25 95,25 95,70 185,70 185,100 55,100" fill="rgba(255,167,38,0.15)" stroke={strokeBrand} strokeWidth="1.8" />
-        <line x1="95" y1="25" x2="125" y2="12" stroke={strokeSub} strokeDasharray="3 3" />
-        <line x1="185" y1="70" x2="215" y2="57" stroke={strokeSub} strokeDasharray="3 3" />
-        <line x1="185" y1="100" x2="215" y2="87" stroke={strokeSub} strokeDasharray="3 3" />
-        <text x="50" y="19" fill={textFill} fontSize="10" fontWeight="600">Curb Depth</text>
-        <text x="102" y="52" fill={textFill} fontSize="10" fontWeight="600">Curb Ht</text>
-        <text x="115" y="66" fill={textFill} fontSize="10" fontWeight="600">Gutter Width</text>
-        <text x="190" y="92" fill={textFill} fontSize="10" fontWeight="600">Flag</text>
-        <text x="95" y="118" fill={textFill} fontSize="10.5" fontWeight="600">Length (l)</text>
+      <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
+        <polygon points="55,22 95,22 95,66 185,66 185,95 55,95" fill="rgba(255,167,38,0.15)" stroke={strokeBrand} strokeWidth="1.8" />
+        <line x1="95" y1="22" x2="125" y2="10" stroke={strokeSub} strokeDasharray="3 3" />
+        <line x1="185" y1="66" x2="215" y2="54" stroke={strokeSub} strokeDasharray="3 3" />
+        <line x1="185" y1="95" x2="215" y2="83" stroke={strokeSub} strokeDasharray="3 3" />
+        <text x="50" y="17" fill={textFill} fontSize="10" fontWeight="600">Curb Depth</text>
+        <text x="102" y="48" fill={textFill} fontSize="10" fontWeight="600">Curb Ht</text>
+        <text x="115" y="62" fill={textFill} fontSize="10" fontWeight="600">Gutter Width</text>
+        <text x="190" y="88" fill={textFill} fontSize="10" fontWeight="600">Flag</text>
+        <text x="95" y="114" fill={textFill} fontSize="10.5" fontWeight="600">Length (l)</text>
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 260 130" className="calc-diagram-svg" aria-hidden="true">
+    <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
       <polygon
-        points="45,102 45,82 80,82 80,62 115,62 115,42 150,42 150,24 210,24 210,102"
+        points="45,98 45,78 80,78 80,58 115,58 115,38 150,38 150,22 210,22 210,98"
         fill="rgba(255,167,38,0.15)"
         stroke={strokeBrand}
         strokeWidth="1.8"
       />
-      <text x="48" y="76" fill={textFill} fontSize="10" fontWeight="600">Run</text>
-      <text x="18" y="95" fill={textFill} fontSize="10" fontWeight="600">Rise</text>
-      <text x="152" y="18" fill={textFill} fontSize="10" fontWeight="600">Platform Depth</text>
-      <text x="105" y="118" fill={textFill} fontSize="10.5" fontWeight="600">Width (w) × Steps</text>
+      <text x="48" y="72" fill={textFill} fontSize="10" fontWeight="600">Run</text>
+      <text x="18" y="91" fill={textFill} fontSize="10" fontWeight="600">Rise</text>
+      <text x="152" y="16" fill={textFill} fontSize="10" fontWeight="600">Platform Depth</text>
+      <text x="102" y="114" fill={textFill} fontSize="10.5" fontWeight="600">Width (w) × Steps</text>
     </svg>
   );
 }
@@ -226,6 +248,15 @@ export default function MixCalculator() {
     }
   }, []);
 
+  const applyPreset = (preset) => {
+    setQuantity(preset.qty || 1);
+    if (activeShape === 'slab') setSlab((p) => ({ ...p, ...preset.values }));
+    else if (activeShape === 'column') setColumn((p) => ({ ...p, ...preset.values }));
+    else if (activeShape === 'tube') setTube((p) => ({ ...p, ...preset.values }));
+    else if (activeShape === 'curb') setCurb((p) => ({ ...p, ...preset.values }));
+    else if (activeShape === 'stairs') setStairs((p) => ({ ...p, ...preset.values }));
+  };
+
   const calculation = useMemo(() => {
     const qty = Math.max(1, parseInt(quantity, 10) || 1);
     const wastePct = Math.max(0, parseFloat(waste) || 0);
@@ -274,8 +305,6 @@ export default function MixCalculator() {
       const platformM = toMeters(stairs.platformDepth, stairs.platformDepthUnit);
       const n = Math.max(1, parseInt(stairs.steps, 10) || 1);
 
-      // Calculator.net solid staircase formula:
-      // Steps 1..(n-1) have tread depth = run and height = i * rise; top step n uses platformDepth at height = n * rise
       const stepsSumVolume = runM * widthM * riseM * (((n - 1) * n) / 2);
       const platformVolume = platformM * widthM * (n * riseM);
       netCubicMeters = (stepsSumVolume + platformVolume) * qty;
@@ -285,7 +314,7 @@ export default function MixCalculator() {
     const totalCubicMeters = netCubicMeters * (1 + wastePct / 100);
     const totalCubicFeet = totalCubicMeters * 35.3146667;
     const totalCubicYards = totalCubicMeters * 1.30795062;
-    const estimatedTons = totalCubicMeters * 2.4; // Standard wet RMC ~2,400 kg/m³
+    const estimatedTons = totalCubicMeters * 2.4;
     const estimatedKg = totalCubicMeters * 2400;
     const truckloads = totalCubicMeters > 0 ? Math.ceil(totalCubicMeters / 7) : 0;
 
@@ -351,14 +380,14 @@ export default function MixCalculator() {
       <div className="vector-glow vector-glow-orange" style={{ top: '10%', right: '15%' }} />
 
       <div className="container">
-        <div className="section-title reveal">
+        <div className="section-title calc-page-heading reveal">
           <h2>Concrete <span>Mix Calculator</span></h2>
           <p>
             Calculate accurate ready-mix concrete volume in Cubic Meters, Cubic Feet, and Cubic Yards across slabs, columns, circular rings, curbs, and staircases.
           </p>
         </div>
 
-        {/* 5 Shape Selector Tabs */}
+        {/* 5 Shape Selector Segmented Bar */}
         <div className="calc-shape-tabs reveal" role="tablist" aria-label="Concrete structure shapes">
           {Object.values(SHAPE_CONFIGS).map((cfg) => (
             <button
@@ -374,232 +403,253 @@ export default function MixCalculator() {
           ))}
         </div>
 
-        <div className="calculator-box reveal" style={{ marginTop: '1.75rem' }}>
-          <div className="calc-shape-header">
-            <div>
-              <h3>{currentConfig.title}</h3>
-              <p>{currentConfig.desc}</p>
-            </div>
-            <ShapeDiagram shape={activeShape} />
-          </div>
-
+        {/* Redesigned 2-Column Top-Aligned Engineering Cockpit */}
+        <div className="calculator-box reveal">
           <div className="calc-grid">
-            {/* Dynamic Shape Inputs */}
-            <div className="calc-inputs">
-              {activeShape === 'slab' && (
-                <>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Length (l)"
-                      value={slab.length}
-                      onValueChange={(v) => setSlab((p) => ({ ...p, length: v }))}
-                      unit={slab.lengthUnit}
-                      onUnitChange={(u) => setSlab((p) => ({ ...p, lengthUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Width (w)"
-                      value={slab.width}
-                      onValueChange={(v) => setSlab((p) => ({ ...p, width: v }))}
-                      unit={slab.widthUnit}
-                      onUnitChange={(u) => setSlab((p) => ({ ...p, widthUnit: u }))}
-                    />
-                  </div>
-                  <DimensionField
-                    label="Thickness or Height (h)"
-                    value={slab.thickness}
-                    onValueChange={(v) => setSlab((p) => ({ ...p, thickness: v }))}
-                    unit={slab.thicknessUnit}
-                    onUnitChange={(u) => setSlab((p) => ({ ...p, thicknessUnit: u }))}
-                  />
-                </>
-              )}
-
-              {activeShape === 'column' && (
-                <div className="calc-two-col">
-                  <DimensionField
-                    label="Diameter (d)"
-                    value={column.diameter}
-                    onValueChange={(v) => setColumn((p) => ({ ...p, diameter: v }))}
-                    unit={column.diameterUnit}
-                    onUnitChange={(u) => setColumn((p) => ({ ...p, diameterUnit: u }))}
-                  />
-                  <DimensionField
-                    label="Depth or Height (h)"
-                    value={column.height}
-                    onValueChange={(v) => setColumn((p) => ({ ...p, height: v }))}
-                    unit={column.heightUnit}
-                    onUnitChange={(u) => setColumn((p) => ({ ...p, heightUnit: u }))}
-                  />
-                </div>
-              )}
-
-              {activeShape === 'tube' && (
-                <>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Outer Diameter (d₁)"
-                      value={tube.outerDia}
-                      onValueChange={(v) => setTube((p) => ({ ...p, outerDia: v }))}
-                      unit={tube.outerDiaUnit}
-                      onUnitChange={(u) => setTube((p) => ({ ...p, outerDiaUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Inner Diameter (d₂)"
-                      value={tube.innerDia}
-                      onValueChange={(v) => setTube((p) => ({ ...p, innerDia: v }))}
-                      unit={tube.innerDiaUnit}
-                      onUnitChange={(u) => setTube((p) => ({ ...p, innerDiaUnit: u }))}
-                    />
-                  </div>
-                  <DimensionField
-                    label="Length or Height (h)"
-                    value={tube.height}
-                    onValueChange={(v) => setTube((p) => ({ ...p, height: v }))}
-                    unit={tube.heightUnit}
-                    onUnitChange={(u) => setTube((p) => ({ ...p, heightUnit: u }))}
-                  />
-                </>
-              )}
-
-              {activeShape === 'curb' && (
-                <>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Curb Depth"
-                      value={curb.curbDepth}
-                      onValueChange={(v) => setCurb((p) => ({ ...p, curbDepth: v }))}
-                      unit={curb.curbDepthUnit}
-                      onUnitChange={(u) => setCurb((p) => ({ ...p, curbDepthUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Gutter Width"
-                      value={curb.gutterWidth}
-                      onValueChange={(v) => setCurb((p) => ({ ...p, gutterWidth: v }))}
-                      unit={curb.gutterWidthUnit}
-                      onUnitChange={(u) => setCurb((p) => ({ ...p, gutterWidthUnit: u }))}
-                    />
-                  </div>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Curb Height"
-                      value={curb.curbHeight}
-                      onValueChange={(v) => setCurb((p) => ({ ...p, curbHeight: v }))}
-                      unit={curb.curbHeightUnit}
-                      onUnitChange={(u) => setCurb((p) => ({ ...p, curbHeightUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Flag Thickness"
-                      value={curb.flagThickness}
-                      onValueChange={(v) => setCurb((p) => ({ ...p, flagThickness: v }))}
-                      unit={curb.flagThicknessUnit}
-                      onUnitChange={(u) => setCurb((p) => ({ ...p, flagThicknessUnit: u }))}
-                    />
-                  </div>
-                  <DimensionField
-                    label="Length (l)"
-                    value={curb.length}
-                    onValueChange={(v) => setCurb((p) => ({ ...p, length: v }))}
-                    unit={curb.lengthUnit}
-                    onUnitChange={(u) => setCurb((p) => ({ ...p, lengthUnit: u }))}
-                  />
-                </>
-              )}
-
-              {activeShape === 'stairs' && (
-                <>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Run (Tread Depth)"
-                      value={stairs.run}
-                      onValueChange={(v) => setStairs((p) => ({ ...p, run: v }))}
-                      unit={stairs.runUnit}
-                      onUnitChange={(u) => setStairs((p) => ({ ...p, runUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Rise (Step Height)"
-                      value={stairs.rise}
-                      onValueChange={(v) => setStairs((p) => ({ ...p, rise: v }))}
-                      unit={stairs.riseUnit}
-                      onUnitChange={(u) => setStairs((p) => ({ ...p, riseUnit: u }))}
-                    />
-                  </div>
-                  <div className="calc-two-col">
-                    <DimensionField
-                      label="Stair Width"
-                      value={stairs.width}
-                      onValueChange={(v) => setStairs((p) => ({ ...p, width: v }))}
-                      unit={stairs.widthUnit}
-                      onUnitChange={(u) => setStairs((p) => ({ ...p, widthUnit: u }))}
-                    />
-                    <DimensionField
-                      label="Platform / Landing Depth"
-                      value={stairs.platformDepth}
-                      onValueChange={(v) => setStairs((p) => ({ ...p, platformDepth: v }))}
-                      unit={stairs.platformDepthUnit}
-                      onUnitChange={(u) => setStairs((p) => ({ ...p, platformDepthUnit: u }))}
-                    />
-                  </div>
-                  <div className="calc-input-group">
-                    <label>Number of Steps (Risers)</label>
-                    <div className="calc-input-row">
-                      <input
-                        type="number"
-                        min="1"
-                        max="200"
-                        step="1"
-                        value={stairs.steps}
-                        onChange={(e) => setStairs((p) => ({ ...p, steps: e.target.value }))}
-                      />
-                      <span className="calc-unit">steps</span>
+            {/* LEFT COLUMN: Blueprint Info + Presets + Dynamic Inputs (Zero Dead Space) */}
+            <div className="calc-left-panel">
+              <div className="calc-blueprint-banner">
+                <div className="calc-blueprint-copy">
+                  <span className="calc-eyebrow-tag">IS 456 Geometry • {currentConfig.grade} Recommended</span>
+                  <h3>{currentConfig.title}</h3>
+                  <p>{currentConfig.desc}</p>
+                  {currentConfig.presets && (
+                    <div className="calc-presets-row">
+                      <span className="calc-presets-label">Quick Presets:</span>
+                      {currentConfig.presets.map((preset, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className="calc-preset-chip"
+                          onClick={() => applyPreset(preset)}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
                     </div>
-                  </div>
-                </>
-              )}
-
-              {/* Common Quantity & Waste Margin */}
-              <div className="calc-two-col">
-                <div className="calc-input-group">
-                  <label>Quantity (Identical Units)</label>
-                  <div className="calc-input-row">
-                    <input
-                      type="number"
-                      min="1"
-                      step="1"
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                    />
-                    <span className="calc-unit">nos</span>
-                  </div>
+                  )}
                 </div>
-
-                <div className="calc-input-group">
-                  <label>Waste / Spillage Margin</label>
-                  <div className="calc-input-row">
-                    <input
-                      type="number"
-                      min="0"
-                      max="30"
-                      step="1"
-                      value={waste}
-                      onChange={(e) => setWaste(e.target.value)}
-                    />
-                    <span className="calc-unit">%</span>
-                  </div>
-                </div>
+                <ShapeDiagram shape={activeShape} />
               </div>
 
-              {calculation.validationError && (
-                <div className="form-alert error" style={{ marginBottom: 0 }}>
-                  {calculation.validationError}
+              <div className="calc-inputs-card">
+                <div className="calc-inputs">
+                  {activeShape === 'slab' && (
+                    <>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Length (l)"
+                          value={slab.length}
+                          onValueChange={(v) => setSlab((p) => ({ ...p, length: v }))}
+                          unit={slab.lengthUnit}
+                          onUnitChange={(u) => setSlab((p) => ({ ...p, lengthUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Width (w)"
+                          value={slab.width}
+                          onValueChange={(v) => setSlab((p) => ({ ...p, width: v }))}
+                          unit={slab.widthUnit}
+                          onUnitChange={(u) => setSlab((p) => ({ ...p, widthUnit: u }))}
+                        />
+                      </div>
+                      <DimensionField
+                        label="Thickness or Height (h)"
+                        value={slab.thickness}
+                        onValueChange={(v) => setSlab((p) => ({ ...p, thickness: v }))}
+                        unit={slab.thicknessUnit}
+                        onUnitChange={(u) => setSlab((p) => ({ ...p, thicknessUnit: u }))}
+                      />
+                    </>
+                  )}
+
+                  {activeShape === 'column' && (
+                    <div className="calc-two-col">
+                      <DimensionField
+                        label="Diameter (d)"
+                        value={column.diameter}
+                        onValueChange={(v) => setColumn((p) => ({ ...p, diameter: v }))}
+                        unit={column.diameterUnit}
+                        onUnitChange={(u) => setColumn((p) => ({ ...p, diameterUnit: u }))}
+                      />
+                      <DimensionField
+                        label="Depth or Height (h)"
+                        value={column.height}
+                        onValueChange={(v) => setColumn((p) => ({ ...p, height: v }))}
+                        unit={column.heightUnit}
+                        onUnitChange={(u) => setColumn((p) => ({ ...p, heightUnit: u }))}
+                      />
+                    </div>
+                  )}
+
+                  {activeShape === 'tube' && (
+                    <>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Outer Diameter (d₁)"
+                          value={tube.outerDia}
+                          onValueChange={(v) => setTube((p) => ({ ...p, outerDia: v }))}
+                          unit={tube.outerDiaUnit}
+                          onUnitChange={(u) => setTube((p) => ({ ...p, outerDiaUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Inner Diameter (d₂)"
+                          value={tube.innerDia}
+                          onValueChange={(v) => setTube((p) => ({ ...p, innerDia: v }))}
+                          unit={tube.innerDiaUnit}
+                          onUnitChange={(u) => setTube((p) => ({ ...p, innerDiaUnit: u }))}
+                        />
+                      </div>
+                      <DimensionField
+                        label="Length or Height (h)"
+                        value={tube.height}
+                        onValueChange={(v) => setTube((p) => ({ ...p, height: v }))}
+                        unit={tube.heightUnit}
+                        onUnitChange={(u) => setTube((p) => ({ ...p, heightUnit: u }))}
+                      />
+                    </>
+                  )}
+
+                  {activeShape === 'curb' && (
+                    <>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Curb Depth"
+                          value={curb.curbDepth}
+                          onValueChange={(v) => setCurb((p) => ({ ...p, curbDepth: v }))}
+                          unit={curb.curbDepthUnit}
+                          onUnitChange={(u) => setCurb((p) => ({ ...p, curbDepthUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Gutter Width"
+                          value={curb.gutterWidth}
+                          onValueChange={(v) => setCurb((p) => ({ ...p, gutterWidth: v }))}
+                          unit={curb.gutterWidthUnit}
+                          onUnitChange={(u) => setCurb((p) => ({ ...p, gutterWidthUnit: u }))}
+                        />
+                      </div>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Curb Height"
+                          value={curb.curbHeight}
+                          onValueChange={(v) => setCurb((p) => ({ ...p, curbHeight: v }))}
+                          unit={curb.curbHeightUnit}
+                          onUnitChange={(u) => setCurb((p) => ({ ...p, curbHeightUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Flag Thickness"
+                          value={curb.flagThickness}
+                          onValueChange={(v) => setCurb((p) => ({ ...p, flagThickness: v }))}
+                          unit={curb.flagThicknessUnit}
+                          onUnitChange={(u) => setCurb((p) => ({ ...p, flagThicknessUnit: u }))}
+                        />
+                      </div>
+                      <DimensionField
+                        label="Length (l)"
+                        value={curb.length}
+                        onValueChange={(v) => setCurb((p) => ({ ...p, length: v }))}
+                        unit={curb.lengthUnit}
+                        onUnitChange={(u) => setCurb((p) => ({ ...p, lengthUnit: u }))}
+                      />
+                    </>
+                  )}
+
+                  {activeShape === 'stairs' && (
+                    <>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Run (Tread Depth)"
+                          value={stairs.run}
+                          onValueChange={(v) => setStairs((p) => ({ ...p, run: v }))}
+                          unit={stairs.runUnit}
+                          onUnitChange={(u) => setStairs((p) => ({ ...p, runUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Rise (Step Height)"
+                          value={stairs.rise}
+                          onValueChange={(v) => setStairs((p) => ({ ...p, rise: v }))}
+                          unit={stairs.riseUnit}
+                          onUnitChange={(u) => setStairs((p) => ({ ...p, riseUnit: u }))}
+                        />
+                      </div>
+                      <div className="calc-two-col">
+                        <DimensionField
+                          label="Stair Width"
+                          value={stairs.width}
+                          onValueChange={(v) => setStairs((p) => ({ ...p, width: v }))}
+                          unit={stairs.widthUnit}
+                          onUnitChange={(u) => setStairs((p) => ({ ...p, widthUnit: u }))}
+                        />
+                        <DimensionField
+                          label="Platform / Landing Depth"
+                          value={stairs.platformDepth}
+                          onValueChange={(v) => setStairs((p) => ({ ...p, platformDepth: v }))}
+                          unit={stairs.platformDepthUnit}
+                          onUnitChange={(u) => setStairs((p) => ({ ...p, platformDepthUnit: u }))}
+                        />
+                      </div>
+                      <div className="calc-input-group">
+                        <label>Number of Steps (Risers)</label>
+                        <div className="calc-input-row">
+                          <input
+                            type="number"
+                            min="1"
+                            max="200"
+                            step="1"
+                            value={stairs.steps}
+                            onChange={(e) => setStairs((p) => ({ ...p, steps: e.target.value }))}
+                          />
+                          <span className="calc-unit">steps</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Common Quantity & Waste Margin */}
+                  <div className="calc-two-col">
+                    <div className="calc-input-group">
+                      <label>Quantity (Identical Units)</label>
+                      <div className="calc-input-row">
+                        <input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={quantity}
+                          onChange={(e) => setQuantity(e.target.value)}
+                        />
+                        <span className="calc-unit">nos</span>
+                      </div>
+                    </div>
+
+                    <div className="calc-input-group">
+                      <label>Waste / Spillage Margin</label>
+                      <div className="calc-input-row">
+                        <input
+                          type="number"
+                          min="0"
+                          max="30"
+                          step="1"
+                          value={waste}
+                          onChange={(e) => setWaste(e.target.value)}
+                        />
+                        <span className="calc-unit">%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {calculation.validationError && (
+                    <div className="form-alert error" style={{ marginBottom: 0 }}>
+                      {calculation.validationError}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
 
-            {/* Output Breakdown Box */}
+            {/* RIGHT COLUMN: Flush Top-Aligned Sticky Output & Dispatch Card */}
             <div className="calc-result-box">
               <h4>Required Concrete Volume</h4>
               <div className="calc-result-value">{calculation.volume}</div>
-              <div className="calc-result-desc" style={{ marginBottom: '1rem' }}>
+              <div className="calc-result-desc">
                 Cubic Meters (m³ / Cu.m) {calculation.wastePct > 0 ? `(incl. ${calculation.wastePct}% waste)` : '(Net)'}
               </div>
 

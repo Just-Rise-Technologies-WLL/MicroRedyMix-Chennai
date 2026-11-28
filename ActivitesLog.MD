@@ -4,6 +4,17 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 28-11-2026 | 10.10 AM — Added `vercel.json` SPA Rewrite Config
+- **Added:** `vercel.json` — Configured SPA rewrite rule (`"source": "/((?!api/).*)"` -> `"/index.html"`) to prevent `404 NOT_FOUND` on direct navigation or page refresh across all React Router routes on Vercel while preserving `public/.htaccess` for Apache/cPanel.
+
+---
+
+## 28-11-2026 | 10.02 AM — Mix Calculator Cockpit Redesign & WhatsApp Chat Scroll Fix
+- **Updated:** `src/views/MixCalculator.jsx` & `src/index.css` — Redesigned `/calculator` into a flush top-aligned (`align-items: start`) 2-column cockpit eliminating the empty gap above input fields, embedding the SVG blueprint + 1-click site presets (`5" Roof Slab`, `12" Pillar`, etc.) directly in the left column, and pairing it with a compact sticky result & enquiry card that fits cleanly above the laptop fold.
+- **Updated:** `src/components/WhatsAppWidget.jsx` & `src/index.css` — Added `data-lenis-prevent`, wheel event isolation, and `overscroll-behavior: contain` so desktop WhatsApp chat form scrolls smoothly with mouse wheel and MacBook trackpad.
+
+---
+
 ## 28-11-2026 | 09.25 AM — `Decode` Dual-Tier WebP & 60fps LERP Scroll-Canvas Optimization
 - **Updated:** `scripts/extract_frames.py` & added `scripts/optimize_assets.py` — Converted all 180 hero scroll frames into Dual-Tier WebP (`public/video-frames-low/*.webp` at `480×270` + `public/video-frames/*.webp` at `1280×720` HD), converted all 6 `src/assets/` PNGs to `.webp`, and converted all 33 raster client logos in `public/client-logos/` to `.webp`.
 - **Updated:** `src/components/Hero.jsx` — Implemented Priority-1 standalone first-frame paint, throttled 6-connection low-res batch streaming, gentle 4-connection background HD upgrade streaming (`hd || low`), 60fps inertial LERP frame smoothing (`0.18`), and direct DOM ref updates eliminating React `setState` re-renders during scroll.
