@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import logoImg from '../assets/logo.png';
+import { useQuoteModal } from '../context/QuoteModalContext';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileActive, setMobileActive] = useState(false);
   const location = useLocation();
+  const { openQuoteModal } = useQuoteModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,7 +74,19 @@ export default function Navbar() {
             <NavLink to="/infrastructure">Infrastructure</NavLink>
           </li>
           <li className="nav-item">
-            <NavLink to="/contact" className="cta-button">Get a Quote</NavLink>
+            <NavLink to="/contact">Contact Us</NavLink>
+          </li>
+          <li className="nav-item">
+            <button
+              type="button"
+              className="cta-button"
+              onClick={() => {
+                setMobileActive(false);
+                openQuoteModal();
+              }}
+            >
+              Get a Quote
+            </button>
           </li>
         </ul>
       </div>

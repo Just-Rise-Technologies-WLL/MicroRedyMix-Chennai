@@ -4,7 +4,7 @@ import plantHero from '../assets/concrete_plant_hero.png';
 import fleetImg from '../assets/concrete_fleet.png';
 import structureImg from '../assets/concrete_structure.png';
 
-const TOTAL_FRAMES = 120;
+const TOTAL_FRAMES = 180;
 
 const slides = [
   {
@@ -119,43 +119,51 @@ export default function Hero() {
       const progress = Math.min(Math.max(-rect.top / totalScrollable, 0), 1);
 
       // Exact Timeline Keyframe Logic:
-      // 1. Slide 0 (Quality): progress 0.0 -> 0.08 (Visible on load, fades out 0.02 -> 0.08)
-      // 2. Full Uninterrupted Video Scrubbing: progress 0.08 -> 0.60 (Overlay = 0, Frame 1 -> Frame 120 plays cleanly!)
-      // 3. Slide 1 (Fleet): progress 0.60 -> 0.80 (Frame 120 held; fades in 0.60->0.68, visible till 0.72, fades out 0.72->0.80)
-      // 4. Slide 2 (Precision): progress 0.80 -> 1.0 (Frame 120 held; fades in 0.80->0.92, visible till 1.0 end)
+      // 1. Slide 0 (Quality): progress 0.0 -> 0.07 (Visible on load, fades out 0.02 -> 0.07)
+      // 2. Full Uninterrupted Video Scrubbing: progress 0.07 -> 0.62
+      //    (Overlay = 0: Video 1 truck moving -> Zoom-in transition -> Video 2 camera pan across real plant)
+      // 3. Slide 1 (Fleet): progress 0.62 -> 0.81 (Frame 180 held; dark background fades in immediately at 0.62 and stays dark)
+      // 4. Slide 2 (Precision): progress 0.81 -> 1.0 (Frame 180 held under dark background; fades in 0.81->0.91, visible till 1.0)
 
       let activeSlide = 0;
       let opacity = 0;
       let targetFrame = 0;
+      let bgOverlay = 0;
 
-      if (progress <= 0.08) {
+      if (progress <= 0.07) {
         activeSlide = 0;
         targetFrame = 0;
         if (progress <= 0.02) {
           opacity = 1;
         } else {
-          opacity = 1 - (progress - 0.02) / 0.06;
+          opacity = 1 - (progress - 0.02) / 0.05;
         }
-      } else if (progress > 0.08 && progress < 0.60) {
+        bgOverlay = opacity * 0.85;
+      } else if (progress > 0.07 && progress < 0.62) {
         activeSlide = 0;
-        opacity = 0; // Pure video focus! 100% bright, zero dark overlay
-        const videoRatio = (progress - 0.08) / 0.52;
+        opacity = 0; // Pure unobstructed 2-video scrubbing!
+        bgOverlay = 0;
+        const videoRatio = Math.min((progress - 0.07) / 0.55, 1);
         targetFrame = Math.min(Math.floor(videoRatio * TOTAL_FRAMES), TOTAL_FRAMES - 1);
-      } else if (progress >= 0.60 && progress <= 0.80) {
+      } else if (progress >= 0.62 && progress <= 0.81) {
         activeSlide = 1;
-        targetFrame = TOTAL_FRAMES - 1; // Hold on final video frame 120
-        if (progress < 0.68) {
-          opacity = (progress - 0.60) / 0.08;
-        } else if (progress <= 0.72) {
+        targetFrame = TOTAL_FRAMES - 1; // Hold on final plant frame 180
+        if (progress < 0.69) {
+          opacity = (progress - 0.62) / 0.07;
+          bgOverlay = opacity * 0.92; // Smoothly darken immediately after video finishes
+        } else if (progress <= 0.75) {
           opacity = 1;
+          bgOverlay = 0.92;
         } else {
-          opacity = 1 - (progress - 0.72) / 0.08;
+          opacity = 1 - (progress - 0.75) / 0.06;
+          bgOverlay = 0.92; // Stay continuously dark between Slide 1 & Slide 2
         }
       } else {
         activeSlide = 2;
-        targetFrame = TOTAL_FRAMES - 1; // Hold on final video frame 120
-        if (progress < 0.92) {
-          opacity = (progress - 0.80) / 0.12;
+        targetFrame = TOTAL_FRAMES - 1; // Hold on final plant frame 180
+        bgOverlay = 0.92; // Stay continuously dark till next section
+        if (progress < 0.91) {
+          opacity = (progress - 0.81) / 0.10;
         } else {
           opacity = 1;
         }
@@ -164,7 +172,7 @@ export default function Hero() {
       currentFrameRef.current = targetFrame;
       setCurrentSlide(activeSlide);
       setContentOpacity(Math.min(Math.max(opacity, 0), 1));
-      setOverlayOpacity(Math.min(Math.max(opacity * 0.85, 0), 0.85));
+      setOverlayOpacity(Math.min(Math.max(bgOverlay, 0), 0.95));
       setContentTransform((1 - opacity) * 20);
     };
 
@@ -195,8 +203,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="hero-scroll-wrapper" style={{ position: 'relative', height: '350vh' }}>
-      <section id="home" className="hero-section hero-sticky-container" style={{ position: 'sticky', top: 0, height: '100vh', height: '100dvh', width: '100%', overflow: 'hidden', zIndex: 1 }}>
+    <div ref={wrapperRef} className="hero-scroll-wrapper" style={{ position: 'relative', height: '420vh' }}>
+      <section id="home" className="hero-section hero-sticky-container" style={{ position: 'sticky', top: 0, width: '100%', overflow: 'hidden', zIndex: 1 }}>
         {/* Canvas Scrollytelling Layer */}
         <div className="hero-video-container">
           <canvas ref={canvasRef} className="hero-background-canvas" />

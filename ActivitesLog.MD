@@ -1,0 +1,50 @@
+# Activities Log
+
+Chronological log of features, UI updates, and architectural changes.
+
+---
+
+## 28-11-2026 | 09.11 AM — Hero Video 2 Swapped to 2.8s Plant Pan (`Option B` Direct Dark Overlay)
+- **Updated:** `scripts/extract_frames.py` — Replaced Video 2 with `Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4` (`Frames 1..102` Truck Moving -> `Frames 103..120` Optical Zoom-In Transition -> `Frames 121..180` Live Plant Camera Pan) without a standalone logo end-card.
+- **Updated:** `src/components/Hero.jsx` — Tuned scroll timeline (`0.62 -> 1.00`) so the `0.92` dark background overlay fades in immediately upon completing Video 2 and stays continuously dark across Slides 2 & 3.
+
+---
+
+## 28-11-2026 | 08.31 AM — Trusted Clients Logo Grid with One-by-One Smooth Staggered Animation
+- **Added:** `scripts/prepare_client_logos.py` & `public/client-logos/` — Deduplicated and normalized all 34 unique client logos from `Client Logo/` (filtered `thumb.avif` and 3 duplicate format pairs, trimmed excess whitespace margins, downsampled oversized images to `<= 420x240` for smooth 60fps rendering).
+- **Updated:** `src/views/Home.jsx` & `src/index.css` — Replaced text chips in `#clients` with a responsive uniform white-card client logo grid triggered by an `IntersectionObserver` that reveals each card one-by-one (`55ms` sequential stagger, `cubic-bezier(0.22, 1, 0.36, 1)`) with instant hover lift/glow.
+
+---
+
+## 28-11-2026 | 08.15 AM — Dark Background End-Card & Post-Video Overlay in Hero Scroll
+- **Updated:** `scripts/extract_frames.py` — Replaced the white end-card fade in Video 2 (`frames 147–180`) with a `#111317` luxury dark charcoal background + warm ambient spotlight displaying the official `src/assets/logo.png`.
+- **Updated:** `src/components/Hero.jsx` — Decoupled post-video `bgOverlay` from slide text transitions so the background remains continuously dark after the video finishes.
+
+---
+
+## 28-11-2026 | 08.08 AM — Home Hero Scroll Video Replacement (2-Video Zoom-In Transition)
+- **Updated:** `scripts/extract_frames.py` — Built a two-video scrollytelling frame pipeline backing up previous frames to `public/video-frames-backup/` and combining `Truck_moving_in_arrow_direction_275d3de9_t0-6.2_1080p.mp4` + optical zoom-in transition + `Slow_motion_camera_movement_logo_b2a049a2_1080p.mp4` into `180` optimized 16:9 JPEG scroll frames (`public/video-frames/frame_001.jpg` … `frame_180.jpg`) and `public/video/combined_hero_scroll.mp4`.
+- **Updated:** `src/components/Hero.jsx` & `src/index.css` — Set `TOTAL_FRAMES = 180`, adjusted scroll track height to `420vh`, tuned keyframe timeline (`0.07 -> 0.66` unobstructed scrubbing + clean logo hold), strengthened dark overlay contrast over the final white logo frame for Slides 2 & 3, and resolved the duplicate `height` inline style warning.
+
+---
+
+## 28-11-2026 | 06.16 AM — Multi-Shape Concrete Mix Calculator Upgrade (Calculator.net Formulas)
+- **Updated:** `src/views/MixCalculator.jsx` — Upgraded from a single rectangular formula to all 5 Calculator.net structural geometries:
+  1. Slabs, Square Footings, Beams, or Walls ($l \times w \times h \times q$)
+  2. Hole, Round Column, or Pile Footings ($\pi r^2 h \times q$)
+  3. Circular Slab or Hollow Tube / Ring ($\pi (R_1^2 - R_2^2) h \times q$)
+  4. Curb & Gutter Barrier ($[c_d(c_h + f_t) + g_w f_t] \times l \times q$)
+  5. Solid Concrete Staircase & Landing ($w \times q \times [\sum_{i=1}^{n-1}(r \cdot i \cdot s) + p \cdot n \cdot s]$)
+- **Added:** Per-input unit conversion (`m`, `cm`, `ft`, `in`, `yd`), `Quantity` multiplier, inline SVG dimension blueprints, multi-unit outputs (`Cu.m`, `Cu.ft`, `Cu.yd`, Wet Weight in Tons/kg, Transit Mixer Loads), and a **Combined Project Estimate List** that sends itemized multi-structure totals directly to `QuoteModal`.
+- **Updated:** `src/index.css` & `TechnicalDocument.md`.
+
+---
+
+## 28-11-2026 | 06.10 AM — Contact Us Page & "Get a Quote" Popup Modal
+- **Added:** `src/context/QuoteModalContext.jsx` and `src/components/QuoteModal.jsx` to provide a global glassmorphism **"Get a Quote"** popup modal (`z-index: 2000`, `data-lenis-prevent` scroll isolation, `ESC` & backdrop close, pre-fill support, and submission to `POST /api/contact.php`).
+- **Updated:** `src/components/Navbar.jsx` — Added **Contact Us** (`/contact`) navigation link and converted **Get a Quote** CTA into a popup trigger.
+- **Updated:** `src/App.jsx` — Wrapped app in `QuoteModalProvider`, mounted `<QuoteModal />`, and added **Contact Us** link in Footer Quick Links.
+- **Updated:** `src/components/ContactForm.jsx` — Retained existing `/contact` layout and updated heading & SEO metadata to **Contact Us**.
+- **Updated:** `src/views/Home.jsx` & `src/views/MixCalculator.jsx` — Connected *"Request Instant Quote"* and *"Send Order Enquiry"* (with pre-filled volume, grade, and dimensions) to open the Quote Popup Modal.
+- **Updated:** `src/index.css` — Added `.quote-modal-*` styles and responsive `.nav-menu` spacing so all navbar items fit cleanly across desktop and mobile viewports.
+- **Initialized:** `TechnicalDocument.md`, `ErrorFixLog.MD`, and `ActivitesLog.MD`.

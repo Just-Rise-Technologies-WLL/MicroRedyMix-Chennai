@@ -22,10 +22,10 @@ export default function ContactForm() {
   const [status, setStatus] = useState(null); // { type: 'success'|'error', text: '' }
 
   useEffect(() => {
-    document.title = "Get a Free Quote | Micro ReadyMix Concrete Chennai";
+    document.title = "Contact Us | Micro ReadyMix Concrete Chennai";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', "Request a free ready-mix concrete quotation for your project. Contact our Poonamallee and Mambakkam plant sales engineers.");
+      metaDesc.setAttribute('content', "Contact Micro ReadyMix Concrete Chennai. Reach our Poonamallee and Mambakkam batching plants, call +91 82207 96037, or send us an enquiry.");
     }
   }, []);
 
@@ -120,7 +120,7 @@ export default function ContactForm() {
 
       <div className="container">
         <div className="section-title reveal">
-          <h2>Request a <span>Free Quote</span></h2>
+          <h2>Contact <span>Us</span></h2>
           <p>Get in touch with our sales and engineering team. Fill out the form or reach out via phone or email.</p>
         </div>
 

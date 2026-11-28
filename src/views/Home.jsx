@@ -1,18 +1,70 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Hero from '../components/Hero';
 import { Link } from 'react-router-dom';
+import { useQuoteModal } from '../context/QuoteModalContext';
 
-const clientNames = [
-  'ACE Structural Engineering', 'Adith Value Homes', 'aindro', 'Amudha Civil Construction',
-  'Anussh Builders', 'AVP & Associates', 'Build Craft', 'BBCL', 'Brick & Bolt',
-  'Cubes Infrastructure', 'Chakran', 'Chirakkal Automotive', 'Macc', 'Fairland Homes',
-  'Falcon Constructions', 'GV Builders & Developers', 'Green Homes', 'Impact Homes',
-  'JSW One Homes', 'JN Infra', 'Patson', 'Priya Construction', 'Royal Constructions',
-  'SMR Enterprises', 'SF Surya Foundation', 'Sree Infrastructure', 'Sri Sai Foundation',
-  'TransGlobal', 'Transstroy', 'Visalam', 'Vista', 'VR Foundation'
+const clientLogos = [
+  { name: 'ACE Structural Engineering', src: '/client-logos/ace-structural-engineering.png' },
+  { name: 'Adith Value Homes', src: '/client-logos/adith-value-homes.png' },
+  { name: 'Amudha Civil Construction', src: '/client-logos/amudha-civil-construction.png' },
+  { name: 'Anushh Builders', src: '/client-logos/anushh-builders.png' },
+  { name: 'AVP & Associates', src: '/client-logos/avp-associates.png' },
+  { name: 'Brick & Bolt', src: '/client-logos/brick-bolt.png' },
+  { name: 'BSM Construction', src: '/client-logos/bsm-construction.png' },
+  { name: 'Chakran', src: '/client-logos/chakran.png' },
+  { name: 'Chirakkal', src: '/client-logos/chirakkal.svg' },
+  { name: 'Cubes Infrastructure', src: '/client-logos/cubes-infrastructure.png' },
+  { name: 'Fairland Homes', src: '/client-logos/fairland-homes.png' },
+  { name: 'Falcon Constructions', src: '/client-logos/falcon-constructions.png' },
+  { name: 'Green Homes', src: '/client-logos/green-homes.png' },
+  { name: 'GV Builders & Developers', src: '/client-logos/gv-builders-developers.png' },
+  { name: 'Impact Homes', src: '/client-logos/impact-homes.png' },
+  { name: 'JN Infra Solutions', src: '/client-logos/jn-infra-solutions.png' },
+  { name: 'JSW One Homes', src: '/client-logos/jsw-one-homes.png' },
+  { name: 'Macc', src: '/client-logos/macc.png' },
+  { name: 'Madras Bricks', src: '/client-logos/madras-bricks.png' },
+  { name: 'Narain Promoters', src: '/client-logos/narain-promoters.png' },
+  { name: 'Patson', src: '/client-logos/patson.png' },
+  { name: 'Priya Construction', src: '/client-logos/priya-construction.png' },
+  { name: 'Royal Constructions', src: '/client-logos/royal-constructions.png' },
+  { name: 'Sai Shruthilaya Construction', src: '/client-logos/sai-shruthilaya-construction.png' },
+  { name: 'Sarvaam Constructions', src: '/client-logos/sarvaam-constructions.png' },
+  { name: 'Space Age Infra', src: '/client-logos/space-age-infra.png' },
+  { name: 'Sree Infrastructure', src: '/client-logos/sree-infrastructure.png' },
+  { name: 'Sree Sai Foundations', src: '/client-logos/sree-sai-foundations.png' },
+  { name: 'SSBC', src: '/client-logos/ssbc.png' },
+  { name: 'Surya Foundation', src: '/client-logos/surya-foundation.png' },
+  { name: 'TransGlobal', src: '/client-logos/transglobal.png' },
+  { name: 'Visalam Homes', src: '/client-logos/visalam-homes.png' },
+  { name: 'Vista', src: '/client-logos/vista.png' },
+  { name: 'VR Foundation', src: '/client-logos/vr-foundation.png' }
 ];
 
 export default function Home() {
+  const { openQuoteModal } = useQuoteModal();
+  const clientsSectionRef = useRef(null);
+  const [clientsVisible, setClientsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = clientsSectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setClientsVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     document.title = "Micro ReadyMix Concrete | Premium RMC Supplier Chennai";
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -202,9 +254,14 @@ export default function Home() {
               Prompt ready-mix concrete dispatch across Poonamallee, Mambakkam, OMR, Porur, Tambaram, Anna Nagar, and all Chennai regions.
             </p>
             <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="cta-button" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+              <button
+                type="button"
+                onClick={() => openQuoteModal()}
+                className="cta-button"
+                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+              >
                 Request Instant Quote →
-              </Link>
+              </button>
               <a href="tel:+918220796037" className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center' }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '0.5rem' }}>
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -217,20 +274,27 @@ export default function Home() {
       </section>
 
       {/* Trusted Clients Section */}
-      <section id="clients" style={{ borderTop: '1px solid var(--color-border)' }}>
+      <section id="clients" ref={clientsSectionRef} style={{ borderTop: '1px solid var(--color-border)' }}>
         <div className="container">
           <div className="section-title reveal">
             <h2>Our <span>Trusted Clients</span></h2>
             <p>We are proud to serve leading builders, developers, and structural engineering firms across Chennai.</p>
           </div>
-          <div className="clients-grid">
-            {clientNames.map((client, idx) => (
-              <div 
-                key={idx} 
-                className="client-chip reveal"
-                style={{ transitionDelay: `${(idx % 15) * 0.05}s` }}
+          <div className={`clients-logo-grid ${clientsVisible ? 'is-visible' : ''}`}>
+            {clientLogos.map((client, idx) => (
+              <div
+                key={client.src}
+                className="client-logo-item"
+                style={{ '--item-index': idx }}
               >
-                {client}
+                <div className="client-logo-card" title={client.name}>
+                  <img
+                    src={client.src}
+                    alt={`${client.name} Logo`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
             ))}
           </div>
