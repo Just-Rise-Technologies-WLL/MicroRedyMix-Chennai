@@ -6,9 +6,11 @@ import numpy as np
 VIDEO_1 = "Truck_moving_in_arrow_direction_275d3de9_t0-6.2_1080p.mp4"
 VIDEO_2 = "Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4"
 OUTPUT_VIDEO = "public/video/combined_hero_scroll.mp4"
-OUTPUT_DIR = "public/video-frames"
+OUTPUT_HD_DIR = "public/video-frames"
+OUTPUT_LOW_DIR = "public/video-frames-low"
 
-OUT_W, OUT_H = 1280, 720
+HD_W, HD_H = 1280, 720
+LOW_W, LOW_H = 480, 270
 TOTAL_SCROLL_FRAMES = 180
 PART1_FRAMES = 102      # Frames 1..102: Video 1 (~6.2s truck moving)
 TRANS_FRAMES = 18       # Frames 103..120: Smooth optical zoom-in transition into Video 2
@@ -89,17 +91,20 @@ def smoothstep(t):
 
 
 def main():
-    v1_frames = read_all_frames_resized(VIDEO_1, OUT_W, OUT_H)
-    v2_frames = read_all_frames_resized(VIDEO_2, OUT_W, OUT_H)
+    v1_frames = read_all_frames_resized(VIDEO_1, HD_W, HD_H)
+    v2_frames = read_all_frames_resized(VIDEO_2, HD_W, HD_H)
 
     if not v1_frames or not v2_frames:
         raise RuntimeError("One or both source videos returned 0 frames.")
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(OUTPUT_HD_DIR, exist_ok=True)
+    os.makedirs(OUTPUT_LOW_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(OUTPUT_VIDEO), exist_ok=True)
 
-    for old_file in glob.glob(os.path.join(OUTPUT_DIR, "frame_*.jpg")):
-        os.remove(old_file)
+    # Clean old JPG/WebP frames in both directories
+    for folder in (OUTPUT_HD_DIR, OUTPUT_LOW_DIR):
+        for old_file in glob.glob(os.path.join(folder, "frame_*.*")):
+            os.remove(old_file)
 
     output_frames = []
 
@@ -143,15 +148,29 @@ def main():
     assert len(output_frames) == TOTAL_SCROLL_FRAMES, f"Expected {TOTAL_SCROLL_FRAMES}, got {len(output_frames)}"
 
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-    writer = cv2.VideoWriter(OUTPUT_VIDEO, fourcc, 24.0, (OUT_W, OUT_H))
+    writer = cv2.VideoWriter(OUTPUT_VIDEO, fourcc, 24.0, (HD_W, HD_H))
 
+    hd_bytes = 0
+    low_bytes = 0
     for idx, frm in enumerate(output_frames, start=1):
-        out_jpg = os.path.join(OUTPUT_DIR, f"frame_{idx:03d}.jpg")
-        cv2.imwrite(out_jpg, frm, [int(cv2.IMWRITE_JPEG_QUALITY), 86])
+        # Tier 2: HD WebP (1280x720, quality 82)
+        hd_path = os.path.join(OUTPUT_HD_DIR, f"frame_{idx:03d}.webp")
+        cv2.imwrite(hd_path, frm, [int(cv2.IMWRITE_WEBP_QUALITY), 82])
+        hd_bytes += os.path.getsize(hd_path)
+
+        # Tier 1: Fast Low-Res Proxy WebP (480x270, quality 52)
+        low_frm = cv2.resize(frm, (LOW_W, LOW_H), interpolation=cv2.INTER_AREA)
+        low_path = os.path.join(OUTPUT_LOW_DIR, f"frame_{idx:03d}.webp")
+        cv2.imwrite(low_path, low_frm, [int(cv2.IMWRITE_WEBP_QUALITY), 52])
+        low_bytes += os.path.getsize(low_path)
+
         writer.write(frm)
 
     writer.release()
-    print(f"Saved {len(output_frames)} Option-B scroll frames to '{OUTPUT_DIR}' and '{OUTPUT_VIDEO}'.")
+    print(
+        f"Saved {len(output_frames)} Dual-Tier WebP frames: "
+        f"Low-Res={low_bytes / (1024 * 1024):.2f} MB, HD={hd_bytes / (1024 * 1024):.2f} MB"
+    )
 
 
 if __name__ == "__main__":

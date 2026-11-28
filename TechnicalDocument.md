@@ -1,11 +1,18 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 28-11-2026 | **Time:** 09.11 AM
+**Last Updated:** 28-11-2026 | **Time:** 09.25 AM
 
 ---
 
 ## 1. Application Overview & Stack
 - **Frontend:** React 19 + Vite 5 (`react-router-dom` v7, `lenis` smooth momentum scrolling, vanilla CSS glassmorphism design system in `src/index.css`).
+- **Image & Canvas Optimization Architecture (Modeled after `Decode`):**
+  - **100% WebP Assets:** All section images (`src/assets/*.webp`), client logos (`public/client-logos/*.webp`), and hero sequence frames use WebP compression with `loading="lazy"` and `decoding="async"`.
+  - **Dual-Tier Progressive Hero Sequence (`src/components/Hero.jsx`):**
+    1. **Priority-1 First Paint (`< 50ms`):** Standalone load of `/video-frames-low/frame_001.webp` before starting batch queues.
+    2. **Tier 1 (`public/video-frames-low/*.webp`, `480×270`):** Streams in throttled batches of `6` concurrent requests while driving real `0%–100%` progress in `src/components/PageLoader.jsx` (with `2.4s` safety unlock).
+    3. **Tier 2 (`public/video-frames/*.webp`, `1280×720` HD):** Streams silently in background batches of `4`, automatically upgrading canvas frames (`hdImg || lowImg`).
+    4. **60fps Inertial LERP + Direct DOM Updates:** Interpolates scroll frames (`0.18` LERP factor) with `imageSmoothingQuality = 'high'` and updates opacity/transforms via DOM refs to avoid React re-renders on scroll ticks.
 - **Backend:** PHP mail handler (`api/contact.php`), copied into `dist/api/` during `npm run postbuild` (`scripts/copy-api.js`).
 - **Database:** None currently configured (stateless enquiry submission via PHP `mail()`).
 

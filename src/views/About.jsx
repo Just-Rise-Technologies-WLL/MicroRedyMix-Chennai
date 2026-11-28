@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import pourImg from '../assets/concrete_pour.png';
+import pourImg from '../assets/concrete_pour.webp';
 
 export default function About() {
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function About() {
 
         <div style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '4rem', alignItems: 'center', marginBottom: '5rem' }}>
           <div className="reveal-left" style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--color-border)' }}>
-            <img src={pourImg} alt="Concrete pour structure" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={pourImg} alt="Concrete pour structure" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div className="vision-mission-row reveal-right">
             <div className="vm-card">

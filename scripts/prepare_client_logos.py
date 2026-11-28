@@ -133,8 +133,8 @@ def main():
             new_h = max(1, int(round(th * scale)))
             trimmed = cv2.resize(trimmed, (new_w, new_h), interpolation=cv2.INTER_AREA)
 
-        out_name = f"{slug}.png"
-        cv2.imwrite(os.path.join(OUT_DIR, out_name), trimmed, [int(cv2.IMWRITE_PNG_COMPRESSION), 6])
+        out_name = f"{slug}.webp"
+        cv2.imwrite(os.path.join(OUT_DIR, out_name), trimmed, [int(cv2.IMWRITE_WEBP_QUALITY), 85])
         manifest.append({"name": brand, "src": f"/client-logos/{out_name}"})
 
     manifest.sort(key=lambda x: x["name"].lower())

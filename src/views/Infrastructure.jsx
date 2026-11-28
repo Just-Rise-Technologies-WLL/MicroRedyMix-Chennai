@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import fleetImg from '../assets/concrete_fleet.png';
+import fleetImg from '../assets/concrete_fleet.webp';
 
 export default function Infrastructure() {
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function Infrastructure() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center', marginTop: '4rem' }} className="reveal">
           <div style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-md)' }}>
-            <img src={fleetImg} alt="Micro ReadyMix Concrete Transit Mixer Fleet" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={fleetImg} alt="Micro ReadyMix Concrete Transit Mixer Fleet" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div className="infra-stats-grid" style={{ gridTemplateColumns: '1fr', gap: '1.5rem', width: '100%' }}>
             <div className="infra-stat-box">

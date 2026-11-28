@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import designImg from '../assets/concrete_design.png';
+import designImg from '../assets/concrete_design.webp';
 import { useQuoteModal } from '../context/QuoteModalContext';
 
 const UNIT_TO_METERS = {
@@ -706,7 +706,7 @@ export default function MixCalculator() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center', marginTop: '4rem' }} className="reveal">
           <div style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-md)' }}>
-            <img src={designImg} alt="Concrete mix structural design" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={designImg} alt="Concrete mix structural design" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div>
             <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-brand)', fontSize: '1.5rem', marginBottom: '1rem' }}>Estimating Structural Mixes</h3>

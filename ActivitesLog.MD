@@ -4,6 +4,14 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 28-11-2026 | 09.25 AM — `Decode` Dual-Tier WebP & 60fps LERP Scroll-Canvas Optimization
+- **Updated:** `scripts/extract_frames.py` & added `scripts/optimize_assets.py` — Converted all 180 hero scroll frames into Dual-Tier WebP (`public/video-frames-low/*.webp` at `480×270` + `public/video-frames/*.webp` at `1280×720` HD), converted all 6 `src/assets/` PNGs to `.webp`, and converted all 33 raster client logos in `public/client-logos/` to `.webp`.
+- **Updated:** `src/components/Hero.jsx` — Implemented Priority-1 standalone first-frame paint, throttled 6-connection low-res batch streaming, gentle 4-connection background HD upgrade streaming (`hd || low`), 60fps inertial LERP frame smoothing (`0.18`), and direct DOM ref updates eliminating React `setState` re-renders during scroll.
+- **Updated:** `src/components/PageLoader.jsx` — Bound preloader progress bar (`0% -> 100%`) to real Tier-1 frame download events with silky RAF LERP interpolation and a `2.4s` safety fallback.
+- **Updated:** `Navbar.jsx`, `Home.jsx`, `About.jsx`, `Products.jsx`, `MixCalculator.jsx`, `Infrastructure.jsx` — Switched all image imports/paths to `.webp` with `loading="lazy"` and `decoding="async"`.
+
+---
+
 ## 28-11-2026 | 09.11 AM — Hero Video 2 Swapped to 2.8s Plant Pan (`Option B` Direct Dark Overlay)
 - **Updated:** `scripts/extract_frames.py` — Replaced Video 2 with `Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4` (`Frames 1..102` Truck Moving -> `Frames 103..120` Optical Zoom-In Transition -> `Frames 121..180` Live Plant Camera Pan) without a standalone logo end-card.
 - **Updated:** `src/components/Hero.jsx` — Tuned scroll timeline (`0.62 -> 1.00`) so the `0.92` dark background overlay fades in immediately upon completing Video 2 and stays continuously dark across Slides 2 & 3.

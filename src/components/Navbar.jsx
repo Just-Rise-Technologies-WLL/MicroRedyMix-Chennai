@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/logo.webp';
 import { useQuoteModal } from '../context/QuoteModalContext';
 
 export default function Navbar() {

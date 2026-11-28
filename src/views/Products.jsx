@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import structureImg from '../assets/concrete_structure.png';
+import structureImg from '../assets/concrete_structure.webp';
 
 const gradeDescriptions = {
   'M7.5': 'Used for levelling courses, mud mats, bedding, and non-structural fill operations.',
@@ -112,7 +112,7 @@ export default function Products() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'start' }} className="reveal">
             <div style={{ position: 'sticky', top: '100px', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div style={{ width: '100%', height: '400px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-md)' }}>
-                <img src={structureImg} alt="Specialized structural concrete building" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={structureImg} alt="Specialized structural concrete building" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ padding: '1.5rem', background: 'var(--bg-glass)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-sm)' }}>
                 <h4 style={{ color: 'var(--color-brand)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>Custom Formulations Available</h4>
