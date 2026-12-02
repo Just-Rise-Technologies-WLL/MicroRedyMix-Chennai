@@ -116,10 +116,10 @@ function App() {
         <footer>
           <div className="container footer-grid">
             <div className="footer-about">
-              <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text-main)' }}>
-                Micro<span style={{ color: 'var(--color-brand)' }}>Concrete</span>
+              <h3 style={{ fontFamily: 'var(--font-heading)', color: '#FFFFFF' }}>
+                Micro<span style={{ color: 'var(--color-brand-light)' }}>Concrete</span>
               </h3>
-              <p style={{ marginTop: '1rem', color: 'var(--color-text-sub)' }}>
+              <p style={{ marginTop: '1rem', color: 'rgba(240, 246, 240, 0.82)' }}>
                 Chennai's leading ISO 9001:2015 certified ready-mix concrete provider. Delivering strength, precision, and structural reliability since 2021.
               </p>
             </div>
@@ -137,15 +137,15 @@ function App() {
             <div className="footer-contact">
               <h4>Get in Touch</h4>
               <ul className="footer-contact-list">
-                <li>Phone: +91 82207 96037</li>
-                <li>Email: info@microreadymixconcrete.com</li>
-                <li>Unit I: Poonamallee, Chennai – 600076</li>
-                <li>Unit II: Mambakkam, Chennai – 600127</li>
+                <li>Enquiry: <a href="tel:+917550253167" style={{ color: 'inherit', textDecoration: 'none' }}>+91 75502 53167</a></li>
+                <li>Unit I (Poonamallee): <a href="tel:+918925866400" style={{ color: 'inherit', textDecoration: 'none' }}>+91 89258 66400</a></li>
+                <li>Unit II (Mambakkam): <a href="tel:+918925866391" style={{ color: 'inherit', textDecoration: 'none' }}>+91 89258 66391</a></li>
+                <li>Email: <a href="mailto:info@microreadymixconcrete.com" style={{ color: 'inherit', textDecoration: 'none' }}>info@microreadymixconcrete.com</a></li>
               </ul>
             </div>
           </div>
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Micro ReadyMix Concrete. All Rights Reserved. Developed by <a href="https://justrise.bh" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-brand)', textDecoration: 'none', fontWeight: '600' }}>justrise.bh</a></p>
+            <p style={{ color: 'rgba(240, 246, 240, 0.78)' }}>© {new Date().getFullYear()} Micro ReadyMix Concrete. All Rights Reserved. Developed by <a href="https://justrise.bh" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-brand-light)', textDecoration: 'none', fontWeight: '600' }}>justrise.bh</a></p>
           </div>
         </footer>
       </Router>

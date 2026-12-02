@@ -25,7 +25,7 @@ export default function WhatsAppWidget() {
   const handleFloatClick = () => {
     if (isMobile) {
       // Mobile redirects directly to WhatsApp
-      window.open('https://wa.me/918220796037?text=Hi%2C%20I%20am%20interested%20in%20Micro%20ReadyMix%20Concrete.', '_blank', 'noopener,noreferrer');
+      window.open('https://wa.me/917550253167?text=Hi%2C%20I%20am%20interested%20in%20Micro%20ReadyMix%20Concrete.', '_blank', 'noopener,noreferrer');
     } else {
       // Desktop opens/closes the chat-bot form widget
       setIsOpen(!isOpen);
@@ -105,7 +105,7 @@ export default function WhatsAppWidget() {
       }
     } catch (err) {
       console.error(err);
-      setErrorMsg('Network error. Please call +91 82207 96037 directly.');
+      setErrorMsg('Network error. Please call +91 75502 53167 directly.');
     } finally {
       setLoading(false);
     }
@@ -146,11 +146,11 @@ export default function WhatsAppWidget() {
 
             {success ? (
               <div className="widget-success-box">
-                Thank you! Your details and files have been sent. For an immediate response, please call us directly at <strong>+91-8220796037</strong> or click below to chat on WhatsApp.
+                Thank you! Your details and files have been sent. For an immediate response, please call us directly at <strong>+91-7550253167</strong> or click below to chat on WhatsApp.
                 <button 
                   className="cta-button"
                   style={{ width: '100%', marginTop: '0.75rem', background: '#25D366', color: '#FFFFFF' }}
-                  onClick={() => window.open('https://wa.me/918220796037?text=Hi%2C%20I%20have%20submitted%20my%20details%20and%20files.', '_blank', 'noopener,noreferrer')}
+                  onClick={() => window.open('https://wa.me/917550253167?text=Hi%2C%20I%20have%20submitted%20my%20details%20and%20files.', '_blank', 'noopener,noreferrer')}
                 >
                   Chat on WhatsApp
                 </button>

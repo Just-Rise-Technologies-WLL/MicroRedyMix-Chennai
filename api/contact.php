@@ -222,7 +222,7 @@ if (mail($to, $subject, $messageBody, $headers)) {
     http_response_code(500);
     echo json_encode([
         "status" => "error",
-        "message" => "An error occurred while sending your enquiry. Please contact us directly at +91 82207 96037."
+        "message" => "An error occurred while sending your enquiry. Please contact us directly at +91 75502 53167."
     ]);
 }
 ?>

@@ -1,11 +1,11 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 28-11-2026 | **Time:** 10.10 AM
+**Last Updated:** 02-12-2026 | **Time:** 11.15 AM
 
 ---
 
 ## 1. Application Overview & Stack
-- **Frontend:** React 19 + Vite 5 (`react-router-dom` v7, `lenis` smooth momentum scrolling, vanilla CSS glassmorphism design system in `src/index.css`).
+- **Frontend:** React 19 + Vite 5 (`react-router-dom` v7, `lenis` smooth momentum scrolling, White + Dark Olive Green `#1E3822` + Brand Orange `#E87712` design system in `src/index.css` matching the official brochure).
 - **Image & Canvas Optimization Architecture (Modeled after `Decode`):**
   - **100% WebP Assets:** All section images (`src/assets/*.webp`), client logos (`public/client-logos/*.webp`), and hero sequence frames use WebP compression with `loading="lazy"` and `decoding="async"`.
   - **Dual-Tier Progressive Hero Sequence (`src/components/Hero.jsx`):**
@@ -43,8 +43,12 @@
     3. `MixCalculator.jsx` — **"Send Order Enquiry"** button (pre-fills calculated `volume`, `grade`, and `notes`).
   - Uses `data-lenis-prevent` + `body`/`html` overflow lock + `Escape` key handler so background `Lenis` wheel scrolling stays paused while modal is open.
 - **`WhatsAppWidget` (`src/components/WhatsAppWidget.jsx`):**
-  - Mobile: opens `wa.me/918220796037`.
+  - Mobile: opens `wa.me/917550253167`.
   - Desktop: opens floating quick-chat form (`data-lenis-prevent` + `overscroll-behavior: contain` so wheel/trackpad scrolling inside `.widget-body` works smoothly without Lenis hijacking scroll) with optional drawing/plan file upload.
+- **Official Contact Numbers:**
+  - **Enquiry / Sales / WhatsApp:** `+91 75502 53167`
+  - **Unit I (Poonamallee Plant):** `+91 89258 66400`
+  - **Unit II (Mambakkam Plant):** `+91 89258 66391`
 
 ---
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import designImg from '../assets/concrete_design.webp';
+import designImg from '../assets/real_testing_lab.webp';
 import { useQuoteModal } from '../context/QuoteModalContext';
 
 const UNIT_TO_METERS = {
@@ -376,7 +376,7 @@ export default function MixCalculator() {
   };
 
   return (
-    <section id="calculator" style={{ background: 'rgba(17, 19, 23, 0.4)', position: 'relative' }}>
+    <section id="calculator" style={{ background: 'var(--color-bg-main)', position: 'relative' }}>
       <div className="vector-glow vector-glow-orange" style={{ top: '10%', right: '15%' }} />
 
       <div className="container">
@@ -695,7 +695,7 @@ export default function MixCalculator() {
                 </button>
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="btn-secondary btn-on-olive"
                   style={{ width: '100%' }}
                   disabled={calculation.volume <= 0 || Boolean(calculation.validationError)}
                   onClick={handleAddProjectItem}
@@ -756,7 +756,7 @@ export default function MixCalculator() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center', marginTop: '4rem' }} className="reveal">
           <div style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-md)' }}>
-            <img src={designImg} alt="Concrete mix structural design" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={designImg} alt="Micro Concrete Aimil Compression and Flexural Strength Testing Laboratory" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div>
             <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-brand)', fontSize: '1.5rem', marginBottom: '1rem' }}>Estimating Structural Mixes</h3>

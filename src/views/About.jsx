@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import pourImg from '../assets/concrete_pour.webp';
+import pourImg from '../assets/real_site_mixers.webp';
 
 export default function About() {
   useEffect(() => {
@@ -11,7 +11,7 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" style={{ background: 'rgba(29, 32, 38, 0.2)', position: 'relative' }}>
+    <section id="about" style={{ background: 'var(--color-bg-main)', position: 'relative' }}>
       {/* Background Vector Blur */}
       <div className="vector-glow vector-glow-orange" style={{ bottom: '10%', right: '5%' }} />
       <div className="vector-grid-crosshair" style={{ top: '20%', right: '10%' }} />
@@ -49,6 +49,9 @@ export default function About() {
                 <span style={{ color: 'var(--color-brand)' }}>•</span> Poonamallee Branch (Unit I)
               </h4>
               <p>Survey No: 183/1A, Sithukadu Village, Poonamallee Taluk, Chennai – 600076</p>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
+                <strong>Phone:</strong> <a href="tel:+918925866400" style={{ color: 'var(--color-brand)', textDecoration: 'none', fontWeight: '600' }}>+91 89258 66400</a>
+              </p>
               <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>Covers: Chennai North &amp; West</p>
             </div>
             <div className="location-item" style={{ marginTop: '1.5rem' }}>
@@ -56,14 +59,17 @@ export default function About() {
                 <span style={{ color: 'var(--color-brand)' }}>•</span> Mambakkam Branch (Unit II)
               </h4>
               <p>S.F. No: 280/1A, Medavakkam Main Road, Mambakkam, Vandalur Taluk, Chengalpattu District, Chennai - 600127</p>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
+                <strong>Phone:</strong> <a href="tel:+918925866391" style={{ color: 'var(--color-brand)', textDecoration: 'none', fontWeight: '600' }}>+91 89258 66391</a>
+              </p>
               <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>Covers: Chennai South &amp; East</p>
             </div>
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '4rem', alignItems: 'center', marginBottom: '5rem' }}>
-          <div className="reveal-left" style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--color-border)' }}>
-            <img src={pourImg} alt="Concrete pour structure" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3.5rem', alignItems: 'center', marginBottom: '5rem' }}>
+          <div className="reveal-left" style={{ width: '100%', height: '380px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--color-border)', boxShadow: 'var(--shadow-md)' }}>
+            <img src={pourImg} alt="Micro Concrete Transit Mixers at Chennai Project Site" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div className="vision-mission-row reveal-right">
             <div className="vm-card">

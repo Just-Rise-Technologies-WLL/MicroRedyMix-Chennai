@@ -4,6 +4,19 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 02-12-2026 | 11.15 AM — Replaced All AI Photos with Real `Ref Image` Photos & Updated Contact Numbers
+- **Added:** `scripts/convert_ref_images.py` — Converted all 7 authentic Micro Concrete site/plant/lab photos from `Ref Image/` into optimized `.webp` assets (`real_batching_plant.webp`, `real_site_mixers.webp`, `real_testing_lab.webp`, `real_site_pumping.webp`, `real_fleet_yard.webp`, `real_jcb_ramp.webp`, `real_aggregate_bays.webp`), regenerated `public/og_share.png` (`1200×630`) with the real fleet photo and `microreadymixconcrete.com`, and removed all old AI placeholder images.
+- **Updated:** `Hero.jsx`, `About.jsx`, `Products.jsx`, `MixCalculator.jsx`, and `Infrastructure.jsx` (including a new 4-card Plant & Site Operations Gallery showcasing the remaining facility photos).
+- **Updated Contact Numbers Across 8 Files:** Set **Enquiry / WhatsApp** to `+91 75502 53167`, **Unit I (Poonamallee)** to `+91 89258 66400`, and **Unit II (Mambakkam)** to `+91 89258 66391` across `ContactForm.jsx`, `QuoteModal.jsx`, `Home.jsx`, `About.jsx`, `WhatsAppWidget.jsx`, `App.jsx`, `index.html`, and `api/contact.php`.
+
+---
+
+## 02-12-2026 | 10.55 AM — Brand Color Theme Overhaul: Crisp White + Dark Olive Green + Brand Orange
+- **Added:** `scripts/recolor_logo_olive.py` — Recolored the gray portion of `src/assets/logo.webp` (`logo.png`) and `public/favicon.png` to authentic **Dark Olive Green (`#284023`)** while keeping white typography and vibrant orange `CONCRETE` intact.
+- **Updated:** `src/index.css`, `src/App.jsx`, `src/components/Hero.jsx`, `src/views/Home.jsx`, `src/views/About.jsx`, `src/views/Products.jsx`, `src/views/MixCalculator.jsx` — Replaced all cold black/charcoal (`#111317` / `#090A0D`) surfaces with the brochure-matched **Warm White (`#F8FAF6` / `#FFFFFF`) + Soft Sage-Olive (`#EEF3EC`) + Deep Olive Green (`#1E3822`) + Brand Orange (`#E87712`)** palette across Navbar, Hero overlay, Cards, Calculator cockpit, Quote Popup, Page Loader, and Footer.
+
+---
+
 ## 28-11-2026 | 10.10 AM — Added `vercel.json` SPA Rewrite Config
 - **Added:** `vercel.json` — Configured SPA rewrite rule (`"source": "/((?!api/).*)"` -> `"/index.html"`) to prevent `404 NOT_FOUND` on direct navigation or page refresh across all React Router routes on Vercel while preserving `public/.htaccess` for Apache/cPanel.
 

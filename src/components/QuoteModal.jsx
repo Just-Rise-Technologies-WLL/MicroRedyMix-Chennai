@@ -125,7 +125,7 @@ export default function QuoteModal() {
       console.error('Quote modal submission error:', err);
       setStatus({
         type: 'error',
-        text: 'A connection error occurred. Please check your network or call us at +91 82207 96037.'
+        text: 'A connection error occurred. Please check your network or call us at +91 75502 53167.'
       });
     } finally {
       setLoading(false);
@@ -270,8 +270,8 @@ export default function QuoteModal() {
           </div>
 
           <div className="form-submit-row quote-modal-actions">
-            <a href="tel:+918220796037" className="btn-secondary">
-              Call: +91 82207 96037
+            <a href="tel:+917550253167" className="btn-secondary">
+              Call: +91 75502 53167
             </a>
             <button
               type="submit"

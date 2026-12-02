@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import plantHero from '../assets/concrete_plant_hero.webp';
-import fleetImg from '../assets/concrete_fleet.webp';
-import structureImg from '../assets/concrete_structure.webp';
+import plantHero from '../assets/real_batching_plant.webp';
+import fleetImg from '../assets/real_site_mixers.webp';
+import structureImg from '../assets/real_testing_lab.webp';
 
 const TOTAL_FRAMES = 180;
 const LOW_BATCH_SIZE = 6;   // Browser HTTP/2 standard connection batch
@@ -87,7 +87,7 @@ export default function Hero() {
     let isReadyDispatched = false;
 
     const canvas = canvasRef.current;
-    const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
+    const ctx = canvas ? canvas.getContext('2d') : null;
 
     const syncCanvasSize = () => {
       if (!canvas) return;
@@ -431,12 +431,12 @@ export default function Hero() {
             transform: 'translateX(-50%)',
             zIndex: 3,
             textAlign: 'center',
-            color: 'var(--color-brand)',
+            color: 'var(--color-brand-light)',
             pointerEvents: 'none',
             willChange: 'opacity'
           }}
         >
-          <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', fontWeight: 600, marginBottom: '4px', textShadow: '0 2px 10px rgba(0,0,0,0.9)' }}>
+          <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '2px', fontWeight: 600, marginBottom: '4px', textShadow: '0 2px 10px rgba(20, 40, 24, 0.85)' }}>
             Scroll to Explore Story
           </div>
           <div className="scroll-arrow-anim" style={{ fontSize: '1.1rem' }}>↓</div>

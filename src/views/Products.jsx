@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import structureImg from '../assets/concrete_structure.webp';
+import structureImg from '../assets/real_site_pumping.webp';
 
 const gradeDescriptions = {
   'M7.5': 'Used for levelling courses, mud mats, bedding, and non-structural fill operations.',
@@ -88,16 +88,16 @@ export default function Products() {
             </div>
 
             <div className="reveal-right delay-2" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <div style={{ background: 'rgba(17, 19, 23, 0.6)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '2rem' }}>
-                <h4 style={{ color: 'var(--color-brand)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)', fontSize: '1.5rem' }}>
+              <div style={{ background: 'var(--color-olive-deep)', border: '1px solid rgba(45, 82, 51, 0.4)', borderRadius: 'var(--radius-md)', padding: '2rem', color: '#FFFFFF', boxShadow: 'var(--shadow-md)' }}>
+                <h4 style={{ color: 'var(--color-brand-light)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)', fontSize: '1.5rem' }}>
                   Grade {selectedGrade}
                 </h4>
-                <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+                <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '1.5rem', color: 'rgba(244, 248, 243, 0.9)' }}>
                   {gradeDescriptions[selectedGrade]}
                 </p>
-                <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                  <span>Char/Mix Code: <strong>{selectedGrade}</strong></span>
-                  <span>Strength: <strong>{selectedGrade.replace('M', '')} N/mm² (28 days)</strong></span>
+                <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.16)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'rgba(244, 248, 243, 0.88)' }}>
+                  <span>Char/Mix Code: <strong style={{ color: '#FFFFFF' }}>{selectedGrade}</strong></span>
+                  <span>Strength: <strong style={{ color: 'var(--color-brand-light)' }}>{selectedGrade.replace('M', '')} N/mm² (28 days)</strong></span>
                 </div>
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function Products() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'start' }} className="reveal">
             <div style={{ position: 'sticky', top: '100px', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div style={{ width: '100%', height: '400px', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-md)' }}>
-                <img src={structureImg} alt="Specialized structural concrete building" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={structureImg} alt="Micro Concrete on-site line pumping and high-rise slab pour in Chennai" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ padding: '1.5rem', background: 'var(--bg-glass)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-sm)' }}>
                 <h4 style={{ color: 'var(--color-brand)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>Custom Formulations Available</h4>

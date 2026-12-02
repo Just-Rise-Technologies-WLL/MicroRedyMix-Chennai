@@ -107,7 +107,7 @@ export default function ContactForm() {
       console.error('Submission error:', err);
       setStatus({
         type: 'error',
-        text: 'A connection error occurred. Please check your network or call us at +91 82207 96037.'
+        text: 'A connection error occurred. Please check your network or call us at +91 75502 53167.'
       });
     } finally {
       setLoading(false);
@@ -130,8 +130,8 @@ export default function ContactForm() {
               <h3>Office &amp; Plants</h3>
               
               <div className="contact-info-block">
-                <h4>Sales Hotline</h4>
-                <p><a href="tel:+918220796037">+91 82207 96037</a></p>
+                <h4>Enquiry Hotline</h4>
+                <p><a href="tel:+917550253167">+91 75502 53167</a></p>
               </div>
 
               <div className="contact-info-block">
@@ -140,13 +140,19 @@ export default function ContactForm() {
               </div>
 
               <div className="contact-info-block">
-                <h4>Poonamalle Plant (Unit I)</h4>
+                <h4>Poonamallee Plant (Unit I)</h4>
                 <p>Survey No: 183/1A, Sithukadu Village, Poonamallee Taluk, Chennai – 600076</p>
+                <p style={{ marginTop: '0.35rem', fontWeight: '600' }}>
+                  Phone: <a href="tel:+918925866400">+91 89258 66400</a>
+                </p>
               </div>
 
               <div className="contact-info-block">
                 <h4>Mambakkam Plant (Unit II)</h4>
                 <p>S.F No: 280/1A, Medavakkam Main Road, Mambakkam, Vandalur Taluk, Chengalpattu District, Chennai - 600127</p>
+                <p style={{ marginTop: '0.35rem', fontWeight: '600' }}>
+                  Phone: <a href="tel:+918925866391">+91 89258 66391</a>
+                </p>
               </div>
             </div>
           </div>

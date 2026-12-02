@@ -79,7 +79,7 @@ export default function Home() {
       <Hero />
 
       {/* Feature Teasers Section */}
-      <section style={{ background: 'rgba(29, 32, 38, 0.2)', borderTop: '1px solid var(--color-border)' }}>
+      <section style={{ background: 'var(--color-bg-alt)', borderTop: '1px solid var(--color-border)' }}>
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
             <div className="vm-card reveal delay-1" style={{ background: 'var(--color-bg-card)' }}>
@@ -176,7 +176,7 @@ export default function Home() {
       </section>
 
       {/* NEW SECTION 2: 4-Step Structural Pour Workflow */}
-      <section style={{ background: 'rgba(29, 32, 38, 0.3)', borderTop: '1px solid var(--color-border)', position: 'relative' }}>
+      <section style={{ background: 'var(--color-bg-alt)', borderTop: '1px solid var(--color-border)', position: 'relative' }}>
         <div className="container">
           <div className="section-title reveal">
             <h2>4-Step <span>Concrete Supply Process</span></h2>
@@ -239,18 +239,18 @@ export default function Home() {
           <div 
             className="reveal" 
             style={{ 
-              background: 'linear-gradient(135deg, rgba(29, 32, 38, 0.95) 0%, rgba(230, 92, 0, 0.15) 100%)', 
-              border: '1px solid rgba(230, 92, 0, 0.4)', 
+              background: 'linear-gradient(135deg, #1E3822 0%, #2B4F30 65%, #375B28 100%)', 
+              border: '1px solid rgba(45, 82, 51, 0.35)', 
               borderRadius: 'var(--radius-lg)', 
               padding: '3.5rem 2.5rem', 
               textAlign: 'center',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)'
+              boxShadow: '0 20px 45px rgba(30, 56, 34, 0.22)'
             }}
           >
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: 'var(--color-text-main)', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#FFFFFF', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>
               Ready to Pour Strength into Your Next Project?
             </h2>
-            <p style={{ fontSize: '1.1rem', color: 'var(--color-text-sub)', maxWidth: '750px', margin: '0 auto 2.5rem auto' }}>
+            <p style={{ fontSize: '1.1rem', color: 'rgba(244, 248, 243, 0.88)', maxWidth: '750px', margin: '0 auto 2.5rem auto' }}>
               Prompt ready-mix concrete dispatch across Poonamallee, Mambakkam, OMR, Porur, Tambaram, Anna Nagar, and all Chennai regions.
             </p>
             <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -262,11 +262,11 @@ export default function Home() {
               >
                 Request Instant Quote →
               </button>
-              <a href="tel:+918220796037" className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <a href="tel:+917550253167" className="btn-secondary btn-on-olive" style={{ display: 'inline-flex', alignItems: 'center' }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '0.5rem' }}>
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                Call Dispatch: +91 82207 96037
+                Call Enquiry: +91 75502 53167
               </a>
             </div>
           </div>
