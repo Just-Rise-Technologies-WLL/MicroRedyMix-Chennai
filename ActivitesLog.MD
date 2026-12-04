@@ -4,6 +4,20 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 04-12-2026 | 03.06 PM — Fixed Mix Calculator Multi-Unit Precision, Per-Tab Quantity & IS 456 RCC Stairs Formula
+- **Updated:** `src/views/MixCalculator.jsx` — Isolated `qty` state per shape tab (preventing `× 8` preset leaks across tabs), added `mm` (`0.001 m`) alongside `m`, `cm`, `ft`, `in`, `yd` on every dimension field independently with live `= m` conversion hints and a live **Metric Check** bar, upgraded **Stairs** to default to true **IS 456 RCC Waist-Slab Staircase** geometry (`1.09 m³` net / `1.144 m³` with 5% waste for 10 steps instead of `38.56 m³`) while retaining a **Solid Ground-Supported Steps** option, and added adaptive decimal precision (`formatVol`) so small `cm`/`mm`/`in` values never round to `0` or drift between `m³`, `ft³`, and `yd³`.
+
+---
+
+## 04-12-2026 | 02.58 PM — Upgraded Mix Calculator Mixed-Unit Accuracy, `mm` Unit & IS 456 RCC Staircase Formula
+- **Updated:** `src/views/MixCalculator.jsx`:
+  1. Isolated `qty` per shape tab (`slab`, `column`, `tube`, `curb`, `stairs`) so presets/quantities never leak across tabs.
+  2. Added `mm` (`0.001 m`) alongside `m`, `cm`, `ft`, `in`, `yd`, with live per-field `= m` conversion hints and a bottom **Metric Check** verification bar so any mixed-unit combination (`cm` + `m`, `ft` + `in`, `mm` + `m`) is transparently verified.
+  3. Upgraded **Stairs** to default to **IS 456 RCC Waist-Slab Staircase** (`inclined waist slab + triangular steps + landing slab` -> `1.09 m³` net / `1.144 m³` w/ 5% waste for 10 steps) with a toggle for **Solid Ground-Supported Steps** (fixing the `platformDepth = 0` step-count bug).
+  4. Added adaptive decimal formatting (`formatVol`) and Net (`0%` waste) `m³` + `ft³` display so small-unit tests never truncate to `0`.
+
+---
+
 ## 04-12-2026 | 10.12 AM — Updated Hero Scroll Animation to `Truck_moving_forward_7c3902dc_1080p.mp4` (Option B)
 - **Updated:** `scripts/extract_frames.py`, `public/video-frames-low/*.webp`, and `public/video-frames/*.webp` — Generated `180` Dual-Tier `.webp` scroll frames exclusively from `Ref Image/Truck_moving_forward_7c3902dc_1080p.mp4` (5 real Micro Concrete Ashok Leyland mixers parked in front of the green batching plant with center truck `TN 55 Y 7230` driving forward) without generating an extra `public/video/*.mp4` copy.
 - **Removed:** Deleted both superseded root `.mp4` files (`Truck_moving_in_arrow_direction_275d3de9_t0-6.2_1080p.mp4` and `Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4` — saving another `8.74 MB`).

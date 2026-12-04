@@ -2,17 +2,23 @@ import React, { useState, useEffect, useMemo } from 'react';
 import designImg from '../assets/real_testing_lab.webp';
 import { useQuoteModal } from '../context/QuoteModalContext';
 
+// Exact IEEE-754 international conversion factors to meters
 const UNIT_TO_METERS = {
   m: 1,
   cm: 0.01,
+  mm: 0.001,
   ft: 0.3048,
   in: 0.0254,
   yd: 0.9144
 };
 
+const CUBIC_FEET_PER_M3 = 1 / Math.pow(0.3048, 3); // 35.31466672148859
+const CUBIC_YARDS_PER_M3 = 1 / Math.pow(0.9144, 3); // 1.3079506193143922
+
 const UNIT_OPTIONS = [
   { value: 'm', label: 'meters (m)' },
   { value: 'cm', label: 'cm' },
+  { value: 'mm', label: 'mm' },
   { value: 'ft', label: 'feet (ft)' },
   { value: 'in', label: 'inches (in)' },
   { value: 'yd', label: 'yards (yd)' }
@@ -27,9 +33,9 @@ const SHAPE_CONFIGS = {
     rec: 'M20 or M25 (RCC) / M10–M15 (PCC)',
     desc: 'Rectangular pads, floor slabs, beams, lintels, square footings, and retaining walls.',
     presets: [
-      { label: '5" Roof Slab (30×20 ft)', values: { length: 30, lengthUnit: 'ft', width: 20, widthUnit: 'ft', thickness: 5, thicknessUnit: 'in' }, qty: 1 },
-      { label: '6" Industrial Floor (10×8 m)', values: { length: 10, lengthUnit: 'm', width: 8, widthUnit: 'm', thickness: 15, thicknessUnit: 'cm' }, qty: 1 },
-      { label: 'Square Footing (5×5×1.5 ft × 8)', values: { length: 5, lengthUnit: 'ft', width: 5, widthUnit: 'ft', thickness: 1.5, thicknessUnit: 'ft' }, qty: 8 }
+      { label: '5" Roof Slab (30×20 ft)', values: { length: 30, lengthUnit: 'ft', width: 20, widthUnit: 'ft', thickness: 5, thicknessUnit: 'in', qty: 1 } },
+      { label: '6" Industrial Floor (10×8 m)', values: { length: 10, lengthUnit: 'm', width: 8, widthUnit: 'm', thickness: 150, thicknessUnit: 'mm', qty: 1 } },
+      { label: 'Square Footing (5×5×1.5 ft × 8)', values: { length: 5, lengthUnit: 'ft', width: 5, widthUnit: 'ft', thickness: 1.5, thicknessUnit: 'ft', qty: 8 } }
     ]
   },
   column: {
@@ -40,9 +46,9 @@ const SHAPE_CONFIGS = {
     rec: 'M25 or M30 (Columns & Piles)',
     desc: 'Cylindrical pillars, bored cast-in-situ piles, post holes, and round piers.',
     presets: [
-      { label: '12" Pillar × 6 nos', values: { diameter: 12, diameterUnit: 'in', height: 10, heightUnit: 'ft' }, qty: 6 },
-      { label: '450mm Pile (10m deep)', values: { diameter: 45, diameterUnit: 'cm', height: 10, heightUnit: 'm' }, qty: 4 },
-      { label: '600mm Bridge Pier', values: { diameter: 60, diameterUnit: 'cm', height: 6, heightUnit: 'm' }, qty: 2 }
+      { label: '12" Pillar × 6 nos', values: { diameter: 12, diameterUnit: 'in', height: 10, heightUnit: 'ft', qty: 6 } },
+      { label: '450mm Pile (10m deep)', values: { diameter: 450, diameterUnit: 'mm', height: 10, heightUnit: 'm', qty: 4 } },
+      { label: '600mm Bridge Pier', values: { diameter: 600, diameterUnit: 'mm', height: 6, heightUnit: 'm', qty: 2 } }
     ]
   },
   tube: {
@@ -53,8 +59,8 @@ const SHAPE_CONFIGS = {
     rec: 'M25 or M30',
     desc: 'Circular pads, well steining rings, hollow concrete tubes, and annular foundations.',
     presets: [
-      { label: 'Well Ring (2.5m OD / 2.0m ID)', values: { outerDia: 2.5, outerDiaUnit: 'm', innerDia: 2.0, innerDiaUnit: 'm', height: 3, heightUnit: 'm' }, qty: 1 },
-      { label: 'Solid Circular Pad (4m Dia)', values: { outerDia: 4, outerDiaUnit: 'm', innerDia: 0, innerDiaUnit: 'm', height: 20, heightUnit: 'cm' }, qty: 1 }
+      { label: 'Well Ring (2.5m OD / 2.0m ID)', values: { outerDia: 2.5, outerDiaUnit: 'm', innerDia: 2.0, innerDiaUnit: 'm', height: 3, heightUnit: 'm', qty: 1 } },
+      { label: 'Solid Circular Pad (4m Dia)', values: { outerDia: 4, outerDiaUnit: 'm', innerDia: 0, innerDiaUnit: 'm', height: 200, heightUnit: 'mm', qty: 1 } }
     ]
   },
   curb: {
@@ -65,20 +71,20 @@ const SHAPE_CONFIGS = {
     rec: 'M20 or M25',
     desc: 'Roadside kerbs, stormwater gutter pans, median barriers, and driveway edging.',
     presets: [
-      { label: 'Standard Road Kerb (50m)', values: { curbDepth: 15, curbDepthUnit: 'cm', gutterWidth: 30, gutterWidthUnit: 'cm', curbHeight: 15, curbHeightUnit: 'cm', flagThickness: 15, flagThicknessUnit: 'cm', length: 50, lengthUnit: 'm' }, qty: 1 },
-      { label: 'Driveway Edging (100 ft)', values: { curbDepth: 6, curbDepthUnit: 'in', gutterWidth: 12, gutterWidthUnit: 'in', curbHeight: 6, curbHeightUnit: 'in', flagThickness: 5, flagThicknessUnit: 'in', length: 100, lengthUnit: 'ft' }, qty: 1 }
+      { label: 'Standard Road Kerb (50m)', values: { curbDepth: 150, curbDepthUnit: 'mm', gutterWidth: 300, gutterWidthUnit: 'mm', curbHeight: 150, curbHeightUnit: 'mm', flagThickness: 150, flagThicknessUnit: 'mm', length: 50, lengthUnit: 'm', qty: 1 } },
+      { label: 'Driveway Edging (100 ft)', values: { curbDepth: 6, curbDepthUnit: 'in', gutterWidth: 12, gutterWidthUnit: 'in', curbHeight: 6, curbHeightUnit: 'in', flagThickness: 5, flagThicknessUnit: 'in', length: 100, lengthUnit: 'ft', qty: 1 } }
     ]
   },
   stairs: {
     id: 'stairs',
     tabLabel: 'Stairs',
-    title: 'Solid Concrete Staircase & Landing',
+    title: 'RCC Staircase & Landing',
     grade: 'M25',
-    rec: 'M20 or M25',
-    desc: 'Cast-in-situ solid steps with risers, treads (run), and top landing platform.',
+    rec: 'M25 (RCC Staircase) / M20',
+    desc: 'IS 456 inclined waist-slab staircase with triangular steps & landing, or solid ground-supported steps.',
     presets: [
-      { label: '10-Step Residential (4 ft wide)', values: { run: 10, runUnit: 'in', rise: 6, riseUnit: 'in', width: 4, widthUnit: 'ft', platformDepth: 4, platformDepthUnit: 'ft', steps: 10 }, qty: 1 },
-      { label: '18-Step Commercial (1.5m wide)', values: { run: 30, runUnit: 'cm', rise: 15, riseUnit: 'cm', width: 1.5, widthUnit: 'm', platformDepth: 1.5, platformDepthUnit: 'm', steps: 18 }, qty: 1 }
+      { label: '10-Step Residential (4 ft wide)', values: { stairType: 'waist', run: 10, runUnit: 'in', rise: 6, riseUnit: 'in', width: 4, widthUnit: 'ft', waistThickness: 6, waistThicknessUnit: 'in', platformDepth: 4, platformDepthUnit: 'ft', steps: 10, qty: 1 } },
+      { label: '18-Step Commercial (1.5m wide)', values: { stairType: 'waist', run: 300, runUnit: 'mm', rise: 150, riseUnit: 'mm', width: 1.5, widthUnit: 'm', waistThickness: 150, waistThicknessUnit: 'mm', platformDepth: 1.5, platformDepthUnit: 'm', steps: 18, qty: 1 } }
     ]
   }
 };
@@ -86,10 +92,25 @@ const SHAPE_CONFIGS = {
 function toMeters(value, unit) {
   const num = parseFloat(value);
   if (Number.isNaN(num) || num < 0) return 0;
-  return num * (UNIT_TO_METERS[unit] || 1);
+  return num * (UNIT_TO_METERS[unit] ?? 1);
 }
 
-function ShapeDiagram({ shape }) {
+// Adaptive precision so small cm / mm / inch calculations never round down to 0 or drift across units
+function formatVol(val) {
+  if (!Number.isFinite(val) || val <= 0) return 0;
+  if (val < 0.01) return parseFloat(val.toFixed(4));
+  if (val < 1) return parseFloat(val.toFixed(3));
+  return parseFloat(val.toFixed(2));
+}
+
+function formatMeterHint(value, unit) {
+  const num = parseFloat(value);
+  if (Number.isNaN(num) || num <= 0 || unit === 'm') return null;
+  const m = num * (UNIT_TO_METERS[unit] ?? 1);
+  return `= ${parseFloat(m.toFixed(4))} m`;
+}
+
+function ShapeDiagram({ shape, stairType = 'waist' }) {
   const strokeBrand = 'var(--color-brand)';
   const strokeSub = 'rgba(255, 255, 255, 0.45)';
   const textFill = 'var(--color-brand-light)';
@@ -151,6 +172,24 @@ function ShapeDiagram({ shape }) {
     );
   }
 
+  if (stairType === 'waist') {
+    return (
+      <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
+        <polygon
+          points="38,96 38,80 72,80 72,62 106,62 106,44 140,44 140,26 218,26 218,40 146,40 52,96"
+          fill="rgba(255,167,38,0.18)"
+          stroke={strokeBrand}
+          strokeWidth="1.8"
+        />
+        <text x="42" y="74" fill={textFill} fontSize="9.5" fontWeight="600">Run</text>
+        <text x="14" y="90" fill={textFill} fontSize="9.5" fontWeight="600">Rise</text>
+        <text x="150" y="19" fill={textFill} fontSize="9.5" fontWeight="600">Landing</text>
+        <text x="108" y="82" fill={textFill} fontSize="9.5" fontWeight="600">Waist Slab (t)</text>
+        <text x="86" y="114" fill={textFill} fontSize="10" fontWeight="600">Width (w) × Steps</text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 260 124" className="calc-diagram-svg" aria-hidden="true">
       <polygon
@@ -168,9 +207,17 @@ function ShapeDiagram({ shape }) {
 }
 
 function DimensionField({ label, value, onValueChange, unit, onUnitChange, min = '0', step = 'any' }) {
+  const meterHint = formatMeterHint(value, unit);
   return (
     <div className="calc-input-group">
-      <label>{label}</label>
+      <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.4rem' }}>
+        <span>{label}</span>
+        {meterHint && (
+          <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--color-brand)', textTransform: 'none', letterSpacing: 0 }}>
+            {meterHint}
+          </span>
+        )}
+      </label>
       <div className="calc-dimension-combo">
         <input
           type="number"
@@ -196,27 +243,30 @@ export default function MixCalculator() {
 
   const [activeShape, setActiveShape] = useState('slab');
   const [waste, setWaste] = useState(5);
-  const [quantity, setQuantity] = useState(1);
   const [projectItems, setProjectItems] = useState([]);
 
+  // Each shape owns its own `qty` so presets/edits on one tab never leak onto another tab
   // 1. Slab / Square Footing / Wall
   const [slab, setSlab] = useState({
     length: 10, lengthUnit: 'm',
     width: 5, widthUnit: 'm',
-    thickness: 15, thicknessUnit: 'cm'
+    thickness: 15, thicknessUnit: 'cm',
+    qty: 1
   });
 
   // 2. Hole / Column / Round Footings
   const [column, setColumn] = useState({
     diameter: 45, diameterUnit: 'cm',
-    height: 3, heightUnit: 'm'
+    height: 3, heightUnit: 'm',
+    qty: 1
   });
 
   // 3. Circular Slab or Tube
   const [tube, setTube] = useState({
     outerDia: 2.5, outerDiaUnit: 'm',
     innerDia: 1.5, innerDiaUnit: 'm',
-    height: 2, heightUnit: 'm'
+    height: 2, heightUnit: 'm',
+    qty: 1
   });
 
   // 4. Curb & Gutter Barrier
@@ -225,16 +275,20 @@ export default function MixCalculator() {
     gutterWidth: 30, gutterWidthUnit: 'cm',
     curbHeight: 15, curbHeightUnit: 'cm',
     flagThickness: 15, flagThicknessUnit: 'cm',
-    length: 20, lengthUnit: 'm'
+    length: 20, lengthUnit: 'm',
+    qty: 1
   });
 
-  // 5. Stairs
+  // 5. Stairs (Defaults to IS 456 RCC Waist-Slab Staircase; also supports Solid Ground Steps)
   const [stairs, setStairs] = useState({
+    stairType: 'waist', // 'waist' | 'solid'
     run: 30, runUnit: 'cm',
     rise: 15, riseUnit: 'cm',
     width: 1.2, widthUnit: 'm',
+    waistThickness: 15, waistThicknessUnit: 'cm',
     platformDepth: 1.2, platformDepthUnit: 'm',
-    steps: 10
+    steps: 10,
+    qty: 1
   });
 
   useEffect(() => {
@@ -243,52 +297,74 @@ export default function MixCalculator() {
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        "Calculate concrete volume in cubic meters, cubic feet, and cubic yards for slabs, columns, circular tubes, curbs, and stairs in Chennai."
+        "Calculate concrete volume in cubic meters, cubic feet, and cubic yards across m, cm, mm, ft, in, and yd for slabs, columns, circular tubes, curbs, and staircases."
       );
     }
   }, []);
 
+  const currentQty =
+    activeShape === 'slab' ? slab.qty :
+    activeShape === 'column' ? column.qty :
+    activeShape === 'tube' ? tube.qty :
+    activeShape === 'curb' ? curb.qty :
+    stairs.qty;
+
+  const setCurrentQty = (val) => {
+    if (activeShape === 'slab') setSlab((p) => ({ ...p, qty: val }));
+    else if (activeShape === 'column') setColumn((p) => ({ ...p, qty: val }));
+    else if (activeShape === 'tube') setTube((p) => ({ ...p, qty: val }));
+    else if (activeShape === 'curb') setCurb((p) => ({ ...p, qty: val }));
+    else if (activeShape === 'stairs') setStairs((p) => ({ ...p, qty: val }));
+  };
+
   const applyPreset = (preset) => {
-    setQuantity(preset.qty || 1);
-    if (activeShape === 'slab') setSlab((p) => ({ ...p, ...preset.values }));
-    else if (activeShape === 'column') setColumn((p) => ({ ...p, ...preset.values }));
-    else if (activeShape === 'tube') setTube((p) => ({ ...p, ...preset.values }));
-    else if (activeShape === 'curb') setCurb((p) => ({ ...p, ...preset.values }));
-    else if (activeShape === 'stairs') setStairs((p) => ({ ...p, ...preset.values }));
+    const nextValues = { qty: 1, ...preset.values };
+    if (activeShape === 'slab') setSlab((p) => ({ ...p, ...nextValues }));
+    else if (activeShape === 'column') setColumn((p) => ({ ...p, ...nextValues }));
+    else if (activeShape === 'tube') setTube((p) => ({ ...p, ...nextValues }));
+    else if (activeShape === 'curb') setCurb((p) => ({ ...p, ...nextValues }));
+    else if (activeShape === 'stairs') setStairs((p) => ({ ...p, ...nextValues }));
   };
 
   const calculation = useMemo(() => {
-    const qty = Math.max(1, parseInt(quantity, 10) || 1);
-    const wastePct = Math.max(0, parseFloat(waste) || 0);
+    const parsedQty = parseFloat(currentQty);
+    const qty = Number.isNaN(parsedQty) || parsedQty < 0 ? 0 : parsedQty;
+    const parsedWaste = parseFloat(waste);
+    const wastePct = Number.isNaN(parsedWaste) || parsedWaste < 0 ? 0 : parsedWaste;
+
     let netCubicMeters = 0;
     let validationError = '';
     let dimensionSummary = '';
+    let formulaCheck = '';
 
     if (activeShape === 'slab') {
       const l = toMeters(slab.length, slab.lengthUnit);
       const w = toMeters(slab.width, slab.widthUnit);
       const h = toMeters(slab.thickness, slab.thicknessUnit);
       netCubicMeters = l * w * h * qty;
-      dimensionSummary = `${slab.length}${slab.lengthUnit} × ${slab.width}${slab.widthUnit} × ${slab.thickness}${slab.thicknessUnit} (Qty: ${qty})`;
+      dimensionSummary = `${slab.length || 0}${slab.lengthUnit} × ${slab.width || 0}${slab.widthUnit} × ${slab.thickness || 0}${slab.thicknessUnit} (Qty: ${qty})`;
+      formulaCheck = `${formatVol(l)}m × ${formatVol(w)}m × ${formatVol(h)}m × ${qty} nos`;
     } else if (activeShape === 'column') {
       const d = toMeters(column.diameter, column.diameterUnit);
       const h = toMeters(column.height, column.heightUnit);
       const r = d / 2;
       netCubicMeters = Math.PI * r * r * h * qty;
-      dimensionSummary = `Dia ${column.diameter}${column.diameterUnit} × Height ${column.height}${column.heightUnit} (Qty: ${qty})`;
+      dimensionSummary = `Dia ${column.diameter || 0}${column.diameterUnit} × Height ${column.height || 0}${column.heightUnit} (Qty: ${qty})`;
+      formulaCheck = `π × (${formatVol(r)}m)² × ${formatVol(h)}m × ${qty} nos`;
     } else if (activeShape === 'tube') {
       const d1 = toMeters(tube.outerDia, tube.outerDiaUnit);
       const d2 = toMeters(tube.innerDia, tube.innerDiaUnit);
       const h = toMeters(tube.height, tube.heightUnit);
       if (d2 >= d1 && d1 > 0) {
-        validationError = 'Inner diameter must be smaller than Outer diameter.';
+        validationError = 'Inner diameter must be smaller than Outer diameter (set Inner Diameter to 0 for a solid circular slab).';
         netCubicMeters = 0;
       } else {
         const r1 = d1 / 2;
         const r2 = d2 / 2;
         netCubicMeters = Math.PI * (r1 * r1 - r2 * r2) * h * qty;
+        formulaCheck = `π × ((${formatVol(r1)}m)² − (${formatVol(r2)}m)²) × ${formatVol(h)}m × ${qty} nos`;
       }
-      dimensionSummary = `Outer ${tube.outerDia}${tube.outerDiaUnit}, Inner ${tube.innerDia}${tube.innerDiaUnit} × Height ${tube.height}${tube.heightUnit} (Qty: ${qty})`;
+      dimensionSummary = `Outer ${tube.outerDia || 0}${tube.outerDiaUnit}, Inner ${tube.innerDia || 0}${tube.innerDiaUnit} × Height ${tube.height || 0}${tube.heightUnit} (Qty: ${qty})`;
     } else if (activeShape === 'curb') {
       const cd = toMeters(curb.curbDepth, curb.curbDepthUnit);
       const gw = toMeters(curb.gutterWidth, curb.gutterWidthUnit);
@@ -297,54 +373,81 @@ export default function MixCalculator() {
       const l = toMeters(curb.length, curb.lengthUnit);
       const crossSectionArea = cd * (ch + ft) + gw * ft;
       netCubicMeters = crossSectionArea * l * qty;
-      dimensionSummary = `Curb ${curb.curbDepth}${curb.curbDepthUnit}×${curb.curbHeight}${curb.curbHeightUnit}, Gutter ${curb.gutterWidth}${curb.gutterWidthUnit}, Flag ${curb.flagThickness}${curb.flagThicknessUnit}, Len ${curb.length}${curb.lengthUnit} (Qty: ${qty})`;
+      dimensionSummary = `Curb ${curb.curbDepth || 0}${curb.curbDepthUnit}×${curb.curbHeight || 0}${curb.curbHeightUnit}, Gutter ${curb.gutterWidth || 0}${curb.gutterWidthUnit}, Flag ${curb.flagThickness || 0}${curb.flagThicknessUnit}, Len ${curb.length || 0}${curb.lengthUnit} (Qty: ${qty})`;
+      formulaCheck = `Area ${formatVol(crossSectionArea)}m² × Length ${formatVol(l)}m × ${qty} nos`;
     } else if (activeShape === 'stairs') {
       const runM = toMeters(stairs.run, stairs.runUnit);
       const riseM = toMeters(stairs.rise, stairs.riseUnit);
       const widthM = toMeters(stairs.width, stairs.widthUnit);
+      const waistM = toMeters(stairs.waistThickness, stairs.waistThicknessUnit);
       const platformM = toMeters(stairs.platformDepth, stairs.platformDepthUnit);
-      const n = Math.max(1, parseInt(stairs.steps, 10) || 1);
+      const parsedSteps = parseInt(stairs.steps, 10);
+      const n = Number.isNaN(parsedSteps) || parsedSteps < 0 ? 0 : parsedSteps;
 
-      const stepsSumVolume = runM * widthM * riseM * (((n - 1) * n) / 2);
-      const platformVolume = platformM * widthM * (n * riseM);
-      netCubicMeters = (stepsSumVolume + platformVolume) * qty;
-      dimensionSummary = `${n} Steps (Run ${stairs.run}${stairs.runUnit}, Rise ${stairs.rise}${stairs.riseUnit}, Width ${stairs.width}${stairs.widthUnit}, Platform ${stairs.platformDepth}${stairs.platformDepthUnit}, Qty: ${qty})`;
+      if (stairs.stairType === 'waist') {
+        // IS 456 RCC Waist-Slab Staircase: Inclined Waist Slab + n Triangular Steps + Top Landing Slab
+        const pitchPerStep = Math.hypot(runM, riseM);
+        const waistSlabVol = n * pitchPerStep * widthM * waistM;
+        const stepsTriangleVol = n * (0.5 * runM * riseM) * widthM;
+        const landingSlabVol = platformM * widthM * waistM;
+        netCubicMeters = (waistSlabVol + stepsTriangleVol + landingSlabVol) * qty;
+        dimensionSummary = `RCC Stair (${n} Steps: Run ${stairs.run || 0}${stairs.runUnit}, Rise ${stairs.rise || 0}${stairs.riseUnit}, Width ${stairs.width || 0}${stairs.widthUnit}, Waist ${stairs.waistThickness || 0}${stairs.waistThicknessUnit}, Landing ${stairs.platformDepth || 0}${stairs.platformDepthUnit}, Qty: ${qty})`;
+        formulaCheck = `(Waist ${formatVol(waistSlabVol)}m³ + Steps ${formatVol(stepsTriangleVol)}m³ + Landing ${formatVol(landingSlabVol)}m³) × ${qty} nos`;
+      } else {
+        // Solid Ground-Supported Steps (if platformDepth === 0, all n steps use runM; if platformDepth > 0, top step is the platform)
+        const stepsSumVolume =
+          platformM > 0
+            ? runM * widthM * riseM * (((n - 1) * n) / 2)
+            : runM * widthM * riseM * ((n * (n + 1)) / 2);
+        const platformVolume = platformM > 0 ? platformM * widthM * (n * riseM) : 0;
+        netCubicMeters = (stepsSumVolume + platformVolume) * qty;
+        dimensionSummary = `Solid Steps (${n} Steps: Run ${stairs.run || 0}${stairs.runUnit}, Rise ${stairs.rise || 0}${stairs.riseUnit}, Width ${stairs.width || 0}${stairs.widthUnit}, Platform ${stairs.platformDepth || 0}${stairs.platformDepthUnit}, Qty: ${qty})`;
+        formulaCheck = `(Solid Steps ${formatVol(stepsSumVolume)}m³ + Platform ${formatVol(platformVolume)}m³) × ${qty} nos`;
+      }
     }
 
     const totalCubicMeters = netCubicMeters * (1 + wastePct / 100);
-    const totalCubicFeet = totalCubicMeters * 35.3146667;
-    const totalCubicYards = totalCubicMeters * 1.30795062;
+    const netCubicFeet = netCubicMeters * CUBIC_FEET_PER_M3;
+    const totalCubicFeet = totalCubicMeters * CUBIC_FEET_PER_M3;
+    const totalCubicYards = totalCubicMeters * CUBIC_YARDS_PER_M3;
     const estimatedTons = totalCubicMeters * 2.4;
     const estimatedKg = totalCubicMeters * 2400;
     const truckloads = totalCubicMeters > 0 ? Math.ceil(totalCubicMeters / 7) : 0;
 
     return {
-      netCubicMeters: parseFloat(netCubicMeters.toFixed(2)),
-      volume: parseFloat(totalCubicMeters.toFixed(2)),
-      cubicFeet: parseFloat(totalCubicFeet.toFixed(2)),
-      cubicYards: parseFloat(totalCubicYards.toFixed(2)),
-      tons: parseFloat(estimatedTons.toFixed(2)),
+      rawNetCubicMeters: netCubicMeters,
+      rawTotalCubicMeters: totalCubicMeters,
+      rawTotalCubicFeet: totalCubicFeet,
+      netCubicMeters: formatVol(netCubicMeters),
+      netCubicFeet: formatVol(netCubicFeet),
+      volume: formatVol(totalCubicMeters),
+      cubicFeet: formatVol(totalCubicFeet),
+      cubicYards: formatVol(totalCubicYards),
+      tons: formatVol(estimatedTons),
       kg: Math.round(estimatedKg),
       truckloads,
       validationError,
       dimensionSummary,
-      wastePct
+      formulaCheck,
+      wastePct: parseFloat(wastePct.toFixed(2))
     };
-  }, [activeShape, slab, column, tube, curb, stairs, quantity, waste]);
+  }, [activeShape, slab, column, tube, curb, stairs, currentQty, waste]);
 
   const currentConfig = SHAPE_CONFIGS[activeShape];
 
   const handleAddProjectItem = () => {
-    if (calculation.volume <= 0 || calculation.validationError) return;
+    if (calculation.rawTotalCubicMeters <= 0 || calculation.validationError) return;
     setProjectItems((prev) => [
       ...prev,
       {
         id: Date.now(),
         shapeTitle: currentConfig.tabLabel,
         grade: currentConfig.grade,
+        rawVolume: calculation.rawTotalCubicMeters,
+        rawCubicFeet: calculation.rawTotalCubicFeet,
         volume: calculation.volume,
         cubicFeet: calculation.cubicFeet,
-        summary: `${currentConfig.tabLabel}: ${calculation.dimensionSummary} (+${calculation.wastePct}% waste) = ${calculation.volume} Cu.m`
+        summary: `${currentConfig.tabLabel}: ${calculation.dimensionSummary} (+${calculation.wastePct}% waste) = ${calculation.volume} Cu.m (${calculation.cubicFeet} ft³)`
       }
     ]);
   };
@@ -353,9 +456,14 @@ export default function MixCalculator() {
     setProjectItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const projectTotalVolume = useMemo(() => {
-    const sum = projectItems.reduce((acc, item) => acc + item.volume, 0);
-    return parseFloat(sum.toFixed(2));
+  const projectTotals = useMemo(() => {
+    const rawM3 = projectItems.reduce((acc, item) => acc + (item.rawVolume ?? item.volume), 0);
+    const rawFt3 = rawM3 * CUBIC_FEET_PER_M3;
+    return {
+      m3: formatVol(rawM3),
+      ft3: formatVol(rawFt3),
+      trucks: rawM3 > 0 ? Math.ceil(rawM3 / 7) : 0
+    };
   }, [projectItems]);
 
   const handleSingleEnquiry = () => {
@@ -369,9 +477,9 @@ export default function MixCalculator() {
   const handleCombinedEnquiry = () => {
     const breakdown = projectItems.map((item, idx) => `${idx + 1}. ${item.summary}`).join('\n');
     openQuoteModal({
-      volume: projectTotalVolume,
+      volume: projectTotals.m3,
       grade: projectItems[0]?.grade || currentConfig.grade,
-      notes: `Combined Project Concrete Estimate (Total: ${projectTotalVolume} Cu.m):\n${breakdown}`
+      notes: `Combined Project Concrete Estimate (Total: ${projectTotals.m3} Cu.m / ${projectTotals.ft3} Cu.ft):\n${breakdown}`
     });
   };
 
@@ -406,7 +514,7 @@ export default function MixCalculator() {
         {/* Redesigned 2-Column Top-Aligned Engineering Cockpit */}
         <div className="calculator-box reveal">
           <div className="calc-grid">
-            {/* LEFT COLUMN: Blueprint Info + Presets + Dynamic Inputs (Zero Dead Space) */}
+            {/* LEFT COLUMN: Blueprint Info + Presets + Dynamic Inputs */}
             <div className="calc-left-panel">
               <div className="calc-blueprint-banner">
                 <div className="calc-blueprint-copy">
@@ -429,7 +537,7 @@ export default function MixCalculator() {
                     </div>
                   )}
                 </div>
-                <ShapeDiagram shape={activeShape} />
+                <ShapeDiagram shape={activeShape} stairType={stairs.stairType} />
               </div>
 
               <div className="calc-inputs-card">
@@ -529,14 +637,14 @@ export default function MixCalculator() {
                       </div>
                       <div className="calc-two-col">
                         <DimensionField
-                          label="Curb Height"
+                          label="Curb Height (Above Gutter)"
                           value={curb.curbHeight}
                           onValueChange={(v) => setCurb((p) => ({ ...p, curbHeight: v }))}
                           unit={curb.curbHeightUnit}
                           onUnitChange={(u) => setCurb((p) => ({ ...p, curbHeightUnit: u }))}
                         />
                         <DimensionField
-                          label="Flag Thickness"
+                          label="Flag / Gutter Thickness"
                           value={curb.flagThickness}
                           onValueChange={(v) => setCurb((p) => ({ ...p, flagThickness: v }))}
                           unit={curb.flagThicknessUnit}
@@ -555,6 +663,42 @@ export default function MixCalculator() {
 
                   {activeShape === 'stairs' && (
                     <>
+                      <div className="calc-input-group">
+                        <label>Staircase Construction Type</label>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                          <button
+                            type="button"
+                            className={`calc-preset-chip ${stairs.stairType === 'waist' ? 'active' : ''}`}
+                            style={{
+                              padding: '0.55rem 0.75rem',
+                              textAlign: 'center',
+                              fontWeight: 600,
+                              background: stairs.stairType === 'waist' ? 'var(--color-brand)' : 'var(--color-bg-alt)',
+                              color: stairs.stairType === 'waist' ? '#FFFFFF' : 'var(--color-text-main)',
+                              borderColor: stairs.stairType === 'waist' ? 'var(--color-brand)' : 'var(--color-border)'
+                            }}
+                            onClick={() => setStairs((p) => ({ ...p, stairType: 'waist' }))}
+                          >
+                            RCC Waist-Slab Staircase
+                          </button>
+                          <button
+                            type="button"
+                            className={`calc-preset-chip ${stairs.stairType === 'solid' ? 'active' : ''}`}
+                            style={{
+                              padding: '0.55rem 0.75rem',
+                              textAlign: 'center',
+                              fontWeight: 600,
+                              background: stairs.stairType === 'solid' ? 'var(--color-brand)' : 'var(--color-bg-alt)',
+                              color: stairs.stairType === 'solid' ? '#FFFFFF' : 'var(--color-text-main)',
+                              borderColor: stairs.stairType === 'solid' ? 'var(--color-brand)' : 'var(--color-border)'
+                            }}
+                            onClick={() => setStairs((p) => ({ ...p, stairType: 'solid' }))}
+                          >
+                            Solid Ground-Supported Steps
+                          </button>
+                        </div>
+                      </div>
+
                       <div className="calc-two-col">
                         <DimensionField
                           label="Run (Tread Depth)"
@@ -587,24 +731,36 @@ export default function MixCalculator() {
                           onUnitChange={(u) => setStairs((p) => ({ ...p, platformDepthUnit: u }))}
                         />
                       </div>
-                      <div className="calc-input-group">
-                        <label>Number of Steps (Risers)</label>
-                        <div className="calc-input-row">
-                          <input
-                            type="number"
-                            min="1"
-                            max="200"
-                            step="1"
-                            value={stairs.steps}
-                            onChange={(e) => setStairs((p) => ({ ...p, steps: e.target.value }))}
+
+                      <div className={stairs.stairType === 'waist' ? 'calc-two-col' : ''}>
+                        {stairs.stairType === 'waist' && (
+                          <DimensionField
+                            label="Waist & Landing Slab Thickness"
+                            value={stairs.waistThickness}
+                            onValueChange={(v) => setStairs((p) => ({ ...p, waistThickness: v }))}
+                            unit={stairs.waistThicknessUnit}
+                            onUnitChange={(u) => setStairs((p) => ({ ...p, waistThicknessUnit: u }))}
                           />
-                          <span className="calc-unit">steps</span>
+                        )}
+                        <div className="calc-input-group">
+                          <label>Number of Steps (Risers)</label>
+                          <div className="calc-input-row">
+                            <input
+                              type="number"
+                              min="1"
+                              max="200"
+                              step="1"
+                              value={stairs.steps}
+                              onChange={(e) => setStairs((p) => ({ ...p, steps: e.target.value }))}
+                            />
+                            <span className="calc-unit">steps</span>
+                          </div>
                         </div>
                       </div>
                     </>
                   )}
 
-                  {/* Common Quantity & Waste Margin */}
+                  {/* Per-Tab Quantity & Waste Margin */}
                   <div className="calc-two-col">
                     <div className="calc-input-group">
                       <label>Quantity (Identical Units)</label>
@@ -613,8 +769,8 @@ export default function MixCalculator() {
                           type="number"
                           min="1"
                           step="1"
-                          value={quantity}
-                          onChange={(e) => setQuantity(e.target.value)}
+                          value={currentQty}
+                          onChange={(e) => setCurrentQty(e.target.value)}
                         />
                         <span className="calc-unit">nos</span>
                       </div>
@@ -627,7 +783,7 @@ export default function MixCalculator() {
                           type="number"
                           min="0"
                           max="30"
-                          step="1"
+                          step="0.5"
                           value={waste}
                           onChange={(e) => setWaste(e.target.value)}
                         />
@@ -635,6 +791,29 @@ export default function MixCalculator() {
                       </div>
                     </div>
                   </div>
+
+                  {/* Live Metric Verification Strip */}
+                  {!calculation.validationError && calculation.formulaCheck && (
+                    <div
+                      style={{
+                        padding: '0.65rem 0.9rem',
+                        borderRadius: 'var(--radius-sm)',
+                        background: 'var(--color-bg-alt)',
+                        border: '1px dashed var(--color-border)',
+                        fontSize: '0.8rem',
+                        color: 'var(--color-text-sub)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: '0.35rem'
+                      }}
+                    >
+                      <span><strong>Metric Check:</strong> {calculation.formulaCheck}</span>
+                      <strong style={{ color: 'var(--color-olive-deep)' }}>
+                        = {calculation.netCubicMeters} m³ ({calculation.netCubicFeet} ft³) Net
+                      </strong>
+                    </div>
+                  )}
 
                   {calculation.validationError && (
                     <div className="form-alert error" style={{ marginBottom: 0 }}>
@@ -656,18 +835,18 @@ export default function MixCalculator() {
               <div className="calc-unit-badges">
                 <div className="calc-unit-badge">
                   <span>{calculation.cubicFeet}</span>
-                  <small>Cubic Feet (ft³)</small>
+                  <small>Cubic Feet (ft³){calculation.wastePct > 0 ? ` (+${calculation.wastePct}%)` : ''}</small>
                 </div>
                 <div className="calc-unit-badge">
                   <span>{calculation.cubicYards}</span>
-                  <small>Cubic Yards (yd³)</small>
+                  <small>Cubic Yards (yd³){calculation.wastePct > 0 ? ` (+${calculation.wastePct}%)` : ''}</small>
                 </div>
               </div>
 
               <div className="calc-breakdown-list">
                 <div>
-                  <span>Net Geometric Volume:</span>
-                  <strong>{calculation.netCubicMeters} m³</strong>
+                  <span>Net Volume (0% waste):</span>
+                  <strong>{calculation.netCubicMeters} m³ ({calculation.netCubicFeet} ft³)</strong>
                 </div>
                 <div>
                   <span>Est. Concrete Weight:</span>
@@ -688,7 +867,7 @@ export default function MixCalculator() {
                   type="button"
                   className="cta-button"
                   style={{ width: '100%' }}
-                  disabled={calculation.volume <= 0 || Boolean(calculation.validationError)}
+                  disabled={calculation.rawTotalCubicMeters <= 0 || Boolean(calculation.validationError)}
                   onClick={handleSingleEnquiry}
                 >
                   Send Order Enquiry
@@ -697,7 +876,7 @@ export default function MixCalculator() {
                   type="button"
                   className="btn-secondary btn-on-olive"
                   style={{ width: '100%' }}
-                  disabled={calculation.volume <= 0 || Boolean(calculation.validationError)}
+                  disabled={calculation.rawTotalCubicMeters <= 0 || Boolean(calculation.validationError)}
                   onClick={handleAddProjectItem}
                 >
                   + Add to Project Estimate List
@@ -739,15 +918,15 @@ export default function MixCalculator() {
               <div className="calc-project-footer">
                 <div>
                   <span>Total Project Volume: </span>
-                  <strong>{projectTotalVolume} Cu.m</strong>
-                  <small> (~{Math.ceil(projectTotalVolume / 7)} Transit Mixer Loads)</small>
+                  <strong>{projectTotals.m3} Cu.m ({projectTotals.ft3} ft³)</strong>
+                  <small> (~{projectTotals.trucks} Transit Mixer Loads)</small>
                 </div>
                 <button
                   type="button"
                   className="cta-button"
                   onClick={handleCombinedEnquiry}
                 >
-                  Enquire Combined Total ({projectTotalVolume} Cu.m) →
+                  Enquire Combined Total ({projectTotals.m3} Cu.m) →
                 </button>
               </div>
             </div>
@@ -765,7 +944,7 @@ export default function MixCalculator() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ padding: '1rem', background: 'var(--bg-glass)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-sm)', display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>
-                <span><strong>Slabs, Curbs &amp; Beams:</strong> 10cm – 15cm thickness (M20/M25)</span>
+                <span><strong>Slabs, Curbs &amp; Beams:</strong> 100mm – 150mm thickness (M20/M25)</span>
                 <span style={{ color: 'var(--color-brand)', fontWeight: '600' }}>Standard</span>
               </div>
               <div style={{ padding: '1rem', background: 'var(--bg-glass)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-sm)', display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>

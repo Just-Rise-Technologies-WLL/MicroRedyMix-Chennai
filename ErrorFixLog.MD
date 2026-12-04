@@ -4,6 +4,16 @@ All reported bugs, root causes, affected files, and resolutions are tracked belo
 
 ---
 
+## 04-12-2026 | 03.06 PM — Mix Calculator Wrong Volume on Stairs (`38.56 m³`) & Mixed-Unit Precision Issues
+- **Issue:** On `/calculator`, switching tabs or using mixed units (`cm`, `m`, `ft`, `in`) produced inflated or inconsistent volumes (e.g., `Stairs` showing `38.56 m³ / ~6 Trucks` for a 10-step residential staircase, and small `cm`/`in` dimensions rounding to `0 m³` while displaying non-zero `ft³`).
+- **Root Causes:**
+  1. `quantity` was stored as a single shared state across all 5 tabs, so clicking a multi-unit preset like `Square Footing (5×5×1.5 ft × 8)` on Tab 1 silently multiplied `Stairs` by `8`.
+  2. `stairs` calculated a solid ground-filled concrete block beneath the entire `1.5m`-high landing (`4.59 m³` net per flight) instead of an IS 456 RCC waist-slab staircase (`1.09 m³` net per flight), and missed 1 step when `platformDepth = 0`.
+  3. Hardcoded `.toFixed(2)` truncated `< 0.05 m³` mixed-unit volumes (`cm`/`in`/`mm`) to `0`, and `mm` (`0.001 m`) was missing from `UNIT_OPTIONS`.
+- **Fix:** Updated `src/views/MixCalculator.jsx` with independent per-tab `qty` state, all 6 independent units (`m`, `cm`, `mm`, `ft`, `in`, `yd`) with live `= m` hints and metric formula verification, IS 456 **RCC Waist-Slab Staircase** default (+ **Solid Ground-Supported Steps** toggle with corrected `platformDepth = 0` step math), exact `1 / 0.3048³` & `1 / 0.9144³` constants, Net `m³` + `ft³` display, and adaptive `formatVol()` precision (`2–4` decimals).
+
+---
+
 ## 28-11-2026 | 10.10 AM — Vercel `404 NOT_FOUND` When Refreshing Sub-Routes (`/calculator`, etc.)
 - **Issue:** Refreshing or opening `/calculator` directly on `micro-redy-mix-chennai.vercel.app` returned Vercel's `404 NOT_FOUND` error page.
 - **Root Cause:** `public/.htaccess` only applies to Apache servers; Vercel requires a root `vercel.json` SPA rewrite configuration for React Router (`BrowserRouter`) routes.
