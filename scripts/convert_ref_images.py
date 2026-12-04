@@ -8,12 +8,12 @@ ASSETS_DIR = "src/assets"
 
 MAPPING = [
     ("WhatsApp Image 2026-11-29 at 13.16.47 (2).jpeg", "real_batching_plant.webp", 1200),
-    ("WhatsApp Image 2026-11-29 at 13.16.48 (1).jpeg", "real_site_mixers.webp", 1200),
+    ("Matching white concrete mixer drums.png", "real_site_mixers.webp", 1200),
     ("WhatsApp Image 2026-11-29 at 13.16.48 (3).jpeg", "real_testing_lab.webp", 1200),
     ("WhatsApp Image 2026-11-29 at 13.16.48 (2).jpeg", "real_site_pumping.webp", 1280),
     ("WhatsApp Image 2026-11-29 at 13.16.47.jpeg", "real_fleet_yard.webp", 1200),
     ("WhatsApp Image 2026-11-29 at 13.16.47 (1).jpeg", "real_jcb_ramp.webp", 1100),
-    ("WhatsApp Image 2026-11-29 at 13.16.48.jpeg", "real_aggregate_bays.webp", 1100),
+    ("Covered aggregate storage bays.jpg", "real_aggregate_bays.webp", 1100),
 ]
 
 OLD_AI_PATTERNS = [
@@ -39,15 +39,15 @@ def build_og_share(fleet_img_path, logo_path, out_path="public/og_share.png"):
     y0 = max(0, int((nh - H) * 0.42))
     canvas = resized[y0:y0 + H, x0:x0 + W].copy().astype(np.float32)
 
-    # Add subtle bottom Dark Olive gradient bar for brand strip
+    # Add subtle bottom Dark Olive (#2B4226 -> BGR 38, 66, 43) gradient bar for brand strip
     yy = np.linspace(0.0, 1.0, H)[:, None]
     grad_alpha = np.clip((yy - 0.58) / 0.42, 0.0, 1.0) * 0.92
-    olive_bar = np.array([34.0, 56.0, 30.0], dtype=np.float32)  # BGR for #1E3822
+    olive_bar = np.array([38.0, 66.0, 43.0], dtype=np.float32)  # BGR for #2B4226
     canvas = canvas * (1.0 - grad_alpha[:, :, None]) + olive_bar * grad_alpha[:, :, None]
     out = np.clip(canvas, 0, 255).astype(np.uint8)
 
-    # Bottom orange accent line
-    cv2.rectangle(out, (0, H - 8), (W, H), (18, 119, 232), -1)
+    # Bottom orange (#F78C2A -> BGR 42, 140, 247) accent line
+    cv2.rectangle(out, (0, H - 8), (W, H), (42, 140, 247), -1)
 
     # Composite white frosted pill with official olive-orange logo in bottom-left
     if os.path.exists(logo_path):
@@ -88,7 +88,7 @@ def build_og_share(fleet_img_path, logo_path, out_path="public/og_share.png"):
         (435, H - 30),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.72,
-        (71, 164, 255),
+        (42, 140, 247),
         2,
         cv2.LINE_AA,
     )
@@ -121,7 +121,7 @@ def main():
     # Build authentic og_share.png from the real fleet yard photo
     build_og_share(
         os.path.join(REF_DIR, "WhatsApp Image 2026-11-29 at 13.16.47.jpeg"),
-        os.path.join(ASSETS_DIR, "logo.png"),
+        os.path.join(ASSETS_DIR, "logo.webp"),
         "public/og_share.png",
     )
 

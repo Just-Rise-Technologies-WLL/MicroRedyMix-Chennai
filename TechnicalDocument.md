@@ -1,11 +1,11 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 02-12-2026 | **Time:** 11.15 AM
+**Last Updated:** 04-12-2026 | **Time:** 10.12 AM
 
 ---
 
 ## 1. Application Overview & Stack
-- **Frontend:** React 19 + Vite 5 (`react-router-dom` v7, `lenis` smooth momentum scrolling, White + Dark Olive Green `#1E3822` + Brand Orange `#E87712` design system in `src/index.css` matching the official brochure).
+- **Frontend:** React 19 + Vite 5 (`react-router-dom` v7, `lenis` smooth momentum scrolling, White + Official Olive Green `#2B4226` + Brand Orange `#F78C2A` design system in `src/index.css`).
 - **Image & Canvas Optimization Architecture (Modeled after `Decode`):**
   - **100% WebP Assets:** All section images (`src/assets/*.webp`), client logos (`public/client-logos/*.webp`), and hero sequence frames use WebP compression with `loading="lazy"` and `decoding="async"`.
   - **Dual-Tier Progressive Hero Sequence (`src/components/Hero.jsx`):**
@@ -25,7 +25,7 @@
 
 | Route | Component | Purpose |
 | :--- | :--- | :--- |
-| `/` | `src/views/Home.jsx` | Scrollytelling `Hero` (`180` canvas frames combining Truck Moving video -> zoom-in transition -> `Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4` plant pan -> continuous dark overlay for Slides 2 & 3), feature teasers, performance pillars, 4-step supply workflow, Quote CTA banner, and 34-brand Trusted Clients logo grid (`public/client-logos/`) with one-by-one staggered entrance animation. |
+| `/` | `src/views/Home.jsx` | Scrollytelling `Hero` (`180` Dual-Tier `.webp` canvas frames sampled from `Ref Image/Truck_moving_forward_7c3902dc_1080p.mp4` -> `#2B4226` dark-olive overlay for Slides 2 & 3), feature teasers, performance pillars, 4-step supply workflow, Quote CTA banner, and 35-brand Trusted Clients logo grid (`public/client-logos/`) with one-by-one staggered entrance animation. |
 | `/about` | `src/views/About.jsx` | Company overview, Unit I (Poonamallee) & Unit II (Mambakkam) plant coverage, Vision & Mission. |
 | `/products` | `src/views/Products.jsx` | Interactive Concrete Grades selector (`M7.5`–`M90`) and 12 specialized concrete solutions. |
 | `/calculator` | `src/views/MixCalculator.jsx` | Multi-shape concrete calculator (Slabs/Footings/Walls, Round Columns/Piles, Circular Slabs/Tubes, Curb & Gutter, Solid Stairs) with per-field unit conversion (`m`, `cm`, `ft`, `in`, `yd`), Quantity & Waste factors, `m³`/`ft³`/`yd³`/Weight/Mixer load outputs, and Combined Project Estimate builder feeding `openQuoteModal()`. |

@@ -5,24 +5,23 @@ import shutil
 import cv2
 import numpy as np
 
-SRC_DIR = "Client Logo"
+SRC_DIRS = ["Client Logo", "New logo"]
 OUT_DIR = "public/client-logos"
 
-# Files to skip (corrupted fragment + 3 lower-quality format duplicates)
 SKIP_FILES = {
     "thumb.avif",
-    "Chirakkal logo jpg.png",   # Keep Chirakkal-logo-SVG.svg
-    "VR FOUNDATION LOGO.jpg",   # Keep VR FOUNDATION LOGO.png
-    "gv builders logo.webp",    # Keep gv builders logo.png
+    "Chirakkal logo jpg.png",
+    "VR FOUNDATION LOGO.jpg",
+    "gv builders logo.webp",
 }
 
-# Clean human-readable brand names mapped by exact filename
 BRAND_NAMES = {
     "ADITH VALUE HOMES.jpg": "Adith Value Homes",
-    "AVP ASSOCIATES LOGO.png": "AVP & Associates",
+    "ATHIRA HOMES.png": "Adhera Homes Pvt Ltd",
     "AceLogo.Black-01.jpg": "ACE Structural Engineering",
     "BSM CONSTRUCTION LOGO.jpeg": "BSM Construction",
     "Chirakkal-logo-SVG.svg": "Chirakkal",
+    "DEEJOS LOGO.png": "Deejos",
     "GREEN HOMES LOGO.jpg": "Green Homes",
     "IMPACT HOMES LOGO.png": "Impact Homes",
     "JN INFRA SOLUTIONS LOGO.jpg": "JN Infra Solutions",
@@ -61,8 +60,15 @@ def slugify(name):
     return s
 
 
-def trim_near_white(bgr, threshold=246):
-    """Crops excessive outer pure-white margins while preserving internal content."""
+def normalize_near_white(bgr, min_channel=246):
+    """Snaps near-white off-white backgrounds (e.g. #FBF9FA) cleanly to #FFFFFF."""
+    near_white = (bgr[:, :, 0] >= min_channel) & (bgr[:, :, 1] >= min_channel) & (bgr[:, :, 2] >= min_channel)
+    out = bgr.copy()
+    out[near_white] = [255, 255, 255]
+    return out
+
+
+def trim_near_white(bgr, threshold=245):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     mask = gray < threshold
     coords = np.argwhere(mask)
@@ -71,7 +77,6 @@ def trim_near_white(bgr, threshold=246):
     y0, x0 = coords.min(axis=0)
     y1, x1 = coords.max(axis=0) + 1
     h, w = bgr.shape[:2]
-    # Add small 4% breathing room around trimmed content
     pad_x = max(4, int((x1 - x0) * 0.04))
     pad_y = max(4, int((y1 - y0) * 0.04))
     x0 = max(0, x0 - pad_x)
@@ -86,56 +91,57 @@ def main():
     for existing in os.listdir(OUT_DIR):
         os.remove(os.path.join(OUT_DIR, existing))
 
-    entries = sorted(os.listdir(SRC_DIR))
     manifest = []
 
-    for fname in entries:
-        if fname in SKIP_FILES or fname.startswith("."):
+    for src_dir in SRC_DIRS:
+        if not os.path.exists(src_dir):
             continue
-        src_path = os.path.join(SRC_DIR, fname)
-        if not os.path.isfile(src_path):
-            continue
+        for fname in sorted(os.listdir(src_dir)):
+            if fname in SKIP_FILES or fname.startswith("."):
+                continue
+            src_path = os.path.join(src_dir, fname)
+            if not os.path.isfile(src_path):
+                continue
 
-        brand = BRAND_NAMES.get(fname, os.path.splitext(fname)[0].title())
-        slug = slugify(brand)
-        ext = os.path.splitext(fname)[1].lower()
+            brand = BRAND_NAMES.get(fname, os.path.splitext(fname)[0].title())
+            slug = slugify(brand)
+            ext = os.path.splitext(fname)[1].lower()
 
-        if ext == ".svg":
-            out_name = f"{slug}.svg"
-            shutil.copy2(src_path, os.path.join(OUT_DIR, out_name))
+            if ext == ".svg":
+                out_name = f"{slug}.svg"
+                shutil.copy2(src_path, os.path.join(OUT_DIR, out_name))
+                manifest.append({"name": brand, "src": f"/client-logos/{out_name}"})
+                continue
+
+            img = cv2.imread(src_path, cv2.IMREAD_UNCHANGED)
+            if img is None:
+                print(f"Warning: could not read {src_path}")
+                continue
+
+            if img.ndim == 2:
+                bgr = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+            elif img.shape[2] == 4:
+                alpha = img[:, :, 3:4].astype(np.float32) / 255.0
+                fg = img[:, :, :3].astype(np.float32)
+                white = np.full_like(fg, 255.0)
+                bgr = np.clip(fg * alpha + white * (1.0 - alpha), 0, 255).astype(np.uint8)
+            else:
+                bgr = img[:, :, :3]
+
+            bgr = normalize_near_white(bgr)
+            trimmed = trim_near_white(bgr)
+
+            th, tw = trimmed.shape[:2]
+            max_w, max_h = 420, 240
+            scale = min(1.0, max_w / max(1, tw), max_h / max(1, th))
+            if scale < 1.0:
+                new_w = max(1, int(round(tw * scale)))
+                new_h = max(1, int(round(th * scale)))
+                trimmed = cv2.resize(trimmed, (new_w, new_h), interpolation=cv2.INTER_AREA)
+
+            out_name = f"{slug}.webp"
+            cv2.imwrite(os.path.join(OUT_DIR, out_name), trimmed, [int(cv2.IMWRITE_WEBP_QUALITY), 85])
             manifest.append({"name": brand, "src": f"/client-logos/{out_name}"})
-            continue
-
-        img = cv2.imread(src_path, cv2.IMREAD_UNCHANGED)
-        if img is None:
-            print(f"Warning: could not read {src_path}")
-            continue
-
-        # Flatten RGBA onto crisp pure white #FFFFFF
-        if img.ndim == 2:
-            bgr = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
-        elif img.shape[2] == 4:
-            alpha = img[:, :, 3:4].astype(np.float32) / 255.0
-            fg = img[:, :, :3].astype(np.float32)
-            white = np.full_like(fg, 255.0)
-            bgr = np.clip(fg * alpha + white * (1.0 - alpha), 0, 255).astype(np.uint8)
-        else:
-            bgr = img[:, :, :3]
-
-        trimmed = trim_near_white(bgr)
-
-        # Downsample oversized logos to max 420px wide / 240px tall for silky 60fps grid rendering
-        th, tw = trimmed.shape[:2]
-        max_w, max_h = 420, 240
-        scale = min(1.0, max_w / max(1, tw), max_h / max(1, th))
-        if scale < 1.0:
-            new_w = max(1, int(round(tw * scale)))
-            new_h = max(1, int(round(th * scale)))
-            trimmed = cv2.resize(trimmed, (new_w, new_h), interpolation=cv2.INTER_AREA)
-
-        out_name = f"{slug}.webp"
-        cv2.imwrite(os.path.join(OUT_DIR, out_name), trimmed, [int(cv2.IMWRITE_WEBP_QUALITY), 85])
-        manifest.append({"name": brand, "src": f"/client-logos/{out_name}"})
 
     manifest.sort(key=lambda x: x["name"].lower())
     print(f"Prepared {len(manifest)} unique client logos in '{OUT_DIR}'.")

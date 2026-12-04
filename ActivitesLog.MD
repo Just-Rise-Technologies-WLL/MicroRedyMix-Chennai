@@ -4,6 +4,36 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 04-12-2026 | 10.12 AM — Updated Hero Scroll Animation to `Truck_moving_forward_7c3902dc_1080p.mp4` (Option B)
+- **Updated:** `scripts/extract_frames.py`, `public/video-frames-low/*.webp`, and `public/video-frames/*.webp` — Generated `180` Dual-Tier `.webp` scroll frames exclusively from `Ref Image/Truck_moving_forward_7c3902dc_1080p.mp4` (5 real Micro Concrete Ashok Leyland mixers parked in front of the green batching plant with center truck `TN 55 Y 7230` driving forward) without generating an extra `public/video/*.mp4` copy.
+- **Removed:** Deleted both superseded root `.mp4` files (`Truck_moving_in_arrow_direction_275d3de9_t0-6.2_1080p.mp4` and `Camera_panning_revealing_logo_9f0c5a49_t0-2.8_1080p.mp4` — saving another `8.74 MB`).
+
+---
+
+## 04-12-2026 | 10.00 AM — Removed ~39.5 MB of Unused Photos, Videos & Legacy Assets
+- **Removed from `public/` (`30.16 MB` saved in live `dist/` build):** Deleted `public/video/`, `public/video-frames-backup/`, `public/client_logo/`, `public/client-logos/avp-associates.webp`, `public/logo.png`, `public/logo_white_bg.png`, `public/favicon.svg`, and `public/icons.svg`, cutting production `dist/` size from `65.70 MB` down to `35.55 MB`.
+- **Removed from `src/assets/`, Root & Source Folders (`9.35 MB` saved):** Deleted `src/assets/hero.png`, `vite.svg`, `react.svg`, `logo.png` (updated `convert_ref_images.py` & `recolor_logo_olive.py` to use `logo.webp`), superseded `Slow_motion_camera_movement_logo_b2a049a2_1080p.mp4`, 2 superseded `Ref Image/` JPEGs, and 5 duplicate/unused files in `Client Logo/`.
+
+---
+
+## 04-12-2026 | 09.30 AM — Replaced About Us Mixers Photo & Infrastructure Aggregate Bays Photo
+- **Updated:** `scripts/convert_ref_images.py`, `src/assets/real_site_mixers.webp`, `src/assets/real_aggregate_bays.webp`, and `src/views/About.jsx`:
+  1. Replaced `real_site_mixers.webp` with `Ref Image/Matching white concrete mixer drums.png` (matching white concrete drums on both Ashok Leyland mixers) across `About.jsx` and `Hero.jsx` Slide 2, with `objectPosition: 'center 75%'` on `About.jsx` for unclipped front-bumper framing.
+  2. Saved the covered steel-roofed aggregate shed photo as `Ref Image/Covered aggregate storage bays.jpg` and converted it to `real_aggregate_bays.webp` for Card 4 (*Segregated Aggregate & M-Sand Bays*) on `/infrastructure`.
+
+---
+
+## 04-12-2026 | 08.37 AM — Calibrated Exact Brand Hex Codes (`#2B4226` Olive Green & `#F78C2A` Orange)
+- **Updated:** `src/index.css`, `src/views/Home.jsx`, `api/contact.php`, `scripts/recolor_logo_olive.py`, and `scripts/convert_ref_images.py` — Applied exact official brand hex codes **`#2B4226`** (Green) and **`#F78C2A`** (Orange) across CSS variables, Hero overlay, Calculator result card, CTA banner, Footer, logo (`logo.webp` / `logo.png`), `favicon.png`, `og_share.png`, and PHP enquiry email header.
+
+---
+
+## 04-12-2026 | 07.30 AM — Added 2 New Client Logos (`Adhera Homes Pvt Ltd` & `Deejos`)
+- **Updated:** `scripts/prepare_client_logos.py` & `public/client-logos/` — Normalized near-white backgrounds to pure `#FFFFFF`, trimmed outer margins, and generated lightweight `.webp` logos (`adhera-homes-pvt-ltd.webp` and `deejos.webp`) from `New logo/`.
+- **Updated:** `src/views/Home.jsx` — Added **Adhera Homes Pvt Ltd** and **Deejos** to `clientLogos` (`36` total client brands in `#clients`).
+
+---
+
 ## 02-12-2026 | 11.15 AM — Replaced All AI Photos with Real `Ref Image` Photos & Updated Contact Numbers
 - **Added:** `scripts/convert_ref_images.py` — Converted all 7 authentic Micro Concrete site/plant/lab photos from `Ref Image/` into optimized `.webp` assets (`real_batching_plant.webp`, `real_site_mixers.webp`, `real_testing_lab.webp`, `real_site_pumping.webp`, `real_fleet_yard.webp`, `real_jcb_ramp.webp`, `real_aggregate_bays.webp`), regenerated `public/og_share.png` (`1200×630`) with the real fleet photo and `microreadymixconcrete.com`, and removed all old AI placeholder images.
 - **Updated:** `Hero.jsx`, `About.jsx`, `Products.jsx`, `MixCalculator.jsx`, and `Infrastructure.jsx` (including a new 4-card Plant & Site Operations Gallery showcasing the remaining facility photos).

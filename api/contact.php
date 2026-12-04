@@ -82,7 +82,7 @@ $emailContent = "
     <style>
         body { font-family: Arial, sans-serif; line-height: 1.6; color: #333333; }
         .container { padding: 20px; border: 1px solid #dddddd; border-radius: 5px; max-width: 600px; }
-        .header { background-color: #FFA726; color: #ffffff; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 5px 5px 0 0; }
+        .header { background-color: #F78C2A; color: #ffffff; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 5px 5px 0 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 15px; }
         th, td { padding: 10px; border-bottom: 1px solid #dddddd; text-align: left; }
         th { background-color: #f2f2f2; width: 35%; }

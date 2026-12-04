@@ -5,15 +5,16 @@ import { useQuoteModal } from '../context/QuoteModalContext';
 
 const clientLogos = [
   { name: 'ACE Structural Engineering', src: '/client-logos/ace-structural-engineering.webp' },
+  { name: 'Adhera Homes Pvt Ltd', src: '/client-logos/adhera-homes-pvt-ltd.webp' },
   { name: 'Adith Value Homes', src: '/client-logos/adith-value-homes.webp' },
   { name: 'Amudha Civil Construction', src: '/client-logos/amudha-civil-construction.webp' },
   { name: 'Anushh Builders', src: '/client-logos/anushh-builders.webp' },
-  { name: 'AVP & Associates', src: '/client-logos/avp-associates.webp' },
   { name: 'Brick & Bolt', src: '/client-logos/brick-bolt.webp' },
   { name: 'BSM Construction', src: '/client-logos/bsm-construction.webp' },
   { name: 'Chakran', src: '/client-logos/chakran.webp' },
   { name: 'Chirakkal', src: '/client-logos/chirakkal.svg' },
   { name: 'Cubes Infrastructure', src: '/client-logos/cubes-infrastructure.webp' },
+  { name: 'Deejos', src: '/client-logos/deejos.webp' },
   { name: 'Fairland Homes', src: '/client-logos/fairland-homes.webp' },
   { name: 'Falcon Constructions', src: '/client-logos/falcon-constructions.webp' },
   { name: 'Green Homes', src: '/client-logos/green-homes.webp' },
@@ -239,12 +240,12 @@ export default function Home() {
           <div 
             className="reveal" 
             style={{ 
-              background: 'linear-gradient(135deg, #1E3822 0%, #2B4F30 65%, #375B28 100%)', 
-              border: '1px solid rgba(45, 82, 51, 0.35)', 
+              background: '#2B4226', 
+              border: '1px solid rgba(43, 66, 38, 0.35)', 
               borderRadius: 'var(--radius-lg)', 
               padding: '3.5rem 2.5rem', 
               textAlign: 'center',
-              boxShadow: '0 20px 45px rgba(30, 56, 34, 0.22)'
+              boxShadow: '0 20px 45px rgba(43, 66, 38, 0.22)'
             }}
           >
             <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#FFFFFF', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>

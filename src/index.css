@@ -1,24 +1,24 @@
-/* Design System Variables — White + Dark Olive Green + Brand Orange */
+/* Design System Variables — White + Official Olive Green (#2B4226) + Brand Orange (#F78C2A) */
 :root {
   /* Colors */
   --color-bg-main: #F8FAF6;                /* Clean Warm Ivory-White */
-  --color-bg-alt: #EEF3EC;                 /* Soft Sage-Olive Section Tint */
+  --color-bg-alt: #EFF3EE;                 /* Soft Sage-Olive Section Tint */
   --color-bg-card: #FFFFFF;                /* Crisp Pure White Card */
-  --color-bg-hover: #F2F6F0;               /* Subtle Olive Card Hover */
-  --color-olive-deep: #1E3822;             /* Rich Deep Olive-Forest Green */
-  --color-olive: #2D5233;                  /* Primary Olive Green Accent */
-  --color-brand: #E87712;                  /* Vibrant Micro Concrete Orange */
-  --color-brand-dark: #C95B08;             /* Rich Rust Orange */
-  --color-brand-light: #FFA447;            /* Luminous Amber for Olive Surfaces */
-  --color-text-main: #1C311F;              /* Deep Dark Olive Green (Zero Black) */
-  --color-text-sub: #4A5E4D;               /* Readable Muted Olive-Slate */
-  --color-border: #D4DFD2;                 /* Clean Sage-Olive Border */
+  --color-bg-hover: #F3F6F2;               /* Subtle Olive Card Hover */
+  --color-olive-deep: #2B4226;             /* Exact Official Olive Green #2B4226 */
+  --color-olive: #2B4226;                  /* Exact Official Olive Green #2B4226 */
+  --color-brand: #F78C2A;                  /* Exact Official Brand Orange #F78C2A */
+  --color-brand-dark: #E07718;             /* Rich Orange Depth Stop */
+  --color-brand-light: #F78C2A;            /* Exact Official Brand Orange #F78C2A */
+  --color-text-main: #2B4226;              /* Official Olive Green Headings & Primary Text */
+  --color-text-sub: #4D5E49;               /* Readable Muted Olive-Slate */
+  --color-border: #D6DFD3;                 /* Clean Sage-Olive Border */
   --color-success: #237A3B;                /* Deep Green */
   --color-error: #D32F2F;                  /* Vivid Red */
 
   /* Glassmorphism */
   --bg-glass: rgba(255, 255, 255, 0.88);
-  --border-glass: rgba(30, 56, 34, 0.12);
+  --border-glass: rgba(43, 66, 38, 0.14);
   --backdrop-glass: blur(16px) saturate(140%);
 
   /* Fonts */
@@ -26,10 +26,10 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Shadows */
-  --shadow-sm: 0 4px 12px rgba(30, 56, 34, 0.07);
-  --shadow-md: 0 12px 28px -6px rgba(30, 56, 34, 0.11), 0 6px 14px -6px rgba(30, 56, 34, 0.06);
-  --shadow-lg: 0 20px 44px -10px rgba(30, 56, 34, 0.15);
-  --shadow-glow: 0 8px 22px rgba(232, 119, 18, 0.30);
+  --shadow-sm: 0 4px 12px rgba(43, 66, 38, 0.08);
+  --shadow-md: 0 12px 28px -6px rgba(43, 66, 38, 0.12), 0 6px 14px -6px rgba(43, 66, 38, 0.07);
+  --shadow-lg: 0 20px 44px -10px rgba(43, 66, 38, 0.16);
+  --shadow-glow: 0 8px 22px rgba(247, 140, 42, 0.34);
 
   /* Layout */
   --radius-sm: 6px;
@@ -222,9 +222,9 @@ main > section:first-of-type:not(.hero-sticky-container) {
   background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(45, 82, 51, 0.16);
+  border: 1px solid rgba(43, 66, 38, 0.16);
   border-radius: 50px;
-  box-shadow: 0 10px 30px 0 rgba(30, 56, 34, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px 0 rgba(43, 66, 38, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0 1.5rem;
 }
@@ -238,8 +238,8 @@ main > section:first-of-type:not(.hero-sticky-container) {
   top: 12px;
   padding: 0 1.5rem;
   background: rgba(255, 255, 255, 0.97);
-  border-color: rgba(45, 82, 51, 0.26);
-  box-shadow: 0 12px 34px 0 rgba(30, 56, 34, 0.16);
+  border-color: rgba(43, 66, 38, 0.26);
+  box-shadow: 0 12px 34px 0 rgba(43, 66, 38, 0.16);
 }
 
 .nav-container {
@@ -390,9 +390,8 @@ main > section:first-of-type:not(.hero-sticky-container) {
 }
 
 .hero-content h1 span {
-  background: linear-gradient(to right, var(--color-brand-light), #FFD194);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand);
+  -webkit-text-fill-color: var(--color-brand);
 }
 
 .hero-content p {
@@ -497,12 +496,12 @@ main > section:first-of-type:not(.hero-sticky-container) {
   position: absolute;
   bottom: 10%;
   right: -5%;
-  background: rgba(28, 52, 32, 0.92);
+  background: rgba(43, 66, 38, 0.94);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 28px rgba(20, 40, 24, 0.35);
+  box-shadow: 0 12px 28px rgba(43, 66, 38, 0.35);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -820,8 +819,8 @@ main > section:first-of-type:not(.hero-sticky-container) {
 }
 
 .calc-result-box {
-  background: linear-gradient(160deg, #1E3822 0%, #27472C 100%);
-  border: 1px solid rgba(45, 82, 51, 0.45);
+  background: #2B4226;
+  border: 1px solid rgba(43, 66, 38, 0.45);
   border-radius: var(--radius-md);
   padding: 1.85rem 1.75rem;
   text-align: center;
@@ -832,7 +831,7 @@ main > section:first-of-type:not(.hero-sticky-container) {
   position: sticky;
   top: 96px;
   color: #FFFFFF;
-  box-shadow: 0 16px 36px rgba(30, 56, 34, 0.22);
+  box-shadow: 0 16px 36px rgba(43, 66, 38, 0.22);
 }
 
 .calc-result-box h4 {
@@ -1073,7 +1072,7 @@ main > section:first-of-type:not(.hero-sticky-container) {
 .form-group select {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg fill='%23FFA726' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23F78C2A' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 1.25rem;
@@ -1747,14 +1746,14 @@ footer {
   }
 }
 
-/* Hero Background Overlay — Deep Olive Green (Zero Black) */
+/* Hero Background Overlay — Official Olive Green (#2B4226) */
 .hero-slideshow-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(24, 46, 28, 0.90) 0%, rgba(30, 56, 34, 0.78) 50%, rgba(22, 42, 26, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(43, 66, 38, 0.92) 0%, rgba(43, 66, 38, 0.80) 50%, rgba(43, 66, 38, 0.95) 100%);
   z-index: 1;
 }
 
@@ -1784,7 +1783,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(22, 42, 25, 0.62);
+  background: rgba(43, 66, 38, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
@@ -2077,7 +2076,7 @@ footer {
   cursor: pointer;
   outline: none;
   appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg fill='%23E87712' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23F78C2A' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
   background-repeat: no-repeat;
   background-position: right 0.45rem center;
 }
