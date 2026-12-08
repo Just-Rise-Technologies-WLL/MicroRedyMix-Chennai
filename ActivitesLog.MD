@@ -4,6 +4,13 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 08-12-2026 | 03.23 PM — Added Complete SEO, XML/Image Sitemap, GA4, GTM, Google Ads & Meta/Facebook Pixel Tracking
+- **Added:** `src/utils/analytics.js` & `public/tracking-config.js` — Unified SPA route canonical/OG updater and async analytics/pixel loader supporting Google Analytics 4 (`VITE_GA_ID`), Google Tag Manager (`VITE_GTM_ID`), Google Ads (`VITE_GADS_ID` / `VITE_GADS_LEAD_LABEL`), Meta/Facebook Pixel (`VITE_FB_PIXEL_ID`), Microsoft Clarity (`VITE_CLARITY_ID`), Google Search Console (`VITE_GSC_VERIFICATION`), and Meta Domain Verification (`VITE_FB_DOMAIN_VERIFICATION`).
+- **Updated:** `index.html` (Canonical link, Chennai Geo tags, `@graph` JSON-LD with `LocalBusiness` + `OfferCatalog` + `FAQPage`), `public/sitemap.xml` (Google Image Sitemap + brochure PDF + `<lastmod>`), `public/robots.txt`, `src/App.jsx`, `QuoteModal.jsx`, `ContactForm.jsx`, `WhatsAppWidget.jsx`, and `MixCalculator.jsx` (conversion events for `Lead`, `Contact`, `ViewContent`, and `CustomizeProduct`).
+- **Updated:** `docker/entrypoint.sh` (auto-strips spaces from Gmail App Passwords and injects runtime `/tracking-config.js` from `.env` on `docker compose up -d` without needing a rebuild), `docker/nginx/default.conf`, `docker-compose.yml`, `.env.docker.example`, and `.env.example`.
+
+---
+
 ## 08-12-2026 | 04.21 AM — Fixed Floating WhatsApp Button SVG Vector Path
 - **Updated:** `src/components/WhatsAppWidget.jsx` — Replaced the deformed hardcoded SVG paths with the official concentric WhatsApp vector icon (`viewBox="0 0 448 512"`).
 

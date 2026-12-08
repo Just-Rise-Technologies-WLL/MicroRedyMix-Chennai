@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import designImg from '../assets/real_testing_lab.webp';
 import { useQuoteModal } from '../context/QuoteModalContext';
+import { trackCalculatorEstimate } from '../utils/analytics';
 
 // Exact IEEE-754 international conversion factors to meters
 const UNIT_TO_METERS = {
@@ -467,6 +468,11 @@ export default function MixCalculator() {
   }, [projectItems]);
 
   const handleSingleEnquiry = () => {
+    trackCalculatorEstimate({
+      shape: activeShape,
+      grade: currentConfig.grade,
+      volume: calculation.volume
+    });
     openQuoteModal({
       volume: calculation.volume,
       grade: currentConfig.grade,
@@ -475,6 +481,11 @@ export default function MixCalculator() {
   };
 
   const handleCombinedEnquiry = () => {
+    trackCalculatorEstimate({
+      shape: 'combined_project',
+      grade: projectItems[0]?.grade || currentConfig.grade,
+      volume: projectTotals.m3
+    });
     const breakdown = projectItems.map((item, idx) => `${idx + 1}. ${item.summary}`).join('\n');
     openQuoteModal({
       volume: projectTotals.m3,

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { trackLeadConversion, trackWhatsAppClick } from '../utils/analytics';
 
 export default function WhatsAppWidget() {
   const [isMobile, setIsMobile] = useState(false);
@@ -25,6 +26,7 @@ export default function WhatsAppWidget() {
   const handleFloatClick = () => {
     if (isMobile) {
       // Mobile redirects directly to WhatsApp
+      trackWhatsAppClick('mobile_floating_button');
       window.open('https://wa.me/917550253167?text=Hi%2C%20I%20am%20interested%20in%20Micro%20ReadyMix%20Concrete.', '_blank', 'noopener,noreferrer');
     } else {
       // Desktop opens/closes the chat-bot form widget
@@ -97,6 +99,7 @@ export default function WhatsAppWidget() {
       const result = await response.json();
 
       if (response.ok && result.status === 'success') {
+        trackLeadConversion({ source: 'whatsapp_widget' });
         setSuccess(true);
         setFormData({ name: '', phone: '', message: '' });
         setFile(null);
@@ -149,7 +152,10 @@ export default function WhatsAppWidget() {
                 <button 
                   className="cta-button"
                   style={{ width: '100%', marginTop: '0.75rem', background: '#25D366', color: '#FFFFFF' }}
-                  onClick={() => window.open('https://wa.me/917550253167?text=Hi%2C%20I%20have%20submitted%20my%20details%20and%20files.', '_blank', 'noopener,noreferrer')}
+                  onClick={() => {
+                    trackWhatsAppClick('widget_post_submit');
+                    window.open('https://wa.me/917550253167?text=Hi%2C%20I%20have%20submitted%20my%20details%20and%20files.', '_blank', 'noopener,noreferrer');
+                  }}
                 >
                   Chat on WhatsApp
                 </button>

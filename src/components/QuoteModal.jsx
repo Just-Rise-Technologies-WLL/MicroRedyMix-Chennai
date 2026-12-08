@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useQuoteModal } from '../context/QuoteModalContext';
+import { trackLeadConversion } from '../utils/analytics';
 
 const concreteGrades = [
   'M7.5', 'M10', 'M15', 'M20', 'M25',
@@ -102,6 +103,11 @@ export default function QuoteModal() {
       const result = await response.json();
 
       if (response.ok && result.status === 'success') {
+        trackLeadConversion({
+          source: 'quote_modal',
+          grade: formData.grade,
+          quantity: formData.quantity
+        });
         setStatus({
           type: 'success',
           text: result.message || 'Your quote request has been sent successfully!'

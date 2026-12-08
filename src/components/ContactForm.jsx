@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { trackLeadConversion } from '../utils/analytics';
 
 const concreteGrades = [
   'M7.5', 'M10', 'M15', 'M20', 'M25', 
@@ -22,10 +23,10 @@ export default function ContactForm() {
   const [status, setStatus] = useState(null); // { type: 'success'|'error', text: '' }
 
   useEffect(() => {
-    document.title = "Contact Us | Micro ReadyMix Concrete Chennai";
+    document.title = "Contact Us & Request RMC Quote | Micro ReadyMix Concrete Chennai";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', "Contact Micro ReadyMix Concrete Chennai. Reach our Poonamallee and Mambakkam batching plants, call +91 82207 96037, or send us an enquiry.");
+      metaDesc.setAttribute('content', "Contact Micro ReadyMix Concrete Chennai for instant RMC pricing. Call +91 75502 53167, Unit I Poonamallee (+91 89258 66400), or Unit II Mambakkam (+91 89258 66391).");
     }
   }, []);
 
@@ -83,6 +84,11 @@ export default function ContactForm() {
       const result = await response.json();
 
       if (response.ok && result.status === 'success') {
+        trackLeadConversion({
+          source: 'contact_page',
+          grade: formData.grade,
+          quantity: formData.quantity
+        });
         setStatus({
           type: 'success',
           text: result.message || 'Your enquiry has been sent successfully!'

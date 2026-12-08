@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 08-12-2026 | **Time:** 04.21 AM
+**Last Updated:** 08-12-2026 | **Time:** 03.23 PM
 
 ---
 
@@ -92,3 +92,20 @@
     sudo docker compose up -d --build
     curl -I http://127.0.0.1:8088/up
     ```
+
+---
+
+## 6. SEO, XML/Image Sitemap & Multi-Platform Analytics / Pixel Engine (`src/utils/analytics.js`)
+
+- **Technical & Local Chennai SEO (`index.html`, `public/sitemap.xml`, `public/robots.txt`):**
+  - Dynamic per-route `<link rel="canonical">`, `document.title`, `<meta name="description">`, and OpenGraph/Twitter tags updated on every React Router navigation via `RouteSeoAndAnalyticsHandler` in `src/App.jsx`.
+  - Rich `@graph` JSON-LD Schema in `index.html` combining `WebSite`, `LocalBusiness` / `HomeAndConstructionBusiness` (Unit I Poonamallee & Unit II Mambakkam GeoCoordinates), `OfferCatalog` (`M7.5`–`M90` + SCC/Fiber/Waterproof + 400m pumping), and `FAQPage`.
+  - XML + Google Image Sitemap (`public/sitemap.xml`) covering all 6 routes, `og_share.png` geo-tagged image metadata, and `Micro-ReadyMix-Concrete-Brochure.pdf`.
+- **Zero-Rebuild `.env` Analytics & Ad Pixels (`docker/entrypoint.sh` → `/tracking-config.js`):**
+  - Supports `VITE_GA_ID` (GA4), `VITE_GTM_ID` (Google Tag Manager), `VITE_GADS_ID` + `VITE_GADS_LEAD_LABEL` (Google Ads conversions), `VITE_FB_PIXEL_ID` (Meta / Facebook Pixel), `VITE_CLARITY_ID` (Microsoft Clarity), `VITE_GSC_VERIFICATION` (Search Console), and `VITE_FB_DOMAIN_VERIFICATION`.
+  - Updating any tracking ID in `.env` on Ubuntu applies in 1 second via `sudo docker compose up -d` without rebuilding Node/Vite.
+- **Tracked Conversion Events:**
+  - `generate_lead` (GA4/GTM) + `Lead` (Meta Pixel) + Google Ads `conversion`: Fires on confirmed `200 OK` submission in `QuoteModal.jsx`, `ContactForm.jsx`, and `WhatsAppWidget.jsx`.
+  - `click_to_call` / `email_click` / `whatsapp_click` (GA4/GTM) + `Contact` (Meta Pixel): Tracks phone calls (`tel:`), emails (`mailto:`), and WhatsApp chat triggers.
+  - `brochure_download` + `ViewContent` (Meta Pixel): Tracks PDF brochure downloads.
+  - `calculator_estimate` + `CustomizeProduct` (Meta Pixel): Tracks Mix Calculator enquiry clicks.

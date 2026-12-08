@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /tracking-config.js
 
 Sitemap: https://microreadymixconcrete.com/sitemap.xml

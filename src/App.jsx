@@ -13,6 +13,22 @@ import PageLoader from './components/PageLoader';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import QuoteModal from './components/QuoteModal';
 import { QuoteModalProvider } from './context/QuoteModalContext';
+import { initAnalytics, applyRouteSeoAndTrackPage } from './utils/analytics';
+
+// SPA Route SEO Canonical + GA4 / GTM / Meta Pixel PageView Tracker
+function RouteSeoAndAnalyticsHandler() {
+  const location = useLocation();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    applyRouteSeoAndTrackPage(location.pathname);
+  }, [location.pathname]);
+
+  return null;
+}
 
 // Smooth momentum scrolling using Lenis
 function SmoothScrollHandler() {
@@ -90,6 +106,9 @@ function App() {
 
         {/* Global Get a Quote Popup Modal */}
         <QuoteModal />
+
+        {/* Dynamic Canonical SEO & Analytics / Meta Pixel PageView Tracker */}
+        <RouteSeoAndAnalyticsHandler />
 
         {/* Smooth Scroll Momentum */}
         <SmoothScrollHandler />

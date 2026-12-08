@@ -19,6 +19,7 @@ services:
       APP_NAME: "${APP_NAME:-Micro ReadyMix Concrete Chennai}"
       APP_ENV: ${APP_ENV:-production}
       APP_URL: ${APP_URL:-https://microreadymixconcrete.com}
+      # SMTP Email Settings (api/contact.php)
       MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
@@ -27,6 +28,15 @@ services:
       MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@microreadymixconcrete.com}
       MAIL_FROM_NAME: "${MAIL_FROM_NAME:-Micro ReadyMix Concrete Website}"
       MAIL_TO_ADDRESS: "${MAIL_TO_ADDRESS:-info@microreadymixconcrete.com, microconcrete21@gmail.com}"
+      # SEO, Analytics & Ad Pixels (Injected dynamically at startup into /tracking-config.js)
+      VITE_GA_ID: "${VITE_GA_ID:-}"
+      VITE_GTM_ID: "${VITE_GTM_ID:-}"
+      VITE_GADS_ID: "${VITE_GADS_ID:-}"
+      VITE_GADS_LEAD_LABEL: "${VITE_GADS_LEAD_LABEL:-}"
+      VITE_FB_PIXEL_ID: "${VITE_FB_PIXEL_ID:-}"
+      VITE_CLARITY_ID: "${VITE_CLARITY_ID:-}"
+      VITE_GSC_VERIFICATION: "${VITE_GSC_VERIFICATION:-}"
+      VITE_FB_DOMAIN_VERIFICATION: "${VITE_FB_DOMAIN_VERIFICATION:-}"
     networks:
       - microreadymix_net
 
