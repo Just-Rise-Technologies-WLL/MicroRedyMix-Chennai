@@ -4,6 +4,12 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 08-12-2026 | 03.57 AM — Added Master Playbook Single-Container Docker Deployment (`127.0.0.1:8088`) & Pushed to GitHub
+- **Added:** `Dockerfile` (multi-stage `node:20-alpine` Vite builder → single `php:8.4-fpm-bookworm` + `Nginx` + `Supervisor` + `msmtp` container), `docker/nginx/default.conf` (SPA fallback, `/up` healthcheck, `/api/*.php` FastCGI, `1y` hashed asset caching), `docker/supervisord.conf`, `docker/entrypoint.sh`, `docker-compose.yml` (`microreadymix_app` bound to `127.0.0.1:8088:80` with zero database coupling), `.dockerignore`, `.env.docker.example`, and `.env.example`.
+- **Updated:** `api/contact.php` (reads `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, and `MAIL_TO_ADDRESS` from environment with full fallback to defaults) and `.gitignore` (excludes `.env` secrets while tracking `.env.docker.example` & `.env.example`).
+
+---
+
 ## 04-12-2026 | 03.06 PM — Fixed Mix Calculator Multi-Unit Precision, Per-Tab Quantity & IS 456 RCC Stairs Formula
 - **Updated:** `src/views/MixCalculator.jsx` — Isolated `qty` state per shape tab (preventing `× 8` preset leaks across tabs), added `mm` (`0.001 m`) alongside `m`, `cm`, `ft`, `in`, `yd` on every dimension field independently with live `= m` conversion hints and a live **Metric Check** bar, upgraded **Stairs** to default to true **IS 456 RCC Waist-Slab Staircase** geometry (`1.09 m³` net / `1.144 m³` with 5% waste for 10 steps instead of `38.56 m³`) while retaining a **Solid Ground-Supported Steps** option, and added adaptive decimal precision (`formatVol`) so small `cm`/`mm`/`in` values never round to `0` or drift between `m³`, `ft³`, and `yd³`.
 

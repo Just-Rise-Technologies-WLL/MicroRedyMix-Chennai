@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment secrets (NEVER commit .env to GitHub)
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Raw offline media source folders (compiled .webp assets live in src/assets & public/)
+Ref Image/
+Client Logo/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

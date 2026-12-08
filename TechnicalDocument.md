@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 04-12-2026 | **Time:** 03.06 PM
+**Last Updated:** 08-12-2026 | **Time:** 03.57 AM
 
 ---
 
@@ -69,3 +69,26 @@
 - **Response JSON:**
   - `200 OK`: `{ "status": "success", "message": "Thank you! Your enquiry has been received..." }`
   - `400 / 405 / 500`: `{ "status": "error", "message": "..." }`
+
+---
+
+## 5. Docker & GitHub Deployment Architecture (`127.0.0.1:8088`)
+
+- **Container Topology (Master Server Playbook Standard):** Single self-contained container **`microreadymix_app`** (`Dockerfile` + `docker-compose.yml`), zero database required.
+  - **Stage 1 (`node:20-alpine`):** Runs `npm ci && npm run build`, generating `dist/` (React SPA + `api/contact.php`).
+  - **Stage 2 (`php:8.4-fpm-bookworm` + `Nginx` + `Supervisor` + `msmtp`):** Supervisor manages Nginx (`:80`, serving React SPA + `/up` `200 OK` healthcheck + `/api/*.php` FastCGI to `127.0.0.1:9000`) and PHP 8.4-FPM (`clear_env = no`), routing PHP `mail()` through `msmtp` authenticated SMTP configured at startup by `docker/entrypoint.sh` from `.env` (`MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_TO_ADDRESS`).
+- **Ubuntu Host Port Allocation (`jebin-H110M-H`):**
+  - `8085` → `chessmasters_web`
+  - `8086` → `bookme_web`
+  - `8087` → `seint_it_app`
+  - **`127.0.0.1:8088` → `microreadymix_app`**
+- **GitHub Migration Workflow (`https://github.com/Just-Rise-Technologies-WLL/MicroRedyMix-Chennai.git`):**
+  - **Mac:** `git add . && git commit -m "Add Docker deployment setup" && git push origin main`
+  - **Ubuntu Server:**
+    ```bash
+    cd ~/MicroRedyMix-Chennai
+    git pull origin main
+    cp .env.docker.example .env   # Fill in MAIL_USERNAME & MAIL_PASSWORD
+    sudo docker compose up -d --build
+    curl -I http://127.0.0.1:8088/up
+    ```

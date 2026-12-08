@@ -66,8 +66,10 @@ if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit();
 }
 
-// Recipient email addresses
-$to = "info@microreadymixconcrete.com, microconcrete21@gmail.com";
+// Recipient & Sender email addresses (configurable via Docker .env with cPanel fallback)
+$to = getenv('MAIL_TO_ADDRESS') ?: "info@microreadymixconcrete.com, microconcrete21@gmail.com";
+$fromAddress = getenv('MAIL_FROM_ADDRESS') ?: (getenv('MAIL_USERNAME') ?: "noreply@microreadymixconcrete.com");
+$fromName = getenv('MAIL_FROM_NAME') ?: "Micro Ready-Mix Website";
 
 // Email Subject
 $subject = "New Concrete Enquiry from " . $name;
@@ -138,7 +140,7 @@ $boundary = md5(time());
 $headers = "MIME-Version: 1.0" . "\r\n";
 if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] == UPLOAD_ERR_OK) {
     $headers .= "Content-Type: multipart/mixed; boundary=\"" . $boundary . "\"" . "\r\n";
-    $headers .= "From: Micro Ready-Mix Website <noreply@microreadymixconcrete.com>" . "\r\n";
+    $headers .= "From: " . $fromName . " <" . $fromAddress . ">" . "\r\n";
     if (!empty($email)) {
         $headers .= "Reply-To: " . $email . "\r\n";
     }
@@ -204,7 +206,7 @@ if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] == UPLOAD_ERR
     $messageBody = $body;
 } else {
     $headers .= "Content-Type: text/html; charset=UTF-8" . "\r\n";
-    $headers .= "From: Micro Ready-Mix Website <noreply@microreadymixconcrete.com>" . "\r\n";
+    $headers .= "From: " . $fromName . " <" . $fromAddress . ">" . "\r\n";
     if (!empty($email)) {
         $headers .= "Reply-To: " . $email . "\r\n";
     }

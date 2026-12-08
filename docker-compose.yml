@@ -1,0 +1,35 @@
+services:
+  # ---------------------------------------------------------------------------
+  # Micro ReadyMix Concrete Chennai — Single Container (Nginx + PHP-FPM + Supervisor)
+  # Master Server Playbook Standard:
+  #   8085 -> chessmasters_web
+  #   8086 -> bookme_web
+  #   8087 -> seint_it_app
+  #   8088 -> microreadymix_app (THIS APP — Zero Database Required)
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: microreadymix_app
+    restart: unless-stopped
+    ports:
+      - "${DOCKER_WEB_PORT:-127.0.0.1:8088}:80"
+    environment:
+      APP_NAME: "${APP_NAME:-Micro ReadyMix Concrete Chennai}"
+      APP_ENV: ${APP_ENV:-production}
+      APP_URL: ${APP_URL:-https://microreadymixconcrete.com}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: "${MAIL_PASSWORD:-}"
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@microreadymixconcrete.com}
+      MAIL_FROM_NAME: "${MAIL_FROM_NAME:-Micro ReadyMix Concrete Website}"
+      MAIL_TO_ADDRESS: "${MAIL_TO_ADDRESS:-info@microreadymixconcrete.com, microconcrete21@gmail.com}"
+    networks:
+      - microreadymix_net
+
+networks:
+  microreadymix_net:
+    driver: bridge
