@@ -65,7 +65,8 @@ if [ -d "/usr/share/nginx/html" ]; then
       "fbPixelId"            => getenv("VITE_FB_PIXEL_ID") ?: "",
       "clarityId"            => getenv("VITE_CLARITY_ID") ?: "",
       "gscVerification"      => getenv("VITE_GSC_VERIFICATION") ?: "",
-      "fbDomainVerification" => getenv("VITE_FB_DOMAIN_VERIFICATION") ?: ""
+      "fbDomainVerification" => getenv("VITE_FB_DOMAIN_VERIFICATION") ?: "",
+      "turnstileSiteKey"     => getenv("VITE_TURNSTILE_SITE_KEY") ?: ""
     ];
     file_put_contents(
       "/usr/share/nginx/html/tracking-config.js",

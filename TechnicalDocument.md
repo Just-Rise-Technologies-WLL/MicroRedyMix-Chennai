@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 08-12-2026 | **Time:** 03.23 PM
+**Last Updated:** 08-12-2026 | **Time:** 03.54 PM
 
 ---
 
@@ -54,8 +54,8 @@
 
 ## 4. API Endpoints & Data Models
 
-### `POST /api/contact.php`
-- **Purpose:** Receives quote requests, contact page enquiries, and WhatsApp desktop widget submissions, then sends formatted HTML emails to `info@microreadymixconcrete.com` and `microconcrete21@gmail.com`.
+### `GET /api/contact.php?action=challenge` & `POST /api/contact.php`
+- **Purpose:** Generates single-use HMAC-SHA256 security CAPTCHA challenges (`GET ?action=challenge`) and receives quote requests, contact page enquiries, and WhatsApp desktop widget submissions (`POST`), verifying 4 anti-spam layers (Honeypot `website_url`, spam link flood filter, Cloudflare Turnstile or self-hosted single-use HMAC CAPTCHA, and per-IP rate limiting of 5 requests / 10 min) before sending formatted HTML emails to `info@microreadymixconcrete.com` and `microconcrete21@gmail.com`.
 - **Accepted Content-Types:** `multipart/form-data` or `application/json`.
 - **Request Fields (Data Model):**
   - `name` (`string`, **required**): Customer full name.

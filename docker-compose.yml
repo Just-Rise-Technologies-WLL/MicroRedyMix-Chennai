@@ -37,6 +37,9 @@ services:
       VITE_CLARITY_ID: "${VITE_CLARITY_ID:-}"
       VITE_GSC_VERIFICATION: "${VITE_GSC_VERIFICATION:-}"
       VITE_FB_DOMAIN_VERIFICATION: "${VITE_FB_DOMAIN_VERIFICATION:-}"
+      # Optional Cloudflare Turnstile Upgrade (Self-Hosted HMAC CAPTCHA runs automatically if left blank)
+      VITE_TURNSTILE_SITE_KEY: "${VITE_TURNSTILE_SITE_KEY:-}"
+      TURNSTILE_SECRET_KEY: "${TURNSTILE_SECRET_KEY:-}"
     networks:
       - microreadymix_net
 

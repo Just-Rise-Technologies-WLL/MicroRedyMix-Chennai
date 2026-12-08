@@ -4,6 +4,12 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 08-12-2026 | 03.54 PM — Added Smart Hybrid CAPTCHA (Self-Hosted HMAC + Cloudflare Turnstile) & 4-Layer Anti-Bot Shield
+- **Added:** `src/components/SecurityCaptcha.jsx` — Reusable security component rendering the self-hosted HMAC-SHA256 math challenge (`GET /api/contact.php?action=challenge`) out of the box with 1-click refresh + invisible Honeypot (`website_url`), automatically upgrading to Cloudflare Turnstile whenever `VITE_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` are set in `.env`.
+- **Updated:** `api/contact.php`, `QuoteModal.jsx`, `ContactForm.jsx`, `WhatsAppWidget.jsx`, `docker/entrypoint.sh`, `docker-compose.yml`, and `.env.docker.example` — Enforced 4 backend anti-spam layers (Honeypot trap, 3+ URL spam blocker, single-use replay-protected HMAC CAPTCHA / Turnstile verification, and 5-per-10-min IP rate limiter) and configured local git-ignored `.env` for Gmail App Password SMTP.
+
+---
+
 ## 08-12-2026 | 03.23 PM — Added Complete SEO, XML/Image Sitemap, GA4, GTM, Google Ads & Meta/Facebook Pixel Tracking
 - **Added:** `src/utils/analytics.js` & `public/tracking-config.js` — Unified SPA route canonical/OG updater and async analytics/pixel loader supporting Google Analytics 4 (`VITE_GA_ID`), Google Tag Manager (`VITE_GTM_ID`), Google Ads (`VITE_GADS_ID` / `VITE_GADS_LEAD_LABEL`), Meta/Facebook Pixel (`VITE_FB_PIXEL_ID`), Microsoft Clarity (`VITE_CLARITY_ID`), Google Search Console (`VITE_GSC_VERIFICATION`), and Meta Domain Verification (`VITE_FB_DOMAIN_VERIFICATION`).
 - **Updated:** `index.html` (Canonical link, Chennai Geo tags, `@graph` JSON-LD with `LocalBusiness` + `OfferCatalog` + `FAQPage`), `public/sitemap.xml` (Google Image Sitemap + brochure PDF + `<lastmod>`), `public/robots.txt`, `src/App.jsx`, `QuoteModal.jsx`, `ContactForm.jsx`, `WhatsAppWidget.jsx`, and `MixCalculator.jsx` (conversion events for `Lead`, `Contact`, `ViewContent`, and `CustomizeProduct`).

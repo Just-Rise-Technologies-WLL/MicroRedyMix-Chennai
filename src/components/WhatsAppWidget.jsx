@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { trackLeadConversion, trackWhatsAppClick } from '../utils/analytics';
+import SecurityCaptcha from './SecurityCaptcha';
 
 export default function WhatsAppWidget() {
   const [isMobile, setIsMobile] = useState(false);
@@ -13,6 +14,8 @@ export default function WhatsAppWidget() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [captchaData, setCaptchaData] = useState({});
+  const [captchaSeed, setCaptchaSeed] = useState(0);
 
   useEffect(() => {
     const checkDevice = () => {
@@ -81,12 +84,27 @@ export default function WhatsAppWidget() {
       return;
     }
 
+    if (captchaData.isTurnstile && !captchaData.turnstileToken) {
+      setErrorMsg('Please complete the human verification check.');
+      setLoading(false);
+      return;
+    }
+    if (!captchaData.isTurnstile && !captchaData.captchaAnswer) {
+      setErrorMsg('Please solve the security math check.');
+      setLoading(false);
+      return;
+    }
+
     try {
       const payload = new FormData();
       payload.append('name', formData.name);
       payload.append('phone', formData.phone);
       payload.append('message', formData.message);
       payload.append('email', 'microconcrete21@gmail.com'); // standard destination backup flag
+      payload.append('website_url', captchaData.websiteUrl || '');
+      payload.append('captcha_token', captchaData.captchaToken || '');
+      payload.append('captcha_answer', captchaData.captchaAnswer || '');
+      payload.append('cf_turnstile_response', captchaData.turnstileToken || '');
       if (file) {
         payload.append('attachment', file);
       }
@@ -110,6 +128,7 @@ export default function WhatsAppWidget() {
       console.error(err);
       setErrorMsg('Network error. Please call +91 75502 53167 directly.');
     } finally {
+      setCaptchaSeed((s) => s + 1);
       setLoading(false);
     }
   };
@@ -216,6 +235,15 @@ export default function WhatsAppWidget() {
                     id="widget-file"
                     onChange={handleFileChange}
                     accept=".pdf,.dwg,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx"
+                    disabled={loading}
+                  />
+                </div>
+
+                <div className="widget-form-group">
+                  <SecurityCaptcha
+                    onChange={setCaptchaData}
+                    refreshSeed={captchaSeed}
+                    compact
                     disabled={loading}
                   />
                 </div>

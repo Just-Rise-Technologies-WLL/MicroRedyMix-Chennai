@@ -1,13 +1,63 @@
 <?php
 // Set response headers
 header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
 
 // Handle preflight requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
+    exit();
+}
+
+// Derive server-private HMAC secret for self-hosted CAPTCHA tokens
+$captchaSecret = getenv('CAPTCHA_SECRET') ?: hash(
+    'sha256',
+    __FILE__ . '|MicroReadyMix2026|' . (getenv('MAIL_PASSWORD') ?: 'MRM_ANTI_SPAM_KEY')
+);
+
+// Helper: Resolve real visitor IP behind Cloudflare / Apache reverse proxy
+function getClientIp(): string {
+    if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+        return trim(explode(',', $_SERVER['HTTP_CF_CONNECTING_IP'])[0]);
+    }
+    if (!empty($_SERVER['HTTP_X_REAL_IP'])) {
+        return trim($_SERVER['HTTP_X_REAL_IP']);
+    }
+    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        return trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])[0]);
+    }
+    return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+}
+
+// -----------------------------------------------------------------------------
+// Endpoint 1: GET /api/contact.php?action=challenge (Generate HMAC CAPTCHA)
+// -----------------------------------------------------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (isset($_GET['action']) && $_GET['action'] === 'challenge') {
+        header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+        $a = random_int(2, 9);
+        $b = random_int(1, 8);
+        $answer = (string)($a + $b);
+        $ts = (string)time();
+        $nonce = bin2hex(random_bytes(8));
+        $sig = hash_hmac('sha256', $ts . '|' . $nonce . '|' . $answer, $captchaSecret);
+
+        http_response_code(200);
+        echo json_encode([
+            "status" => "ok",
+            "question" => $a . " + " . $b . " = ?",
+            "token" => $ts . "." . $nonce . "." . $sig
+        ]);
+        exit();
+    }
+
+    http_response_code(405);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Method not allowed. Only POST requests are allowed."
+    ]);
     exit();
 }
 
@@ -22,14 +72,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Support both Multipart/Form-Data and Raw JSON
-if (strpos($_SERVER['CONTENT_TYPE'], 'application/json') !== false) {
+$contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+if (strpos($contentType, 'application/json') !== false) {
     $inputRaw = file_get_contents("php://input");
     $data = json_decode($inputRaw, true);
 } else {
     $data = $_POST;
 }
 
-if (!$data) {
+if (!$data || !is_array($data)) {
     http_response_code(400);
     echo json_encode([
         "status" => "error",
@@ -38,11 +89,23 @@ if (!$data) {
     exit();
 }
 
-// Extract and sanitize inputs
-$name = isset($data['name']) ? strip_tags(trim($data['name'])) : '';
-$email = isset($data['email']) ? filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL) : '';
-$phone = isset($data['phone']) ? strip_tags(trim($data['phone'])) : '';
-$grade = isset($data['grade']) ? strip_tags(trim($data['grade'])) : '';
+// -----------------------------------------------------------------------------
+// Anti-Spam Layer 1: Invisible Honeypot Trap (`website_url`)
+// -----------------------------------------------------------------------------
+if (!empty($data['website_url'])) {
+    http_response_code(400);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Automated spam submission blocked."
+    ]);
+    exit();
+}
+
+// Extract and sanitize inputs (strip CR/LF to prevent email header injection)
+$name = isset($data['name']) ? str_replace(["\r", "\n"], ' ', strip_tags(trim($data['name']))) : '';
+$email = isset($data['email']) ? str_replace(["\r", "\n"], '', filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL)) : '';
+$phone = isset($data['phone']) ? str_replace(["\r", "\n"], ' ', strip_tags(trim($data['phone']))) : '';
+$grade = isset($data['grade']) ? str_replace(["\r", "\n"], '', strip_tags(trim($data['grade']))) : '';
 $quantity = isset($data['quantity']) ? floatval($data['quantity']) : 0;
 $address = isset($data['address']) ? strip_tags(trim($data['address'])) : '';
 $message = isset($data['message']) ? strip_tags(trim($data['message'])) : '';
@@ -62,9 +125,170 @@ if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode([
         "status" => "error",
         "message" => "Invalid email format."
-      ]);
+    ]);
     exit();
 }
+
+// -----------------------------------------------------------------------------
+// Anti-Spam Layer 2: Block Spam Bot Link Floods (3+ URLs in enquiry fields)
+// -----------------------------------------------------------------------------
+$combinedText = $name . ' ' . $address . ' ' . $message;
+if (preg_match_all('/(https?:\/\/|www\.)/i', $combinedText) >= 3) {
+    http_response_code(400);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Links are not permitted in enquiry messages. Please remove URLs and try again."
+    ]);
+    exit();
+}
+
+// -----------------------------------------------------------------------------
+// Anti-Spam Layer 3: CAPTCHA Verification (Cloudflare Turnstile OR HMAC Token)
+// -----------------------------------------------------------------------------
+$clientIp = getClientIp();
+$turnstileSecret = trim(getenv('TURNSTILE_SECRET_KEY') ?: '');
+
+if ($turnstileSecret !== '') {
+    // Mode A: Cloudflare Turnstile Verification
+    $cfToken = trim($data['cf_turnstile_response'] ?? $data['cf-turnstile-response'] ?? '');
+    if ($cfToken === '') {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Please complete the human verification check."
+        ]);
+        exit();
+    }
+
+    $verifyPayload = http_build_query([
+        'secret' => $turnstileSecret,
+        'response' => $cfToken,
+        'remoteip' => $clientIp
+    ]);
+    $ctx = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => "Content-Type: application/x-www-form-urlencoded\r\nContent-Length: " . strlen($verifyPayload) . "\r\n",
+            'content' => $verifyPayload,
+            'timeout' => 8
+        ]
+    ]);
+    $verifyRaw = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $ctx);
+    $verifyJson = $verifyRaw ? json_decode($verifyRaw, true) : null;
+
+    if (!$verifyJson || empty($verifyJson['success'])) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Human verification failed or expired. Please try again."
+        ]);
+        exit();
+    }
+} else {
+    // Mode B: Self-Hosted Cryptographic HMAC Math CAPTCHA (Zero External Keys Required)
+    $captchaToken = trim($data['captcha_token'] ?? '');
+    $captchaAnswer = trim($data['captcha_answer'] ?? '');
+
+    if ($captchaToken === '' || $captchaAnswer === '') {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Please solve the security math check before submitting."
+        ]);
+        exit();
+    }
+
+    $parts = explode('.', $captchaToken);
+    if (count($parts) !== 3) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Invalid security token. Please refresh the security check."
+        ]);
+        exit();
+    }
+
+    [$tsStr, $nonce, $sig] = $parts;
+    $ts = intval($tsStr);
+    $age = time() - $ts;
+
+    // Minimum 1s human fill time; maximum 30 minutes (1800s) token lifetime
+    if ($age < 1 || $age > 1800) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Security check expired. Please solve the new math question and submit again."
+        ]);
+        exit();
+    }
+
+    $expectedSig = hash_hmac('sha256', $tsStr . '|' . $nonce . '|' . $captchaAnswer, $captchaSecret);
+    if (!hash_equals($expectedSig, $sig)) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Incorrect security check answer. Please try again."
+        ]);
+        exit();
+    }
+
+    // Single-use token replay protection
+    $usedFile = sys_get_temp_dir() . '/mrm_captcha_used.json';
+    $usedMap = [];
+    if (file_exists($usedFile)) {
+        $decoded = json_decode(@file_get_contents($usedFile), true);
+        if (is_array($decoded)) {
+            $now = time();
+            foreach ($decoded as $k => $exp) {
+                if ($exp > $now) {
+                    $usedMap[$k] = $exp;
+                }
+            }
+        }
+    }
+    if (isset($usedMap[$nonce])) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "This security check was already used. Please solve the new question."
+        ]);
+        exit();
+    }
+    $usedMap[$nonce] = time() + 1800;
+    @file_put_contents($usedFile, json_encode($usedMap), LOCK_EX);
+}
+
+// -----------------------------------------------------------------------------
+// Anti-Spam Layer 4: Per-IP Rate Limiter (Max 5 Enquiries per 10 Minutes)
+// -----------------------------------------------------------------------------
+$rateFile = sys_get_temp_dir() . '/mrm_rate_' . substr(hash('sha256', $clientIp), 0, 16) . '.json';
+$windowSeconds = 600;
+$maxRequests = 5;
+$now = time();
+$timestamps = [];
+
+if (file_exists($rateFile)) {
+    $rawRate = json_decode(@file_get_contents($rateFile), true);
+    if (is_array($rawRate)) {
+        foreach ($rawRate as $t) {
+            if (($now - intval($t)) < $windowSeconds) {
+                $timestamps[] = intval($t);
+            }
+        }
+    }
+}
+
+if (count($timestamps) >= $maxRequests) {
+    http_response_code(429);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Too many enquiries sent recently. Please wait a few minutes or call +91 75502 53167."
+    ]);
+    exit();
+}
+
+$timestamps[] = $now;
+@file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
 
 // Recipient & Sender email addresses (configurable via Docker .env with cPanel fallback)
 $to = getenv('MAIL_TO_ADDRESS') ?: "info@microreadymixconcrete.com, microconcrete21@gmail.com";

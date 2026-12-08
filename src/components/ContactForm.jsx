@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackLeadConversion } from '../utils/analytics';
+import SecurityCaptcha from './SecurityCaptcha';
 
 const concreteGrades = [
   'M7.5', 'M10', 'M15', 'M20', 'M25', 
@@ -21,6 +22,8 @@ export default function ContactForm() {
 
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'success'|'error', text: '' }
+  const [captchaData, setCaptchaData] = useState({});
+  const [captchaSeed, setCaptchaSeed] = useState(0);
 
   useEffect(() => {
     document.title = "Contact Us & Request RMC Quote | Micro ReadyMix Concrete Chennai";
@@ -66,6 +69,17 @@ export default function ContactForm() {
       return;
     }
 
+    if (captchaData.isTurnstile && !captchaData.turnstileToken) {
+      setStatus({ type: 'error', text: 'Please complete the human verification check.' });
+      setLoading(false);
+      return;
+    }
+    if (!captchaData.isTurnstile && !captchaData.captchaAnswer) {
+      setStatus({ type: 'error', text: 'Please enter the security check answer.' });
+      setLoading(false);
+      return;
+    }
+
     try {
       const payload = new FormData();
       payload.append('name', formData.name);
@@ -75,6 +89,10 @@ export default function ContactForm() {
       payload.append('quantity', formData.quantity);
       payload.append('address', formData.address);
       payload.append('message', formData.message);
+      payload.append('website_url', captchaData.websiteUrl || '');
+      payload.append('captcha_token', captchaData.captchaToken || '');
+      payload.append('captcha_answer', captchaData.captchaAnswer || '');
+      payload.append('cf_turnstile_response', captchaData.turnstileToken || '');
 
       const response = await fetch('/api/contact.php', {
         method: 'POST',
@@ -116,6 +134,7 @@ export default function ContactForm() {
         text: 'A connection error occurred. Please check your network or call us at +91 75502 53167.'
       });
     } finally {
+      setCaptchaSeed((s) => s + 1);
       setLoading(false);
     }
   };
@@ -267,6 +286,14 @@ export default function ContactForm() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Any additional details or timing requirements..."
+                  disabled={loading}
+                />
+              </div>
+
+              <div className="form-group full-width">
+                <SecurityCaptcha
+                  onChange={setCaptchaData}
+                  refreshSeed={captchaSeed}
                   disabled={loading}
                 />
               </div>
