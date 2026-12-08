@@ -4,6 +4,11 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 08-12-2026 | 04.21 AM — Fixed Floating WhatsApp Button SVG Vector Path
+- **Updated:** `src/components/WhatsAppWidget.jsx` — Replaced the deformed hardcoded SVG paths with the official concentric WhatsApp vector icon (`viewBox="0 0 448 512"`).
+
+---
+
 ## 08-12-2026 | 03.57 AM — Added Master Playbook Single-Container Docker Deployment (`127.0.0.1:8088`) & Pushed to GitHub
 - **Added:** `Dockerfile` (multi-stage `node:20-alpine` Vite builder → single `php:8.4-fpm-bookworm` + `Nginx` + `Supervisor` + `msmtp` container), `docker/nginx/default.conf` (SPA fallback, `/up` healthcheck, `/api/*.php` FastCGI, `1y` hashed asset caching), `docker/supervisord.conf`, `docker/entrypoint.sh`, `docker-compose.yml` (`microreadymix_app` bound to `127.0.0.1:8088:80` with zero database coupling), `.dockerignore`, `.env.docker.example`, and `.env.example`.
 - **Updated:** `api/contact.php` (reads `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, and `MAIL_TO_ADDRESS` from environment with full fallback to defaults) and `.gitignore` (excludes `.env` secrets while tracking `.env.docker.example` & `.env.example`).

@@ -4,6 +4,13 @@ All reported bugs, root causes, affected files, and resolutions are tracked belo
 
 ---
 
+## 08-12-2026 | 04.21 AM — Distorted Floating WhatsApp SVG Icon (`WhatsAppWidget.jsx`)
+- **Issue:** Floating WhatsApp button rendered a lopsided outer ring (thin top-left, fat bottom-right crescent) and a sharp pointed spike on the phone receiver icon.
+- **Root Cause:** Hardcoded `<svg>` paths in `src/components/WhatsAppWidget.jsx` had an offset inner-circle origin (`(11.52, 10.70)` vs `(12.01, 12.01)`) and a negative-sign bezier typo (`-.147-.53`) in the handset path.
+- **Fix:** Replaced the malformed `<svg>` paths in `src/components/WhatsAppWidget.jsx` with the official concentric WhatsApp vector glyph (`viewBox="0 0 448 512"`).
+
+---
+
 ## 04-12-2026 | 03.06 PM — Mix Calculator Wrong Volume on Stairs (`38.56 m³`) & Mixed-Unit Precision Issues
 - **Issue:** On `/calculator`, switching tabs or using mixed units (`cm`, `m`, `ft`, `in`) produced inflated or inconsistent volumes (e.g., `Stairs` showing `38.56 m³ / ~6 Trucks` for a 10-step residential staircase, and small `cm`/`in` dimensions rounding to `0 m³` while displaying non-zero `ft³`).
 - **Root Causes:**
