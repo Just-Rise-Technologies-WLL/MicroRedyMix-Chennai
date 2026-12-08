@@ -4,6 +4,12 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 08-12-2026 | 04.40 PM — Embedded Google Tag (`GTM-T2DH9W2R`), Full 7-Field Chat Widget & Post-Submit Call/WhatsApp/Close UX
+- **Updated:** `index.html`, `src/utils/analytics.js`, `.env.docker.example`, and `.env.example` — Embedded official Google Tag (`GTM-T2DH9W2R`) right after `<head>` for instant Google Analytics verification + added `buildWhatsAppEnquiryUrl()` pre-filling all 7 enquiry fields into `wa.me/917550253167`.
+- **Updated:** `QuoteModal.jsx`, `WhatsAppWidget.jsx`, `ContactForm.jsx`, and `src/index.css` — Added full 7-field enquiry collection inside `WhatsAppWidget.jsx`, fixed the sticky unclipped `✕` button on `QuoteModal.jsx`, and added post-submit confirmation cards with **Send Details on WhatsApp**, **Call Now**, and **Close** buttons across all 3 forms.
+
+---
+
 ## 08-12-2026 | 03.54 PM — Added Smart Hybrid CAPTCHA (Self-Hosted HMAC + Cloudflare Turnstile) & 4-Layer Anti-Bot Shield
 - **Added:** `src/components/SecurityCaptcha.jsx` — Reusable security component rendering the self-hosted HMAC-SHA256 math challenge (`GET /api/contact.php?action=challenge`) out of the box with 1-click refresh + invisible Honeypot (`website_url`), automatically upgrading to Cloudflare Turnstile whenever `VITE_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` are set in `.env`.
 - **Updated:** `api/contact.php`, `QuoteModal.jsx`, `ContactForm.jsx`, `WhatsAppWidget.jsx`, `docker/entrypoint.sh`, `docker-compose.yml`, and `.env.docker.example` — Enforced 4 backend anti-spam layers (Honeypot trap, 3+ URL spam blocker, single-use replay-protected HMAC CAPTCHA / Turnstile verification, and 5-per-10-min IP rate limiter) and configured local git-ignored `.env` for Gmail App Password SMTP.

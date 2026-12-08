@@ -1492,6 +1492,7 @@ footer {
 }
 
 .widget-form-group input,
+.widget-form-group select,
 .widget-form-group textarea {
   background: #F0F2F5;
   border: 1px solid #E1E3E6;
@@ -1500,9 +1501,11 @@ footer {
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
   outline: none;
+  width: 100%;
 }
 
 .widget-form-group input:focus,
+.widget-form-group select:focus,
 .widget-form-group textarea:focus {
   border-color: #075E54;
 }
@@ -1810,12 +1813,24 @@ footer {
   animation: quote-dialog-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.quote-modal-topbar {
+  position: sticky;
+  top: -0.5rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #FFFFFF;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(43, 66, 38, 0.08);
+}
+
 .quote-modal-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 36px;
-  height: 36px;
+  position: static;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--color-border);
   background: var(--color-bg-alt);

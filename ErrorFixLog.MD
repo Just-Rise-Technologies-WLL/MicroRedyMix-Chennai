@@ -4,6 +4,16 @@ All reported bugs, root causes, affected files, and resolutions are tracked belo
 
 ---
 
+## 08-12-2026 | 04.40 PM — Chat Widget Missing Grade/Qty/Address Fields in Email & Clipped Quote Modal Close Button
+- **Issue:**
+  1. Emails sent via `WhatsAppWidget.jsx` displayed `Not specified` for Grade, Quantity, and Delivery Address, and hardcoded `microconcrete21@gmail.com` as the customer's Email Address.
+  2. In `QuoteModal.jsx`, `.quote-modal-close` (`position: absolute`) scrolled half off the top edge when submitting, and post-submit kept the empty form open without Call / WhatsApp / Close buttons.
+- **Fix:**
+  1. Added `Email`, `Concrete Grade`, `Quantity (Cu.m)`, and `Site Address` inputs to `WhatsAppWidget.jsx` and removed the hardcoded `microconcrete21@gmail.com` placeholder.
+  2. Converted `.quote-modal-topbar` in `src/index.css` to a sticky flex header so `✕` never clips, and added a post-submit confirmation screen with **Send Details on WhatsApp** (pre-filled with all collected fields via `buildWhatsAppEnquiryUrl`), **Call +91 75502 53167**, and **Close** across `QuoteModal.jsx`, `WhatsAppWidget.jsx`, and `ContactForm.jsx`.
+
+---
+
 ## 08-12-2026 | 04.21 AM — Distorted Floating WhatsApp SVG Icon (`WhatsAppWidget.jsx`)
 - **Issue:** Floating WhatsApp button rendered a lopsided outer ring (thin top-left, fat bottom-right crescent) and a sharp pointed spike on the phone receiver icon.
 - **Root Cause:** Hardcoded `<svg>` paths in `src/components/WhatsAppWidget.jsx` had an offset inner-circle origin (`(11.52, 10.70)` vs `(12.01, 12.01)`) and a negative-sign bezier typo (`-.147-.53`) in the handset path.

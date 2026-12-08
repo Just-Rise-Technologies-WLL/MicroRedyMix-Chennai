@@ -91,14 +91,18 @@ export function initAnalytics() {
   // 2. Google Analytics 4 (GA4) & Google Ads (gtag.js)
   const primaryGtagId = cfg.gaId || cfg.gadsId;
   if (primaryGtagId) {
-    const gtagScript = document.createElement('script');
-    gtagScript.async = true;
-    gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryGtagId)}`;
-    document.head.appendChild(gtagScript);
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      const gtagScript = document.createElement('script');
+      gtagScript.async = true;
+      gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryGtagId)}`;
+      document.head.appendChild(gtagScript);
+    }
 
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
+    window.gtag =
+      window.gtag ||
+      function gtag() {
+        window.dataLayer.push(arguments);
+      };
     window.gtag('js', new Date());
 
     if (cfg.gaId) {
@@ -110,8 +114,8 @@ export function initAnalytics() {
     }
   }
 
-  // 3. Google Tag Manager (GTM)
-  if (cfg.gtmId) {
+  // 3. Google Tag Manager (GTM) — skip duplicate injection if already placed in index.html <head>
+  if (cfg.gtmId && !document.querySelector(`script[src*="googletagmanager.com/gtm.js?id=${cfg.gtmId}"]`)) {
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     const gtmScript = document.createElement('script');
     gtmScript.async = true;
@@ -287,4 +291,29 @@ export function trackCalculatorEstimate({ shape = 'slab', grade = 'M25', volume 
       currency: 'INR'
     });
   }
+}
+
+export function buildWhatsAppEnquiryUrl({
+  name = '',
+  phone = '',
+  email = '',
+  grade = '',
+  quantity = '',
+  address = '',
+  message = '',
+  fileName = ''
+} = {}) {
+  const lines = [
+    '*New Concrete Enquiry - Micro ReadyMix*',
+    name ? `• *Name:* ${name}` : '',
+    phone ? `• *Phone:* ${phone}` : '',
+    email ? `• *Email:* ${email}` : '',
+    grade ? `• *Grade:* ${grade}` : '',
+    quantity ? `• *Quantity:* ${quantity} Cu.m` : '',
+    address ? `• *Site Address:* ${address}` : '',
+    message ? `• *Details:* ${message}` : '',
+    fileName ? `• *Drawing File:* ${fileName} (sent via email)` : ''
+  ].filter(Boolean);
+
+  return `https://wa.me/917550253167?text=${encodeURIComponent(lines.join('\n'))}`;
 }

@@ -1,18 +1,29 @@
-import React, { useState, useEffect } from 'react';
-import { trackLeadConversion, trackWhatsAppClick } from '../utils/analytics';
+import React, { useState, useEffect, useRef } from 'react';
+import { trackLeadConversion, trackWhatsAppClick, buildWhatsAppEnquiryUrl } from '../utils/analytics';
 import SecurityCaptcha from './SecurityCaptcha';
+
+const concreteGrades = [
+  'M7.5', 'M10', 'M15', 'M20', 'M25',
+  'M30', 'M35', 'M40', 'M45', 'M50', 'M60', 'M90'
+];
 
 export default function WhatsAppWidget() {
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const bodyRef = useRef(null);
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
+    grade: 'M25',
+    quantity: '',
+    address: '',
     message: ''
   });
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [submittedLead, setSubmittedLead] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [captchaData, setCaptchaData] = useState({});
   const [captchaSeed, setCaptchaSeed] = useState(0);
@@ -28,11 +39,9 @@ export default function WhatsAppWidget() {
 
   const handleFloatClick = () => {
     if (isMobile) {
-      // Mobile redirects directly to WhatsApp
       trackWhatsAppClick('mobile_floating_button');
       window.open('https://wa.me/917550253167?text=Hi%2C%20I%20am%20interested%20in%20Micro%20ReadyMix%20Concrete.', '_blank', 'noopener,noreferrer');
     } else {
-      // Desktop opens/closes the chat-bot form widget
       setIsOpen(!isOpen);
     }
   };
@@ -49,7 +58,7 @@ export default function WhatsAppWidget() {
     setErrorMsg('');
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
-      
+
       // 1. File size check (Max 10MB)
       const maxFileSize = 10 * 1024 * 1024;
       if (selectedFile.size > maxFileSize) {
@@ -99,8 +108,11 @@ export default function WhatsAppWidget() {
       const payload = new FormData();
       payload.append('name', formData.name);
       payload.append('phone', formData.phone);
+      payload.append('email', formData.email);
+      payload.append('grade', formData.grade);
+      payload.append('quantity', formData.quantity);
+      payload.append('address', formData.address);
       payload.append('message', formData.message);
-      payload.append('email', 'microconcrete21@gmail.com'); // standard destination backup flag
       payload.append('website_url', captchaData.websiteUrl || '');
       payload.append('captcha_token', captchaData.captchaToken || '');
       payload.append('captcha_answer', captchaData.captchaAnswer || '');
@@ -117,10 +129,29 @@ export default function WhatsAppWidget() {
       const result = await response.json();
 
       if (response.ok && result.status === 'success') {
-        trackLeadConversion({ source: 'whatsapp_widget' });
-        setSuccess(true);
-        setFormData({ name: '', phone: '', message: '' });
+        const snapshot = {
+          ...formData,
+          fileName: file ? file.name : ''
+        };
+        trackLeadConversion({
+          source: 'whatsapp_widget',
+          grade: snapshot.grade,
+          quantity: snapshot.quantity
+        });
+        setSubmittedLead(snapshot);
+        setFormData({
+          name: '',
+          phone: '',
+          email: '',
+          grade: 'M25',
+          quantity: '',
+          address: '',
+          message: ''
+        });
         setFile(null);
+        if (bodyRef.current) {
+          bodyRef.current.scrollTop = 0;
+        }
       } else {
         setErrorMsg(result.message || 'Failed to submit enquiry.');
       }
@@ -157,27 +188,97 @@ export default function WhatsAppWidget() {
                 <div className="widget-status-text">Online - Quick Quote</div>
               </div>
             </div>
-            <button className="widget-close" onClick={() => setIsOpen(false)}>✕</button>
+            <button type="button" className="widget-close" onClick={() => setIsOpen(false)} aria-label="Close support chat">
+              ✕
+            </button>
           </div>
 
-          <div className="widget-body" data-lenis-prevent>
+          <div ref={bodyRef} className="widget-body" data-lenis-prevent>
             <div className="widget-bubble-bot">
-              Hi! Let us know your requirements. You can upload floor plans or drawings to get an accurate estimate quickly.
+              Hi! Share your concrete grade, volume, and site location (or upload floor plans) for a quick estimate.
             </div>
 
-            {success ? (
-              <div className="widget-success-box">
-                Thank you! Your details and files have been sent. For an immediate response, please call us directly at <strong>+91-7550253167</strong> or click below to chat on WhatsApp.
-                <button 
-                  className="cta-button"
-                  style={{ width: '100%', marginTop: '0.75rem', background: '#25D366', color: '#FFFFFF' }}
-                  onClick={() => {
-                    trackWhatsAppClick('widget_post_submit');
-                    window.open('https://wa.me/917550253167?text=Hi%2C%20I%20have%20submitted%20my%20details%20and%20files.', '_blank', 'noopener,noreferrer');
-                  }}
-                >
-                  Chat on WhatsApp
-                </button>
+            {submittedLead ? (
+              <div className="widget-success-box" style={{ maxWidth: '100%', alignSelf: 'stretch' }}>
+                <div style={{ fontWeight: 700, color: '#075E54', marginBottom: '0.35rem' }}>
+                  ✓ Enquiry Sent Successfully!
+                </div>
+                <div style={{ fontSize: '0.84rem', lineHeight: 1.45, marginBottom: '0.75rem' }}>
+                  Your details{submittedLead.fileName ? ` & file (${submittedLead.fileName})` : ''} have been emailed to our plant engineers. You can also send these details on WhatsApp or call us directly:
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="cta-button"
+                    style={{
+                      width: '100%',
+                      padding: '0.6rem 0.9rem',
+                      fontSize: '0.85rem',
+                      background: '#25D366',
+                      borderColor: '#25D366',
+                      color: '#FFFFFF',
+                      justifyContent: 'center'
+                    }}
+                    onClick={() => {
+                      trackWhatsAppClick('widget_post_submit');
+                      window.open(buildWhatsAppEnquiryUrl(submittedLead), '_blank', 'noopener,noreferrer');
+                    }}
+                  >
+                    Send Details on WhatsApp
+                  </button>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                    <a
+                      href="tel:+917550253167"
+                      className="cta-button"
+                      style={{
+                        width: '100%',
+                        padding: '0.55rem 0.5rem',
+                        fontSize: '0.82rem',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                      }}
+                    >
+                      Call Now
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsOpen(false)}
+                      style={{
+                        width: '100%',
+                        padding: '0.55rem 0.5rem',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        borderRadius: 'var(--radius-sm)',
+                        border: '1px solid rgba(7, 94, 84, 0.3)',
+                        background: '#FFFFFF',
+                        color: '#075E54',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Close
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedLead(null)}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#075E54',
+                      fontSize: '0.78rem',
+                      textDecoration: 'underline',
+                      cursor: 'pointer',
+                      marginTop: '0.15rem'
+                    }}
+                  >
+                    Send another enquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form className="widget-form" onSubmit={handleSubmit}>
@@ -186,7 +287,7 @@ export default function WhatsAppWidget() {
                     {errorMsg}
                   </div>
                 )}
-                
+
                 <div className="widget-form-group">
                   <label htmlFor="widget-name">Full Name *</label>
                   <input
@@ -210,7 +311,65 @@ export default function WhatsAppWidget() {
                     required
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="Phone number"
+                    placeholder="e.g., 9876543210"
+                    disabled={loading}
+                  />
+                </div>
+
+                <div className="widget-form-group">
+                  <label htmlFor="widget-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="widget-email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="e.g., mail@example.com"
+                    disabled={loading}
+                  />
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+                  <div className="widget-form-group">
+                    <label htmlFor="widget-grade">Concrete Grade</label>
+                    <select
+                      id="widget-grade"
+                      name="grade"
+                      value={formData.grade}
+                      onChange={handleInputChange}
+                      disabled={loading}
+                    >
+                      {concreteGrades.map((g) => (
+                        <option key={g} value={g}>{g}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="widget-form-group">
+                    <label htmlFor="widget-quantity">Quantity (Cu.m)</label>
+                    <input
+                      type="number"
+                      id="widget-quantity"
+                      name="quantity"
+                      min="0.5"
+                      step="0.5"
+                      value={formData.quantity}
+                      onChange={handleInputChange}
+                      placeholder="e.g., 15"
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
+
+                <div className="widget-form-group">
+                  <label htmlFor="widget-address">Delivery / Site Address</label>
+                  <input
+                    type="text"
+                    id="widget-address"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    placeholder="Site area in Chennai"
                     disabled={loading}
                   />
                 </div>
@@ -220,10 +379,10 @@ export default function WhatsAppWidget() {
                   <textarea
                     id="widget-message"
                     name="message"
-                    rows="3"
+                    rows="2"
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="Enter grade details, volume, or location..."
+                    placeholder="Pour schedule, pump needed, or notes..."
                     disabled={loading}
                   />
                 </div>
