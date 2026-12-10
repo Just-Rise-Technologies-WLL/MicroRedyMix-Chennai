@@ -2,34 +2,54 @@ const SITE_ORIGIN = 'https://microreadymixconcrete.com';
 
 export const ROUTE_SEO = {
   '/': {
-    title: 'Micro ReadyMix Concrete | ISO 9001:2015 Ready-Mix Concrete Supplier in Chennai',
+    title: 'Micro ReadyMix Concrete | RMC Supplier in Chennai, Tiruvallur, Kanchipuram & Chengalpattu',
     description:
-      "Micro ReadyMix Concrete is Chennai's premier ISO 9001:2015 certified RMC manufacturer. Automated Schwing Stetter batching plants in Poonamallee & Mambakkam, M7.5–M90 grades, and GPS-tracked delivery."
+      'ISO 9001:2015 certified Ready-Mix Concrete (RMC) manufacturer supplying Chennai, Tiruvallur, Kanchipuram (Sriperumbudur & Oragadam), and Chengalpattu (Tambaram, GST Road & OMR). Dual Schwing Stetter plants in Poonamallee & Mambakkam.'
   },
   '/about': {
-    title: 'About Us | Micro ReadyMix Concrete Chennai (Poonamallee & Mambakkam)',
+    title: 'About Us | Micro ReadyMix Concrete (Chennai, Tiruvallur, Kanchipuram & Chengalpattu)',
     description:
-      "Learn about Chennai's trusted ISO 9001:2015 certified ready-mix concrete manufacturer supplying North, West, South, and East Chennai from Poonamallee (Unit I) and Mambakkam (Unit II)."
+      'ISO 9001:2015 certified ready-mix concrete manufacturer operating Unit I in Poonamallee and Unit II in Mambakkam, serving Chennai, Tiruvallur, Kanchipuram, and Chengalpattu Districts.'
   },
   '/products': {
-    title: 'Concrete Grades (M7.5–M90) & Specialized RMC Solutions | Micro ReadyMix Chennai',
+    title: 'Concrete Grades (M7.5–M90) & Specialized RMC Solutions | Micro ReadyMix Concrete',
     description:
-      'Explore IS-certified ready-mix concrete grades from M7.5 to M90, Self-Compacting Concrete (SCC), Fiber-Reinforced, Waterproof, and High-Early-Strength concrete in Chennai.'
+      'Explore IS-certified ready-mix concrete grades from M7.5 to M90, Self-Compacting Concrete (SCC), Fiber-Reinforced, Waterproof, and High-Early-Strength concrete across Greater Chennai.'
   },
   '/calculator': {
-    title: 'Ready-Mix Concrete Volume Calculator (m³, CFT, yd³) | Micro ReadyMix Chennai',
+    title: 'Ready-Mix Concrete Volume Calculator (m³, CFT, yd³) | Micro ReadyMix Concrete',
     description:
       'Calculate accurate ready-mix concrete volume in Cubic Meters (Cu.m), Cubic Feet (CFT), and Cubic Yards for slabs, footings, columns, circular rings, curbs, and IS 456 RCC staircases.'
   },
   '/infrastructure': {
-    title: 'Batching Plants, 18 Transit Mixers & Concrete Line Pumps | Micro ReadyMix Chennai',
+    title: 'Batching Plants, 18 Transit Mixers & 400m Line Pumps | Micro ReadyMix Concrete',
     description:
       'Discover our automated 60 Cu.m/hr Schwing Stetter MI-T batching plants, 18 GPS-tracked Ashok Leyland transit mixers, Aimil testing laboratory, and 400m high-reach concrete line pumps.'
   },
   '/contact': {
-    title: 'Contact Us & Request RMC Quote | Micro ReadyMix Concrete Chennai',
+    title: 'Contact Us & Request RMC Quote | Micro ReadyMix Concrete (Chennai & Surrounding Districts)',
     description:
-      'Contact Micro ReadyMix Concrete Chennai for instant RMC pricing. Call +91 75502 53167, Unit I Poonamallee (+91 89258 66400), or Unit II Mambakkam (+91 89258 66391).'
+      'Contact Micro ReadyMix Concrete for instant RMC pricing across Chennai, Tiruvallur, Kanchipuram & Chengalpattu. Call +91 75502 53167, Unit I (+91 89258 66400), or Unit II (+91 89258 66391).'
+  },
+  '/areas/chennai': {
+    title: 'Ready-Mix Concrete (RMC) Supplier in Chennai | Micro ReadyMix Concrete',
+    description:
+      'ISO 9001:2015 certified RMC supplier in Chennai covering Anna Nagar, Porur, Guindy, Ambattur, Velachery, Adyar, OMR & ECR. M7.5–M90 grades, 18 GPS mixers, and 400m line pumping.'
+  },
+  '/areas/tiruvallur': {
+    title: 'Ready-Mix Concrete Supplier in Tiruvallur (Thiruvallur) & Avadi | Micro ReadyMix',
+    description:
+      'Fast RMC delivery across Tiruvallur (Thiruvallur) District from our Unit I Poonamallee plant (+91 89258 66400). Supplying Avadi, Thirumazhisai, Kakkalur SIPCOT, Pattabiram, Red Hills & Mappedu.'
+  },
+  '/areas/kanchipuram': {
+    title: 'Ready-Mix Concrete Supplier in Kanchipuram, Sriperumbudur & Oragadam | Micro ReadyMix',
+    description:
+      'Industrial & residential RMC supplier for Kanchipuram District, Sriperumbudur SIPCOT, Oragadam, Irungattukottai, Sunguvarchatram & Kundrathur. IS-certified M7.5–M90 & Fiber-Reinforced mixes.'
+  },
+  '/areas/chengalpattu': {
+    title: 'Ready-Mix Concrete Supplier in Chengalpattu, Tambaram & OMR | Micro ReadyMix',
+    description:
+      'Direct in-district RMC dispatch from Unit II Mambakkam (+91 89258 66391) across Chengalpattu, Tambaram, Vandalur, Guduvancheri, Maraimalai Nagar SIPCOT, Kelambakkam, Siruseri OMR & ECR.'
   }
 };
 
@@ -72,6 +92,7 @@ function upsertCanonical(url) {
 }
 
 let isInitialized = false;
+let hasTrackedInitialHeadPageView = false;
 
 export function initAnalytics() {
   if (typeof window === 'undefined' || isInitialized) return;
@@ -105,8 +126,8 @@ export function initAnalytics() {
       };
     window.gtag('js', new Date());
 
-    if (cfg.gaId) {
-      // Disable auto page_view so SPA route tracker controls exact page views
+    if (cfg.gaId && !document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${cfg.gaId}"]`)) {
+      // Disable auto page_view only when dynamically injected
       window.gtag('config', cfg.gaId, { send_page_view: false });
     }
     if (cfg.gadsId) {
@@ -206,13 +227,17 @@ export function applyRouteSeoAndTrackPage(pathname = '/') {
   upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
 
-  // Fire SPA PageView across GA4, GTM, and Meta Pixel
+  // Fire SPA PageView across GA4, GTM, and Meta Pixel (skip duplicate GA4 hit on initial load since <head> gtag config already sent it)
   if (typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', {
-      page_title: seo.title,
-      page_path: normalizedPath,
-      page_location: canonicalUrl
-    });
+    if (hasTrackedInitialHeadPageView) {
+      window.gtag('event', 'page_view', {
+        page_title: seo.title,
+        page_path: normalizedPath,
+        page_location: canonicalUrl
+      });
+    } else {
+      hasTrackedInitialHeadPageView = true;
+    }
   }
   if (Array.isArray(window.dataLayer)) {
     window.dataLayer.push({

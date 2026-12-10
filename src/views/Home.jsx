@@ -234,6 +234,71 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4-District Regional & Industrial Supply Coverage (Local SEO Internal Hub) */}
+      <section id="service-areas" style={{ background: 'var(--color-bg-alt)', borderTop: '1px solid var(--color-border)' }}>
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Districts &amp; Industrial Corridors <span>We Supply</span></h2>
+            <p>
+              Dual automated batching plants at Poonamallee (Unit I) and Mambakkam (Unit II) delivering fresh, slump-controlled ready-mix concrete across all 4 Greater Chennai districts.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(255px, 1fr))', gap: '1.5rem' }}>
+            {[
+              {
+                slug: 'chennai',
+                badge: 'UNIT I & UNIT II',
+                title: 'Chennai District',
+                hubs: 'Anna Nagar, Porur, Guindy, Ambattur, Velachery, Adyar, Sholinganallur (OMR), ECR & Madhavaram.'
+              },
+              {
+                slug: 'tiruvallur',
+                badge: 'UNIT I • POONAMALLEE',
+                title: 'Tiruvallur District',
+                hubs: 'Avadi, Thirumazhisai, Pattabiram, Tiruvallur Town, Kakkalur SIPCOT, Red Hills, Mappedu & Gummidipoondi.'
+              },
+              {
+                slug: 'kanchipuram',
+                badge: 'UNIT I • NH-48 BELT',
+                title: 'Kanchipuram District',
+                hubs: 'Sriperumbudur SIPCOT, Oragadam Industrial Corridor, Irungattukottai, Sunguvarchatram, Kundrathur & Kanchipuram.'
+              },
+              {
+                slug: 'chengalpattu',
+                badge: 'UNIT II • MAMBAKKAM',
+                title: 'Chengalpattu District',
+                hubs: 'Tambaram, Vandalur, Guduvancheri, Maraimalai Nagar SIPCOT, Mahindra World City, Kelambakkam, Siruseri OMR & ECR.'
+              }
+            ].map((area, idx) => (
+              <Link
+                key={area.slug}
+                to={`/areas/${area.slug}`}
+                className={`vm-card reveal delay-${idx + 1}`}
+                style={{
+                  textDecoration: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  background: '#FFFFFF'
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--color-brand)', letterSpacing: '1.2px', marginBottom: '0.45rem' }}>
+                    {area.badge}
+                  </div>
+                  <h3 style={{ fontSize: '1.25rem', color: '#2B4226', marginBottom: '0.55rem' }}>{area.title}</h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-text-sub)', lineHeight: 1.55 }}>{area.hubs}</p>
+                </div>
+                <span style={{ marginTop: '1.1rem', fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-brand)' }}>
+                  View {area.title.split(' ')[0]} RMC Supply →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* NEW SECTION 3: High-Impact Conversion CTA Banner */}
       <section style={{ borderTop: '1px solid var(--color-border)', padding: '5rem 0' }}>
         <div className="container">
@@ -252,7 +317,7 @@ export default function Home() {
               Ready to Pour Strength into Your Next Project?
             </h2>
             <p style={{ fontSize: '1.1rem', color: 'rgba(244, 248, 243, 0.88)', maxWidth: '750px', margin: '0 auto 2.5rem auto' }}>
-              Prompt ready-mix concrete dispatch across Poonamallee, Mambakkam, OMR, Porur, Tambaram, Anna Nagar, and all Chennai regions.
+              Prompt ready-mix concrete dispatch across Chennai, Tiruvallur, Kanchipuram (Sriperumbudur &amp; Oragadam), and Chengalpattu (Tambaram, GST Road &amp; OMR) Districts.
             </p>
             <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button

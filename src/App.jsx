@@ -8,6 +8,7 @@ import About from './views/About';
 import Products from './views/Products';
 import MixCalculator from './views/MixCalculator';
 import Infrastructure from './views/Infrastructure';
+import ServiceArea from './views/ServiceArea';
 import ContactForm from './components/ContactForm';
 import PageLoader from './components/PageLoader';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -127,6 +128,7 @@ function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/calculator" element={<MixCalculator />} />
             <Route path="/infrastructure" element={<Infrastructure />} />
+            <Route path="/areas/:district" element={<ServiceArea />} />
             <Route path="/contact" element={<ContactForm />} />
           </Routes>
         </main>
@@ -139,7 +141,7 @@ function App() {
                 Micro<span style={{ color: 'var(--color-brand-light)' }}>Concrete</span>
               </h3>
               <p style={{ marginTop: '1rem', color: 'rgba(240, 246, 240, 0.82)' }}>
-                Chennai's leading ISO 9001:2015 certified ready-mix concrete provider. Delivering strength, precision, and structural reliability since 2021.
+                ISO 9001:2015 certified ready-mix concrete manufacturer supplying Chennai, Tiruvallur, Kanchipuram, and Chengalpattu Districts with automated precision since 2021.
               </p>
             </div>
             <div className="footer-links">
@@ -151,6 +153,15 @@ function App() {
                 <li><Link to="/calculator">Mix Calculator</Link></li>
                 <li><Link to="/infrastructure">Infrastructure</Link></li>
                 <li><Link to="/contact">Contact Us</Link></li>
+              </ul>
+            </div>
+            <div className="footer-links">
+              <h4>Service Areas</h4>
+              <ul>
+                <li><Link to="/areas/chennai">RMC in Chennai</Link></li>
+                <li><Link to="/areas/tiruvallur">RMC in Tiruvallur</Link></li>
+                <li><Link to="/areas/kanchipuram">RMC in Kanchipuram</Link></li>
+                <li><Link to="/areas/chengalpattu">RMC in Chengalpattu</Link></li>
               </ul>
             </div>
             <div className="footer-contact">

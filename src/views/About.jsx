@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import pourImg from '../assets/real_site_mixers.webp';
 
 export default function About() {
   useEffect(() => {
-    document.title = "About Us | Micro ReadyMix Concrete Chennai";
+    document.title = "About Us | Micro ReadyMix Concrete (Chennai, Tiruvallur, Kanchipuram & Chengalpattu)";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', "Learn about Chennai's premier ISO 9001:2015 certified ready-mix concrete supplier. Discover our strategic Poonamallee and Mambakkam plant locations.");
+      metaDesc.setAttribute('content', "ISO 9001:2015 certified ready-mix concrete manufacturer operating Unit I in Poonamallee and Unit II in Mambakkam, serving Chennai, Tiruvallur, Kanchipuram, and Chengalpattu Districts.");
     }
   }, []);
 
@@ -52,7 +53,9 @@ export default function About() {
               <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
                 <strong>Phone:</strong> <a href="tel:+918925866400" style={{ color: 'var(--color-brand)', textDecoration: 'none', fontWeight: '600' }}>+91 89258 66400</a>
               </p>
-              <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>Covers: Chennai North &amp; West</p>
+              <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>
+                Covers: <Link to="/areas/chennai" style={{ color: '#2B4226' }}>Chennai North &amp; West</Link>, <Link to="/areas/tiruvallur" style={{ color: '#2B4226' }}>Tiruvallur District</Link> &amp; <Link to="/areas/kanchipuram" style={{ color: '#2B4226' }}>Kanchipuram (Sriperumbudur / Oragadam)</Link>
+              </p>
             </div>
             <div className="location-item" style={{ marginTop: '1.5rem' }}>
               <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -62,7 +65,9 @@ export default function About() {
               <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
                 <strong>Phone:</strong> <a href="tel:+918925866391" style={{ color: 'var(--color-brand)', textDecoration: 'none', fontWeight: '600' }}>+91 89258 66391</a>
               </p>
-              <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>Covers: Chennai South &amp; East</p>
+              <p style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.85rem', marginTop: '0.25rem' }}>
+                Covers: <Link to="/areas/chengalpattu" style={{ color: '#2B4226' }}>Chengalpattu District (Tambaram, GST Rd &amp; OMR)</Link> &amp; <Link to="/areas/chennai" style={{ color: '#2B4226' }}>Chennai South &amp; East</Link>
+              </p>
             </div>
           </div>
         </div>

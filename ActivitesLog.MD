@@ -4,6 +4,12 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 10-12-2026 | 08.28 AM — Added 4-District Rank-#1 SEO Landing Pages (`Chennai`, `Tiruvallur`, `Kanchipuram`, `Chengalpattu`) & GA4 `G-TP7V94DF11`
+- **Added:** `src/views/ServiceArea.jsx` — 4 dedicated Local SEO landing pages (`/areas/chennai`, `/areas/tiruvallur`, `/areas/kanchipuram`, `/areas/chengalpattu`) covering key taluks & SIPCOT corridors (Avadi, Kakkalur, Sriperumbudur, Oragadam, Tambaram, Maraimalai Nagar, Kelambakkam, Siruseri OMR, ECR) with dynamic per-district `BreadcrumbList`, `Service`, and `FAQPage` JSON-LD schemas.
+- **Updated:** `index.html`, `src/utils/analytics.js`, `public/sitemap.xml`, `src/App.jsx`, `src/views/Home.jsx`, `src/views/About.jsx`, `src/index.css`, and `.env.docker.example` — Embedded GA4 Measurement ID `G-TP7V94DF11` directly in `<head>`, added 4-District Supply Coverage cards on Home & Footer internal links, expanded `LocalBusiness` JSON-LD + `<noscript>` crawler fallback, and indexed all 4 `/areas/*` URLs in `sitemap.xml` (forms left untouched as requested).
+
+---
+
 ## 08-12-2026 | 04.40 PM — Embedded Google Tag (`GTM-T2DH9W2R`), Full 7-Field Chat Widget & Post-Submit Call/WhatsApp/Close UX
 - **Updated:** `index.html`, `src/utils/analytics.js`, `.env.docker.example`, and `.env.example` — Embedded official Google Tag (`GTM-T2DH9W2R`) right after `<head>` for instant Google Analytics verification + added `buildWhatsAppEnquiryUrl()` pre-filling all 7 enquiry fields into `wa.me/917550253167`.
 - **Updated:** `QuoteModal.jsx`, `WhatsAppWidget.jsx`, `ContactForm.jsx`, and `src/index.css` — Added full 7-field enquiry collection inside `WhatsAppWidget.jsx`, fixed the sticky unclipped `✕` button on `QuoteModal.jsx`, and added post-submit confirmation cards with **Send Details on WhatsApp**, **Call Now**, and **Close** buttons across all 3 forms.

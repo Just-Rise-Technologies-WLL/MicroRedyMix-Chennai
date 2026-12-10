@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 08-12-2026 | **Time:** 04.40 PM
+**Last Updated:** 10-12-2026 | **Time:** 08.28 AM
 
 ---
 
@@ -30,6 +30,7 @@
 | `/products` | `src/views/Products.jsx` | Interactive Concrete Grades selector (`M7.5`–`M90`) and 12 specialized concrete solutions. |
 | `/calculator` | `src/views/MixCalculator.jsx` | Multi-shape concrete calculator (Slabs/Footings/Walls, Round Columns/Piles, Circular Slabs/Tubes, Curb & Gutter, IS 456 RCC Waist-Slab & Solid Stairs) with independent per-field unit conversion (`m`, `cm`, `mm`, `ft`, `in`, `yd`), isolated per-shape Quantity & Waste factors, live metric conversion verification bar, `m³`/`ft³`/`yd³`/Weight/Mixer load outputs, and Combined Project Estimate builder feeding `openQuoteModal()`. |
 | `/infrastructure` | `src/views/Infrastructure.jsx` | Schwing Stetter MI-T batching plants, 18 GPS-tracked transit mixers, and concrete line pumps specs. |
+| `/areas/:district` | `src/views/ServiceArea.jsx` | 4 dedicated Local SEO landing pages (`/areas/chennai`, `/areas/tiruvallur`, `/areas/kanchipuram`, `/areas/chengalpattu`) with dynamic `BreadcrumbList` + `Service` + `FAQPage` JSON-LD schemas, nearest plant dispatch details, SIPCOT/taluk coverage, and internal district cross-links. |
 | `/contact` | `src/components/ContactForm.jsx` | Dedicated **Contact Us** page with Office & Plants directory and enquiry form. |
 
 ---
