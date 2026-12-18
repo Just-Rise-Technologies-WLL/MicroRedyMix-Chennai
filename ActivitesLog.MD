@@ -4,6 +4,11 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 18-12-2026 | 06.21 PM — Updated Hero Scroll Video Frames to `Comp 1_2.mp4` (`?v=2` Cache Bust)
+- **Updated:** `scripts/extract_frames.py`, `src/components/Hero.jsx`, `public/video-frames-low/*.webp`, and `public/video-frames/*.webp` — Moved `Comp 1_2.mp4` (`238` frames @ `30 FPS`) into `Ref Image/`, removed superseded `Truck_moving_forward_7c3902dc_1080p.mp4`, generated all `180` Dual-Tier `.webp` scroll frames, and bumped frame asset query string to `?v=2` in `Hero.jsx` so Cloudflare & repeat visitors immediately fetch the updated frames.
+
+---
+
 ## 10-12-2026 | 08.28 AM — Added 4-District Rank-#1 SEO Landing Pages (`Chennai`, `Tiruvallur`, `Kanchipuram`, `Chengalpattu`) & GA4 `G-TP7V94DF11`
 - **Added:** `src/views/ServiceArea.jsx` — 4 dedicated Local SEO landing pages (`/areas/chennai`, `/areas/tiruvallur`, `/areas/kanchipuram`, `/areas/chengalpattu`) covering key taluks & SIPCOT corridors (Avadi, Kakkalur, Sriperumbudur, Oragadam, Tambaram, Maraimalai Nagar, Kelambakkam, Siruseri OMR, ECR) with dynamic per-district `BreadcrumbList`, `Service`, and `FAQPage` JSON-LD schemas.
 - **Updated:** `index.html`, `src/utils/analytics.js`, `public/sitemap.xml`, `src/App.jsx`, `src/views/Home.jsx`, `src/views/About.jsx`, `src/index.css`, and `.env.docker.example` — Embedded GA4 Measurement ID `G-TP7V94DF11` directly in `<head>`, added 4-District Supply Coverage cards on Home & Footer internal links, expanded `LocalBusiness` JSON-LD + `<noscript>` crawler fallback, and indexed all 4 `/areas/*` URLs in `sitemap.xml` (forms left untouched as requested).

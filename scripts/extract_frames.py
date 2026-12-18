@@ -3,7 +3,7 @@ import glob
 import cv2
 import numpy as np
 
-SOURCE_VIDEO = "Ref Image/Truck_moving_forward_7c3902dc_1080p.mp4"
+SOURCE_VIDEO = "Ref Image/Comp 1_2.mp4"
 OUTPUT_HD_DIR = "public/video-frames"
 OUTPUT_LOW_DIR = "public/video-frames-low"
 

@@ -131,7 +131,7 @@ export default function Hero() {
             }
           };
           img.onload = onHdLoaded;
-          img.src = `/video-frames/frame_${numStr}.webp`;
+          img.src = `/video-frames/frame_${numStr}.webp?v=2`;
           if (img.complete && img.naturalWidth !== 0) {
             onHdLoaded();
           }
@@ -184,7 +184,7 @@ export default function Hero() {
           };
           img.onload = () => finish(true);
           img.onerror = () => finish(false);
-          img.src = `/video-frames-low/frame_${numStr}.webp`;
+          img.src = `/video-frames-low/frame_${numStr}.webp?v=2`;
           if (img.complete && img.naturalWidth !== 0) {
             finish(true);
           }
@@ -216,7 +216,7 @@ export default function Hero() {
         startLowBatchStream();
       }
     };
-    firstImg.src = '/video-frames-low/frame_001.webp';
+    firstImg.src = '/video-frames-low/frame_001.webp?v=2';
     if (firstImg.complete && firstImg.naturalWidth !== 0) {
       onFirstDone();
     }
