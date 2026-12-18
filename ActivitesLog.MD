@@ -4,6 +4,12 @@ Chronological log of features, UI updates, and architectural changes.
 
 ---
 
+## 19-12-2026 | 12.14 AM — Added Branded `404 Page Not Found` View, Old-Website `301`/`410` Cleanup & `llms.txt` AI Fact Sheet
+- **Added:** `src/views/NotFound.jsx` & `public/llms.txt` — Branded `#2B4226`/`#F78C2A` 404 Page Not Found screen (`noindex, follow`) and machine-readable AI search specification file (`llms.txt`).
+- **Updated:** `src/App.jsx`, `src/utils/analytics.js`, `docker/nginx/default.conf`, and `public/robots.txt` — Added `<Route path="*" />` & legacy slug redirects (`/about-us`, `/contact-us`, `/services`, `/gallery`, `/plants`), Nginx `410 Gone` rules for old `/wp-*` paths, and explicit AI crawler allow rules (`Google-Extended`, `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Bingbot`).
+
+---
+
 ## 18-12-2026 | 06.21 PM — Updated Hero Scroll Video Frames to `Comp 1_2.mp4` (`?v=2` Cache Bust)
 - **Updated:** `scripts/extract_frames.py`, `src/components/Hero.jsx`, `public/video-frames-low/*.webp`, and `public/video-frames/*.webp` — Moved `Comp 1_2.mp4` (`238` frames @ `30 FPS`) into `Ref Image/`, removed superseded `Truck_moving_forward_7c3902dc_1080p.mp4`, generated all `180` Dual-Tier `.webp` scroll frames, and bumped frame asset query string to `?v=2` in `Hero.jsx` so Cloudflare & repeat visitors immediately fetch the updated frames.
 

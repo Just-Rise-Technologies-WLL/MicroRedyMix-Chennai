@@ -4,6 +4,13 @@ All reported bugs, root causes, affected files, and resolutions are tracked belo
 
 ---
 
+## 19-12-2026 | 12.14 AM — Missing 404 Page Not Found View & Stale Old-Website Indexed URLs (`Soft 404`)
+- **Issue:** Visiting unknown URLs (including ~75 stale cached URLs from the previous WordPress website in Google Search) rendered a blank middle `<main>` area with `index, follow` metadata instead of a proper `404` page or redirect.
+- **Root Cause:** `<Routes>` in `src/App.jsx` lacked a catch-all `*` route, and `applyRouteSeoAndTrackPage()` defaulted unknown paths to `/` canonicals.
+- **Fix:** Added branded `src/views/NotFound.jsx` (`<Route path="*" />`) with `noindex, follow` meta handling, mapped common legacy slugs (`/about-us`, `/contact-us`, `/services`, `/our-products`, `/gallery`, `/plants`) via `301` / `<Navigate replace />`, and returned HTTP `410 Gone` for old `/wp-*` paths in `docker/nginx/default.conf`.
+
+---
+
 ## 08-12-2026 | 04.40 PM — Chat Widget Missing Grade/Qty/Address Fields in Email & Clipped Quote Modal Close Button
 - **Issue:**
   1. Emails sent via `WhatsAppWidget.jsx` displayed `Not specified` for Grade, Quantity, and Delivery Address, and hardcoded `microconcrete21@gmail.com` as the customer's Email Address.

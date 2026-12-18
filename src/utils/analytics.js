@@ -214,10 +214,26 @@ export function applyRouteSeoAndTrackPage(pathname = '/') {
   if (typeof window === 'undefined') return;
 
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-  const seo = ROUTE_SEO[normalizedPath] || ROUTE_SEO['/'];
+  const matchedSeo = ROUTE_SEO[normalizedPath];
+
+  if (!matchedSeo) {
+    // Unknown / 404 route: mark noindex so Google drops stale old-website URLs cleanly
+    document.title = '404 — Page Not Found | Micro ReadyMix Concrete';
+    upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+    trackCustomEvent('page_not_found', { page_path: normalizedPath });
+    return;
+  }
+
+  const seo = matchedSeo;
   const canonicalUrl = `${SITE_ORIGIN}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
-  // Update Document Title, Canonical & Social OG/Twitter Tags
+  // Restore indexable robots directive & update Canonical / Social OG Tags
+  upsertMeta(
+    'meta[name="robots"]',
+    'name',
+    'robots',
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  );
   document.title = seo.title;
   upsertCanonical(canonicalUrl);
   upsertMeta('meta[name="description"]', 'name', 'description', seo.description);

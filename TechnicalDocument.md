@@ -1,6 +1,6 @@
 # Micro ReadyMix Concrete Chennai — Technical Document (Local Logic Brain)
 
-**Last Updated:** 18-12-2026 | **Time:** 06.21 PM
+**Last Updated:** 19-12-2026 | **Time:** 12.14 AM
 
 ---
 
@@ -32,6 +32,7 @@
 | `/infrastructure` | `src/views/Infrastructure.jsx` | Schwing Stetter MI-T batching plants, 18 GPS-tracked transit mixers, and concrete line pumps specs. |
 | `/areas/:district` | `src/views/ServiceArea.jsx` | 4 dedicated Local SEO landing pages (`/areas/chennai`, `/areas/tiruvallur`, `/areas/kanchipuram`, `/areas/chengalpattu`) with dynamic `BreadcrumbList` + `Service` + `FAQPage` JSON-LD schemas, nearest plant dispatch details, SIPCOT/taluk coverage, and internal district cross-links. |
 | `/contact` | `src/components/ContactForm.jsx` | Dedicated **Contact Us** page with Office & Plants directory and enquiry form. |
+| `*` (`404`) | `src/views/NotFound.jsx` | Branded **404 Page Not Found** view (`noindex, follow`) + automatic `301`/SPA redirects for legacy slugs (`/about-us`, `/contact-us`, `/services`, `/our-products`, `/gallery`, `/plants`) and Nginx `410 Gone` for stale `/wp-*` URLs. |
 
 ---
 

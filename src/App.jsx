@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import Navbar from './components/Navbar';
@@ -9,6 +9,7 @@ import Products from './views/Products';
 import MixCalculator from './views/MixCalculator';
 import Infrastructure from './views/Infrastructure';
 import ServiceArea from './views/ServiceArea';
+import NotFound from './views/NotFound';
 import ContactForm from './components/ContactForm';
 import PageLoader from './components/PageLoader';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -130,6 +131,18 @@ function App() {
             <Route path="/infrastructure" element={<Infrastructure />} />
             <Route path="/areas/:district" element={<ServiceArea />} />
             <Route path="/contact" element={<ContactForm />} />
+
+            {/* Legacy Old-Website URL Redirects */}
+            <Route path="/about-us" element={<Navigate to="/about" replace />} />
+            <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+            <Route path="/services" element={<Navigate to="/products" replace />} />
+            <Route path="/our-services" element={<Navigate to="/products" replace />} />
+            <Route path="/our-products" element={<Navigate to="/products" replace />} />
+            <Route path="/gallery" element={<Navigate to="/infrastructure" replace />} />
+            <Route path="/plants" element={<Navigate to="/infrastructure" replace />} />
+
+            {/* Branded 404 Page Not Found */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 

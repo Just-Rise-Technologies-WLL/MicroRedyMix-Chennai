@@ -3,4 +3,32 @@ Allow: /
 Disallow: /api/
 Disallow: /tracking-config.js
 
+# Explicitly welcome Google Search, Google AI Overview, ChatGPT, Perplexity, Claude & Bing AI crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://microreadymixconcrete.com/sitemap.xml
